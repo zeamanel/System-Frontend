@@ -7,6 +7,7 @@ import { useDocument, useDuplicateDocument } from '../hooks/use-documents'
 import { useTemplateDetail } from '../hooks/use-templates'
 import { Button, EmptyState, LoadingState, PanelError, useToast } from '../components/ui'
 import { SharedDocumentView } from '../components/editor/SharedDocumentView'
+import { FinalDocumentView } from '../components/final/FinalDocumentView'
 import { EditorWorkspace, type NewCustomerDocumentInput } from '../components/editor/EditorWorkspace'
 import { useStartTemplateDocument } from '../hooks/use-start-template-document'
 import { documentKindOf } from '../lib/editor/document-kind'
@@ -122,6 +123,20 @@ export default function EditorPage() {
         onBack={() => navigate('/documents')}
         onCopy={readOnly.onCopy}
         copying={readOnly.copying}
+      />
+    )
+  }
+
+  // A final document opens locked, with its verification code; reopening loads it again into the editor.
+  if (doc.final) {
+    return (
+      <FinalDocumentView
+        key={doc.id}
+        document={{ ...doc, final: doc.final }}
+        onBack={() => navigate('/documents')}
+        onCopy={() => void makeCopy()}
+        copying={duplicate.isPending}
+        onReopened={refresh}
       />
     )
   }

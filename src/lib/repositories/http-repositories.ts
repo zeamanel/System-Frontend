@@ -105,6 +105,7 @@ import {
   updateOrganization as updateOrganizationEndpoint,
 } from '../api/endpoints/organization'
 import { normalizeOrganization } from '../organization/profile'
+import { readFinal } from '../finals/client'
 import { deleteMedia, getMediaBlob, uploadMedia } from '../api/endpoints/media'
 import { isDocumentStyleId } from '../editor/default-look'
 
@@ -224,6 +225,7 @@ function mapDocumentDetail(record: DocumentApiRecord): DocumentDetailRecord {
     ...mapDocument(record),
     content: record.content ?? null,
     answers: record.answers,
+    final: readFinal(record.final),
   }
 }
 

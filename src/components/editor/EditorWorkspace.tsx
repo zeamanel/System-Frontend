@@ -79,6 +79,8 @@ import { InsertImageDialog } from './InsertImageDialog'
 import { useGoogleConnection } from '../../hooks/use-google'
 import { GoogleError, saveToDrive } from '../../lib/google/client'
 import { googleErrorKey } from '../google/messages'
+import { MakeFinalDialog } from '../final/MakeFinalDialog'
+import { FinalError, finalizeDocument } from '../../lib/finals/client'
 import { bookPictureDataUrl } from '../../lib/media/ai-picture'
 import { EditorTelegramVaultDrawer } from './EditorTelegramVaultDrawer'
 import type { SavedImageKind } from '../../lib/saved-images/types'
@@ -1552,6 +1554,20 @@ export function EditorWorkspace({
     }
   }, [doc.id, editor, exportMutation, t])
 
+  // ---- Make final: locked, with a verification code on every copy (the page then reloads as final) ----
+  const [finalOpen, setFinalOpen] = useState(false)
+  const handleMakeFinal = useCallback(
+    async (showText: boolean): Promise<void> => {
+      // Only the saved text is made final: save the latest edits first.
+      if (!(await editor.flush())) throw new FinalError('failed')
+      const final = await finalizeDocument(doc.id, showText)
+      setFinalOpen(false)
+      toast.push(t('final.done', { code: final.code }), { variant: 'success' })
+      await refresh()
+    },
+    [doc.id, editor, refresh, t, toast],
+  )
+
   // ---- Save to my Google Drive: the saved document, as PDF, into the SenedDesk folder ----
   const google = useGoogleConnection().data
   const [drivePending, setDrivePending] = useState(false)
@@ -1835,6 +1851,7 @@ export function EditorWorkspace({
         onSaveAsTemplate={doc.isTemplate || doc.access === 'view' ? undefined : () => setTemplateName(editor.title)}
         onSendToTelegram={() => void handleSendToTelegram()}
         onSaveToDrive={google.allowed && doc.access !== 'view' && doc.kind !== 'design' ? () => void handleSaveToDrive() : undefined}
+        onMakeFinal={doc.isTemplate || doc.access === 'view' || doc.kind === 'design' ? undefined : () => setFinalOpen(true)}
         onSendForReview={doc.isTemplate || doc.access === 'view' || doc.kind === 'design' ? undefined : () => setReviewOpen(true)}
         onDictate={pageLocked || previewMode || doc.access === 'view' ? undefined : handleDictate}
         dictating={dictation.state.phase !== 'idle' && dictationFor === 'page'}
@@ -1976,6 +1993,7 @@ export function EditorWorkspace({
           onInsertGenerated={isBook && doc.access !== 'view' ? handleInsertGenerated : undefined}
         />
       ) : null}
+      {finalOpen ? <MakeFinalDialog open onClose={() => setFinalOpen(false)} onConfirm={handleMakeFinal} /> : null}
       {telegramImagesOpen ? (
         <EditorTelegramVaultDrawer
           isOpen

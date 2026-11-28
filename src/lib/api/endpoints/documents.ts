@@ -32,6 +32,8 @@ export interface DocumentApiRecord {
   /** Present on detail responses: serialized structured content. */
   content?: string | null
   answers?: Record<string, string>
+  /** Detail responses: the document's final while it is final, else null. */
+  final?: unknown
 }
 
 export interface ListDocumentsApiQuery {

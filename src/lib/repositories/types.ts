@@ -12,6 +12,7 @@ import type {
 } from '../../types/api'
 import type { CountryCode } from '../geo'
 import type { DocumentLanguage } from '../languages'
+import type { DocumentFinal } from '../finals/client'
 
 // ---------- Domain models (data-layer facing) ----------
 
@@ -139,6 +140,8 @@ export interface DocumentRecord {
 export interface DocumentDetailRecord extends DocumentRecord {
   content?: string | null
   answers?: Record<string, string>
+  /** Final (locked, with a verification code on every copy) until reopened; absent or null: editable. */
+  final?: DocumentFinal | null
 }
 
 /** Snapshot in a document's version history (descending order). */
