@@ -1,0 +1,151 @@
+.final-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.final-dialog p {
+  margin: 0;
+}
+
+.final-dialog__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.final-dialog__check input {
+  margin-top: 0.2rem;
+}
+
+.final-dialog__check small {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.final-dialog__error {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.final-view__notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.final-view__code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.verify-page__main {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-6, 1.5rem) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.verify-page__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.verify-page__form > :first-child {
+  flex: 1 1 14rem;
+}
+
+.verify-page__status {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.verify-page__status--final {
+  border-color: var(--color-success, #1f7a3d);
+}
+
+.verify-page__status--superseded,
+.verify-page__status--missing {
+  border-color: var(--color-warning, #b25e09);
+}
+
+.verify-page__status h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md, 1rem);
+}
+
+.verify-page__status p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.verify-page__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.verify-page__facts dt {
+  color: var(--color-text-secondary);
+}
+
+.verify-page__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.verify-page__text {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  background: #fff;
+  color: #111;
+  line-height: 1.6;
+}
+
+.verify-page__text h3 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.05rem;
+}
+
+.verify-page__text p {
+  margin: 0 0 var(--space-2);
+  white-space: pre-wrap;
+}
+
+/* Desktop: the five actions leave the title its room, and the notice gets its own row. */
+@media (min-width: 961px) {
+  .shared-view--final .editor-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .shared-view--final .editor-toolbar__group--start {
+    flex: 1 1 240px;
+    min-width: 200px;
+  }
+}
+
+.final-view__notice a {
+  color: var(--color-text);
+  text-decoration: underline;
+}

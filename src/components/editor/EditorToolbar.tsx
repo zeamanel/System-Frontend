@@ -26,6 +26,7 @@ import {
   PrinterIcon,
   EditIcon,
   CopyIcon,
+  ShieldIcon,
   SmartphoneIcon,
   UploadIcon,
   MicIcon,
@@ -67,6 +68,8 @@ export interface EditorToolbarProps {
   onSendToTelegram?: () => void
   /** Saves the PDF to the user's Google Drive (absent: no menu item). */
   onSaveToDrive?: () => void
+  /** Makes the document final (absent: no menu item). */
+  onMakeFinal?: () => void
   /** Sends a read-only copy to the other party to comment and approve (absent: no menu item). */
   onSendForReview?: () => void
   /** Dictate at the caret (absent: no button). */
@@ -134,6 +137,7 @@ export function EditorToolbar({
   onSaveAsTemplate,
   onSendToTelegram,
   onSaveToDrive,
+  onMakeFinal,
   onSendForReview,
   onDictate,
   dictating,
@@ -256,6 +260,7 @@ export function EditorToolbar({
         onSaveAsTemplate,
         onSendToTelegram,
         onSaveToDrive,
+        onMakeFinal,
         onSendForReview,
         onDictate,
         dictating,
@@ -299,6 +304,7 @@ function renderToolbarEnd(props: {
   onSaveAsTemplate?: () => void
   onSendToTelegram?: () => void
   onSaveToDrive?: () => void
+  onMakeFinal?: () => void
   onSendForReview?: () => void
   onDictate?: () => void
   dictating?: boolean
@@ -580,6 +586,15 @@ function renderToolbarEnd(props: {
                 <span>
                   <strong>{t('editor.sendTelegram')}</strong>
                   <small>{t('editor.sendTelegramHint')}</small>
+                </span>
+              </button>
+            ) : null}
+            {props.onMakeFinal ? (
+              <button type="button" className="editor-export-menu__item" onClick={props.onMakeFinal} data-testid="editor-make-final">
+                <ShieldIcon size={16} />
+                <span>
+                  <strong>{t('final.menu')}</strong>
+                  <small>{t('final.menuHint')}</small>
                 </span>
               </button>
             ) : null}

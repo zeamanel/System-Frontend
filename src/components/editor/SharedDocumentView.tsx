@@ -3,6 +3,7 @@ import './editor-responsive.css'
 import './SharedDocumentView.css'
 
 import { useMemo, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { tForLocale, useI18n } from '../../i18n'
 import type { MessageKey, MessageVars } from '../../i18n'
 import type { DocumentDetailRecord } from '../../lib/repositories'
@@ -38,13 +39,21 @@ export interface SharedDocumentViewProps {
   onBack: () => void
   onCopy: () => void
   copying: boolean
+  /** Instead of Print and "Make my own copy" (a final document has its own actions). */
+  actions?: ReactNode
+  /** Instead of "shared by …". */
+  notice?: ReactNode
+  /** Beside the title. */
+  badge?: ReactNode
+  /** Extra class on the view (a final document's toolbar wraps onto a second row). */
+  className?: string
 }
 
 /**
  * A colleague's shared text document: the same A4 pages as the editor, read
  * only, with Print and "Make my own copy". Never saves anything.
  */
-export function SharedDocumentView({ document: doc, onBack, onCopy, copying }: SharedDocumentViewProps) {
+export function SharedDocumentView({ document: doc, onBack, onCopy, copying, actions, notice, badge, className }: SharedDocumentViewProps) {
   const { t } = useI18n()
   const model = useMemo(() => deserializeModel(doc.content ?? null, doc.language), [doc.content, doc.language])
   const focusRef = useRef<EditableRef | null>(null)
@@ -76,25 +85,30 @@ export function SharedDocumentView({ document: doc, onBack, onCopy, copying }: S
   const owner = doc.ownerName || t('documents.colleague')
 
   return (
-    <div className="shared-view" data-testid="shared-document-view">
+    <div className={['shared-view', className].filter(Boolean).join(' ')} data-testid="shared-document-view">
       <header className="editor-toolbar">
         <div className="editor-toolbar__group editor-toolbar__group--start">
           <Button variant="ghost" size="sm" icon={<ArrowLeftIcon size={16} />} onClick={onBack}>
             {t('editor.back')}
           </Button>
           <span className="shared-view__title">{doc.title}</span>
+          {badge}
         </div>
         <div className="editor-toolbar__group editor-toolbar__group--end">
-          <Button variant="secondary" size="sm" icon={<PrinterIcon size={16} />} onClick={() => window.print()} disabled={!model}>
-            {t('shared.print')}
-          </Button>
-          <Button variant="primary" size="sm" icon={<CopyIcon size={16} />} onClick={onCopy} loading={copying} data-testid="shared-copy">
-            {t('shared.copy')}
-          </Button>
+          {actions ?? (
+            <>
+              <Button variant="secondary" size="sm" icon={<PrinterIcon size={16} />} onClick={() => window.print()} disabled={!model}>
+                {t('shared.print')}
+              </Button>
+              <Button variant="primary" size="sm" icon={<CopyIcon size={16} />} onClick={onCopy} loading={copying} data-testid="shared-copy">
+                {t('shared.copy')}
+              </Button>
+            </>
+          )}
         </div>
-        <p className="shared-view__notice" role="note">
-          {t('shared.notice', { name: owner })}
-        </p>
+        <div className="shared-view__notice" role="note">
+          {notice ?? t('shared.notice', { name: owner })}
+        </div>
       </header>
 
       {model ? (

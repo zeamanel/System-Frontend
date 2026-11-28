@@ -168,7 +168,7 @@ describe('Terms of Service and Privacy Policy', () => {
     renderAt('/terms')
     await screen.findByRole('heading', { level: 1, name: 'Terms of Service' })
     expect(screen.getByTestId('legal-draft')).toHaveTextContent('has not yet been reviewed by a lawyer')
-    expect(screen.getByText('Last updated November 3, 2026')).toBeInTheDocument()
+    expect(screen.getByText('Last updated November 28, 2026')).toBeInTheDocument()
   })
 
   it('show a visible placeholder wherever the business details are missing', async () => {

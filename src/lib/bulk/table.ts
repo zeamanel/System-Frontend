@@ -1,5 +1,5 @@
 import { env } from '../../config/env'
-import { ApiError, apiClient } from '../api'
+import { ApiError, apiClient, isUnpackedTooLarge } from '../api'
 
 /**
  * A table to make documents from: rows of text, the first row the column
@@ -71,7 +71,7 @@ export function toTable(rows: readonly string[][], totalRows?: number): Table | 
 
 export type ReadTableResult =
   | { ok: true; table: Table }
-  | { ok: false; reason: 'too-large' | 'demo' | 'empty' | 'unreadable'; message?: string }
+  | { ok: false; reason: 'too-large' | 'unpacked-too-large' | 'demo' | 'empty' | 'unreadable'; message?: string }
 
 function toBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer)
@@ -102,6 +102,7 @@ export async function readTableFile(file: File): Promise<ReadTableResult> {
     const table = toTable(rows, typeof response.totalRows === 'number' ? response.totalRows : undefined)
     return table ? { ok: true, table } : { ok: false, reason: 'empty' }
   } catch (error) {
+    if (isUnpackedTooLarge(error)) return { ok: false, reason: 'unpacked-too-large' }
     if (error instanceof ApiError && error.status === 413) return { ok: false, reason: 'too-large' }
     if (error instanceof ApiError && error.status === 422) return { ok: false, reason: 'unreadable', message: error.message }
     return { ok: false, reason: 'unreadable' }

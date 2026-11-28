@@ -646,6 +646,22 @@ class FixtureOrganizationRepository implements OrganizationRepository {
     throw new Error('Members are not available in demo mode.')
   }
 
+  async listInvitations(): Promise<null> {
+    return null
+  }
+
+  async revokeInvitation(): Promise<void> {
+    throw new Error('Members are not available in demo mode.')
+  }
+
+  async myInvitations(): Promise<null> {
+    return null
+  }
+
+  async answerInvitation(): Promise<void> {
+    throw new Error('Members are not available in demo mode.')
+  }
+
   async setMemberRole(): Promise<never> {
     throw new Error('Members are not available in demo mode.')
   }

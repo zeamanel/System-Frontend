@@ -7,7 +7,9 @@ import type { MessageKey } from '../i18n'
 import { GoogleOrganizationCard } from '../components/google/GoogleConnectionsCard'
 import { FONT_OPTIONS } from '../lib/editor/fonts'
 import type {
+  MyInvitation,
   OrganizationDocumentLook,
+  OrganizationInvitation,
   OrganizationMember,
   OrganizationProfile,
   OrganizationRole,
@@ -17,11 +19,15 @@ import { isFixtureDataSource } from '../lib/repositories'
 import { ApiError } from '../lib/api'
 import { canEditOrganization, EMPTY_ORGANIZATION } from '../lib/organization/profile'
 import {
+  useAnswerInvitation,
+  useMyInvitations,
   useOrganization,
+  useOrganizationInvitations,
   useOrganizationMemberAction,
   useOrganizationMembers,
   useUpdateOrganization,
 } from '../hooks/use-organization'
+import { useFormatDate } from '../hooks/use-format-date'
 import { useSession } from '../session/use-session'
 import { useMediaUrls, useSetOrganizationLogo } from '../hooks/use-media'
 import { ImagePicker } from '../components/media/ImagePicker'
@@ -126,6 +132,12 @@ export default function OrganizationPage() {
         </h1>
         <p className="page__subtitle">{t('organization.subtitle')}</p>
       </header>
+
+      <InvitationsForYou
+        hasOrganization={exists}
+        // Joining switches to the new organization: start the form again from its profile.
+        onJoined={() => setForm(null)}
+      />
 
       {!exists ? <p className="org-note">{t('organization.createHint')}</p> : null}
       {!editable ? <p className="org-note" data-testid="org-read-only">{t('organization.readOnly')}</p> : null}
@@ -538,6 +550,8 @@ function MembersCard({ role }: { role?: OrganizationRole }) {
   const [newRole, setNewRole] = useState<'member' | 'admin'>('member')
 
   const canManage = role === 'owner' || role === 'admin'
+  const invitations = useOrganizationInvitations(canManage && !isFixtureDataSource())
+  const formatDate = useFormatDate()
   const roleLabel = (r: OrganizationRole) => t(`organization.role.${r}`)
 
   const run = async (input: Parameters<typeof action.mutateAsync>[0], success: string) => {
@@ -548,9 +562,11 @@ function MembersCard({ role }: { role?: OrganizationRole }) {
     } catch (error) {
       const key =
         error instanceof ApiError
-          ? error.status === 404 && input.kind === 'add'
-            ? 'organization.memberNotFound'
-            : error.status === 409
+          ? error.status === 429 && input.kind === 'add'
+            ? 'organization.inviteLimit'
+            : error.status === 404 && input.kind === 'revoke'
+              ? 'organization.invitationGone'
+              : error.status === 409
               ? input.kind === 'add'
                 ? 'organization.memberExists'
                 : 'organization.lastOwner'
@@ -629,6 +645,38 @@ function MembersCard({ role }: { role?: OrganizationRole }) {
                 )
               })}
             </ul>
+            {canManage && invitations.data && invitations.data.length > 0 ? (
+              <section className="org-invites" aria-labelledby="org-invites-title">
+                <h3 id="org-invites-title" className="org-invites__title">
+                  {t('organization.pendingTitle')}
+                </h3>
+                <ul className="org-members__list" data-testid="org-invitations">
+                  {invitations.data.map((invitation: OrganizationInvitation) => (
+                    <li key={invitation.id} className="org-members__row">
+                      <div className="org-members__who">
+                        <span className="org-members__name org-members__email-name">{invitation.email}</span>
+                        <span className="org-members__email">
+                          {t('organization.invitedUntil', { date: formatDate(new Date(invitation.expiresAt)) })}
+                        </span>
+                      </div>
+                      <Badge>{roleLabel(invitation.role)}</Badge>
+                      {role === 'owner' || invitation.role === 'member' ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={t('organization.revokeInvitationFor', { email: invitation.email })}
+                          onClick={() =>
+                            void run({ kind: 'revoke', invitationId: invitation.id }, t('organization.invitationRevoked'))
+                          }
+                        >
+                          {t('organization.revokeInvitation')}
+                        </Button>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {canManage ? (
               <form className="org-members__add" onSubmit={(event) => void handleAdd(event)}>
                 <Input
@@ -661,6 +709,92 @@ function MembersCard({ role }: { role?: OrganizationRole }) {
             ) : null}
           </>
         )}
+      </CardBody>
+    </Card>
+  )
+}
+
+/**
+ * Invitations to the signed-in person's own address. Nobody is put in an
+ * organization without saying yes here.
+ */
+function InvitationsForYou({ hasOrganization, onJoined }: { hasOrganization: boolean; onJoined: () => void }) {
+  const { t } = useI18n()
+  const toast = useToast()
+  const mine = useMyInvitations(!isFixtureDataSource())
+  const answer = useAnswerInvitation()
+  const [busy, setBusy] = useState<string | null>(null)
+
+  if (!mine.data) return null
+  if (!mine.data.emailVerified) {
+    // Only worth saying to someone who may be waiting to join one.
+    return hasOrganization ? null : (
+      <p className="org-note" data-testid="org-verify-for-invites">
+        {t('organization.verifyForInvites')}
+      </p>
+    )
+  }
+  if (mine.data.invitations.length === 0) return null
+
+  const respond = async (invitation: MyInvitation, choice: 'accept' | 'decline') => {
+    setBusy(invitation.id)
+    try {
+      await answer.mutateAsync({ id: invitation.id, answer: choice })
+      if (choice === 'accept') {
+        onJoined()
+        toast.push(t('organization.joined', { organization: invitation.organization.name }), { variant: 'success' })
+      } else {
+        toast.push(t('organization.declined'), { variant: 'success' })
+      }
+    } catch (error) {
+      toast.push(t(error instanceof ApiError && error.status === 404 ? 'organization.invitationGone' : 'common.error'), {
+        variant: 'error',
+      })
+      void mine.refetch()
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <Card className="org-invited" data-testid="org-invited">
+      <CardTitle>{t('organization.invitesTitle')}</CardTitle>
+      <CardBody>
+        <ul className="org-members__list">
+          {mine.data.invitations.map((invitation) => {
+            const params = {
+              name: invitation.invitedByName ?? '',
+              organization: invitation.organization.name,
+              role: t(`organization.role.${invitation.role}`),
+            }
+            return (
+              <li key={invitation.id} className="org-members__row">
+                <p className="org-invited__text">
+                  {t(invitation.invitedByName ? 'organization.invitedYou' : 'organization.invitedYouAnon', params)}
+                </p>
+                <div className="org-invited__actions">
+                  <Button
+                    size="sm"
+                    loading={busy === invitation.id && answer.variables?.answer === 'accept'}
+                    disabled={busy !== null}
+                    onClick={() => void respond(invitation, 'accept')}
+                  >
+                    {t('organization.acceptInvite')}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    loading={busy === invitation.id && answer.variables?.answer === 'decline'}
+                    disabled={busy !== null}
+                    onClick={() => void respond(invitation, 'decline')}
+                  >
+                    {t('organization.declineInvite')}
+                  </Button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </CardBody>
     </Card>
   )

@@ -103,7 +103,9 @@ export function ImportRecordsDialog({ open, onClose, collection, canSeeSensitive
         setError(
           read.reason === 'too-large'
             ? t('bulk.tooLarge')
-            : read.reason === 'demo'
+            : read.reason === 'unpacked-too-large'
+              ? t('bulk.unpackedTooLarge')
+              : read.reason === 'demo'
               ? t('bulk.demoExcel')
               : read.reason === 'empty'
                 ? t('bulk.noRows')

@@ -23,6 +23,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'))
 const SearchPage = lazy(() => import('./pages/SearchPage'))
 const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 const SharePage = lazy(() => import('./pages/SharePage'))
+const VerifyPage = lazy(() => import('./pages/VerifyPage'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const AboutPage = lazy(() => import('./pages/info/AboutPage'))
 const FaqPage = lazy(() => import('./pages/info/FaqPage'))
@@ -41,6 +42,8 @@ export function AppRoutes() {
         {/* Public: the sign-in page, Google and the Telegram bot link here, so no sign-in is needed. */}
         <Route path="/review/:token" element={<ReviewPage />} />
         <Route path="/share/:token" element={<SharePage />} />
+        <Route path="/verify" element={<VerifyPage />} />
+        <Route path="/verify/:code" element={<VerifyPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/terms" element={<TermsPage />} />
