@@ -1972,5 +1972,7 @@
   "google.drive.menuHint": "Kuusaa SenedDesk Drive kee keessa jiru keessatti",
   "google.drive.saved": "Google Drive kee keessatti olkaa'ameera (kuusaa SenedDesk).",
   "google.sheets.button": "Google Sheets irraa",
-  "google.sheets.pickerTitle": "Gabatee filadhu"
+  "google.sheets.pickerTitle": "Gabatee filadhu",
+  "check.issue.LAW_REPEALED": "“{cited}” seera haqame eera; Labsii Lakk. {replacementRef} (A.L.A.)n bakka bu'eera. Seerri sirriin eeramuu isaa mirkaneessi.",
+  "check.issue.LAW_YEAR_MISMATCH": "“{cited}” waggaan labsichaa dogoggora fakkaata; labsichi Lakk. {expectedRef} (A.L.A.) dha. Eeruma kana mirkaneessi."
 }

@@ -1972,5 +1972,7 @@
   "google.drive.menuHint": "በDriveዎ ውስጥ ባለው SenedDesk አቃፊ",
   "google.drive.saved": "በGoogle Driveዎ ተቀምጧል (SenedDesk አቃፊ)።",
   "google.sheets.button": "ከGoogle Sheets",
-  "google.sheets.pickerTitle": "ሰንጠረዥ ይምረጡ"
+  "google.sheets.pickerTitle": "ሰንጠረዥ ይምረጡ",
+  "check.issue.LAW_REPEALED": "“{cited}” የተሻረ ሕግ ይጠቅሳል፤ በአዋጅ ቁጥር {replacementRef} (እ.ኤ.አ.) ተተክቷል። ትክክለኛው ሕግ መጠቀሱን ያረጋግጡ።",
+  "check.issue.LAW_YEAR_MISMATCH": "“{cited}” የአዋጁ ዓመት የተሳሳተ ይመስላል፤ አዋጁ ቁጥር {expectedRef} (እ.ኤ.አ.) ነው። ጥቅሱን ያረጋግጡ።"
 }

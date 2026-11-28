@@ -1972,5 +1972,7 @@
   "google.drive.menuHint": "Into a SenedDesk folder in your Drive",
   "google.drive.saved": "Saved to your Google Drive (SenedDesk folder).",
   "google.sheets.button": "From Google Sheets",
-  "google.sheets.pickerTitle": "Choose a spreadsheet"
+  "google.sheets.pickerTitle": "Choose a spreadsheet",
+  "check.issue.LAW_REPEALED": "“{cited}” cites the {name}, which has been replaced by {replacement} ({replacementName}). Check that the right law is cited.",
+  "check.issue.LAW_YEAR_MISMATCH": "“{cited}” gives the {name} the wrong year: it is {expected}. Check the citation."
 }

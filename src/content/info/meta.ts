@@ -4,7 +4,7 @@
  */
 
 /** Shown as "Last updated" on the Terms and the Privacy Policy. Change it whenever their text changes. */
-export const LEGAL_UPDATED = '2026-11-03'
+export const LEGAL_UPDATED = '2026-11-28'
 
 /**
  * The date a lawyer approved the Terms and the Privacy Policy, as YYYY-MM-DD.

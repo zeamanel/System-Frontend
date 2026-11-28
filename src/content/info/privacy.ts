@@ -55,6 +55,9 @@ export const PRIVACY: LegalDocument = {
           'To draft and fill in documents, read files and transcribe voice messages, we send the details you entered, the text of files you ask us to read, and voice recordings to Google’s Gemini AI models, which we use through Google Cloud. Google processes this data on our behalf to produce your result, under its Google Cloud terms.',
         ),
         p(
+          'When you ask for a picture to be made (an illustration in a book, or a logo on a design), we send your description to Google’s Imagen image model, through Google Cloud, in the same way. The description is not kept with the picture. Requests for stamps, seals, signatures, identity documents, money or real, named people are refused.',
+        ),
+        p(
           'We send only what is needed for the task. Please do not enter sensitive information that a document does not need (for example passwords or full bank-card numbers). AI output can be wrong: see our [[link:terms]].',
         ),
       ],
@@ -69,6 +72,7 @@ export const PRIVACY: LegalDocument = {
           'Cloudflare: delivering the website, and basic visit statistics that do not use cookies.',
           'Chapa and its payment partners: processing your payments.',
           'Telegram: the bot runs on Telegram, which handles the messages you send to it under its own privacy policy.',
+          'Google, if you connect your Google account (Settings → Google connections): documents you choose to save go to your own Google Drive, and spreadsheets you pick are read to make documents. We can see only the files we save and the spreadsheets you pick. We keep your Google sign-in permission (encrypted) until you disconnect, and your organization can switch this off for its members.',
           'Members of your organization: saved customers, business details and any document you choose to share.',
           'Authorities, when the law requires it, and professional advisers bound by confidentiality.',
           'A buyer or successor, if the business is sold or merged, who must respect this policy.',
