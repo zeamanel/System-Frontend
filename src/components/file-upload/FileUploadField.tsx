@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { env } from '../../config/env'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
-import { ApiError } from '../../lib/api'
+import { ApiError, isUnpackedTooLarge } from '../../lib/api'
 import {
   deleteGenerationInput,
   GENERATION_INPUT_ACCEPT,
@@ -24,6 +24,7 @@ type State =
 
 function errorKey(error: unknown): MessageKey {
   if (error instanceof ApiError) {
+    if (isUnpackedTooLarge(error)) return 'fileUpload.error.unpackedTooLarge'
     if (error.status === 413) return 'fileUpload.error.tooLarge'
     if (error.status === 415) return 'fileUpload.error.unsupported'
     if (error.status === 422) return 'fileUpload.error.tooManyPages'

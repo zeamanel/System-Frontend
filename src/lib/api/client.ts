@@ -44,6 +44,21 @@ export class VersionConflictError extends ApiError {
 }
 
 /** Rate limit or quota failure (429). */
+/**
+ * A small Excel or Word file that unpacks to more than the server reads
+ * (413 with `reason: UNPACKED_TOO_LARGE`), as opposed to a file that is too
+ * big to upload.
+ */
+export function isUnpackedTooLarge(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    error.status === 413 &&
+    typeof error.details === 'object' &&
+    error.details !== null &&
+    (error.details as { reason?: unknown }).reason === 'UNPACKED_TOO_LARGE'
+  )
+}
+
 export class RateLimitError extends ApiError {
   /** Cooldown in seconds when the backend provides a Retry-After header. */
   readonly retryAfterSeconds?: number

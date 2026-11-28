@@ -95,7 +95,9 @@ export function BulkCopiesDialog({ open, onClose, model, title, language, templa
       const message =
         result.reason === 'too-large'
           ? t('bulk.tooLarge')
-          : result.reason === 'demo'
+          : result.reason === 'unpacked-too-large'
+            ? t('bulk.unpackedTooLarge')
+            : result.reason === 'demo'
             ? t('bulk.demoExcel')
             : result.reason === 'empty'
               ? t('bulk.noRows')

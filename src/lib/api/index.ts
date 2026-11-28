@@ -4,6 +4,7 @@ export {
   UnauthenticatedError,
   VersionConflictError,
   RateLimitError,
+  isUnpackedTooLarge,
 } from './client'
 export type { ApiClient, QueryParams, RequestOptions } from './client'
 export { generateKey, generationDocumentKey } from './idempotency'
