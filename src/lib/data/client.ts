@@ -578,11 +578,17 @@ export async function revokeDataRequest(id: string): Promise<void> {
   await apiClient.delete<void>(`/data/requests/${encodeURIComponent(id)}`, { auth: 'required' })
 }
 
+/**
+ * The link secret goes in a header, never in the API URL, so it stays out of
+ * server and hosting request logs.
+ */
+const linkHeaders = (token: string) => ({ 'X-Link-Token': token })
+
 /** The request behind a share link: 'invalid' (404), 'expired' (410) or the request. */
 export async function getSharedRequest(token: string, signal?: AbortSignal): Promise<SharedRequest | 'invalid' | 'expired' | 'unavailable'> {
   if (!isHttp()) return 'unavailable'
   try {
-    return await apiClient.get<SharedRequest>(`/data-requests/${encodeURIComponent(token)}`, { signal })
+    return await apiClient.get<SharedRequest>('/data-requests/link', { headers: linkHeaders(token), signal })
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return 'invalid'
     if (error instanceof ApiError && error.status === 410) return 'expired'
@@ -595,14 +601,14 @@ export async function answerSharedRequest(
   values: Record<string, string>,
   branding?: { headerLines: string[]; footerLine: string },
 ): Promise<void> {
-  await apiClient.post(`/data-requests/${encodeURIComponent(token)}/answer`, { values, consent: true, ...(branding ? { branding } : {}) })
+  await apiClient.post('/data-requests/link/answer', { values, consent: true, ...(branding ? { branding } : {}) }, { headers: linkHeaders(token) })
 }
 
 /** The logo for a letterhead request (PNG, JPEG or WebP, at most 1 MB), sent as the raw image. */
 export async function uploadSharedLogo(token: string, file: File): Promise<void> {
-  const response = await fetch(`${env.apiBaseUrl.replace(/\/+$/, '')}/data-requests/${encodeURIComponent(token)}/logo`, {
+  const response = await fetch(`${env.apiBaseUrl.replace(/\/+$/, '')}/data-requests/link/logo`, {
     method: 'PUT',
-    headers: { 'content-type': file.type },
+    headers: { 'content-type': file.type, ...linkHeaders(token) },
     body: file,
   })
   if (!response.ok) {
@@ -612,7 +618,7 @@ export async function uploadSharedLogo(token: string, file: File): Promise<void>
 }
 
 export async function declineSharedRequest(token: string): Promise<void> {
-  await apiClient.post(`/data-requests/${encodeURIComponent(token)}/decline`, {})
+  await apiClient.post('/data-requests/link/decline', {}, { headers: linkHeaders(token) })
 }
 
 export async function importRecords(collection: string, records: RecordInput[]): Promise<ImportResult> {

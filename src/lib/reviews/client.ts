@@ -124,6 +124,12 @@ export async function revokeReview(documentId: string, reviewId: string): Promis
 }
 
 // ── The other party ──────────────────────────────────────────────────────
+/**
+ * The link secret goes in a header, never in the API URL, so it stays out of
+ * server and hosting request logs.
+ */
+const linkHeaders = (token: string) => ({ headers: { 'X-Link-Token': token } })
+
 async function publicCall<T>(call: () => Promise<T>): Promise<T> {
   try {
     return await call()
@@ -135,7 +141,7 @@ async function publicCall<T>(call: () => Promise<T>): Promise<T> {
 }
 
 export async function getPublicReview(token: string, signal?: AbortSignal): Promise<PublicReview> {
-  if (isHttp()) return publicCall(() => apiClient.get<PublicReview>(`/reviews/${encodeURIComponent(token)}`, { signal }))
+  if (isHttp()) return publicCall(() => apiClient.get<PublicReview>('/reviews/link', { ...linkHeaders(token), signal }))
   const review = updateDemo(liveDemo(token).token, (r) => ({ ...r, lastViewedAt: new Date().toISOString() }))
   return {
     title: review.title,
@@ -153,7 +159,7 @@ export async function getPublicReview(token: string, signal?: AbortSignal): Prom
 }
 
 export async function addReviewComment(token: string, input: { name: string; body: string }): Promise<ReviewComment> {
-  if (isHttp()) return publicCall(() => apiClient.post<ReviewComment>(`/reviews/${encodeURIComponent(token)}/comments`, input))
+  if (isHttp()) return publicCall(() => apiClient.post<ReviewComment>('/reviews/link/comments', input, linkHeaders(token)))
   if (liveDemo(token).status !== 'open') throw new ApiError(409, 'This review is finished')
   const comment: ReviewComment = {
     id: `demo-comment-${Date.now()}`,
@@ -169,7 +175,7 @@ export async function decideReview(
   token: string,
   input: ReviewDecision,
 ): Promise<{ status: ReviewStatus; decidedByName: string | null; decisionNote: string | null; decidedAt: string | null }> {
-  if (isHttp()) return publicCall(() => apiClient.post(`/reviews/${encodeURIComponent(token)}/decision`, input))
+  if (isHttp()) return publicCall(() => apiClient.post('/reviews/link/decision', input, linkHeaders(token)))
   if (liveDemo(token).status !== 'open') throw new ApiError(409, 'This review is already finished')
   const status: ReviewStatus = input.decision === 'approve' ? 'approved' : 'changes_requested'
   const decided = updateDemo(token, (r) => ({
