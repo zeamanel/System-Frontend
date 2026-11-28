@@ -279,6 +279,31 @@ export interface OrganizationMember {
   joinedAt: string
 }
 
+/** A pending invitation the organization sent (seen by owners and admins). */
+export interface OrganizationInvitation {
+  id: string
+  email: string
+  role: Exclude<OrganizationRole, 'owner'>
+  invitedByName: string | null
+  createdAt: string
+  expiresAt: string
+}
+
+/** An invitation to the signed-in person's own (verified) email address. */
+export interface MyInvitation {
+  id: string
+  organization: { id: string; name: string }
+  role: Exclude<OrganizationRole, 'owner'>
+  invitedByName: string | null
+  expiresAt: string
+}
+
+export interface MyInvitations {
+  /** Invitations show only once the sign-in email is verified. */
+  emailVerified: boolean
+  invitations: MyInvitation[]
+}
+
 /**
  * Usage information when the backend provides it. Repositories return null
  * when unavailable — the UI must never fabricate usage numbers.
@@ -453,7 +478,14 @@ export interface OrganizationRepository {
   update(profile: OrganizationProfile): Promise<OrganizationProfile>
   /** Members of the organization; null where members are not available (demo mode). */
   listMembers(): Promise<OrganizationMember[] | null>
+  /** Invites the address; the person joins only by accepting. Returns the (unchanged) member list. */
   addMember(email: string, role: Exclude<OrganizationRole, 'owner'>): Promise<OrganizationMember[]>
+  /** Pending invitations (owners and admins); null where not available (demo mode). */
+  listInvitations(): Promise<OrganizationInvitation[] | null>
+  revokeInvitation(id: string): Promise<void>
+  /** Invitations to the caller's own address; null where not available (demo mode). */
+  myInvitations(): Promise<MyInvitations | null>
+  answerInvitation(id: string, answer: 'accept' | 'decline'): Promise<void>
   setMemberRole(userId: string, role: OrganizationRole): Promise<OrganizationMember[]>
   removeMember(userId: string): Promise<void>
   /** Sets (media id of an uploaded logo) or removes (null) the organization logo. */

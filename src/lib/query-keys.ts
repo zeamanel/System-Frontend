@@ -76,7 +76,9 @@ export const queryKeys = {
   organization: {
     all: ['organization'] as const,
     members: ['organization', 'members'] as const,
+    invitations: ['organization', 'invitations'] as const,
   },
+  myInvitations: ['my-invitations'] as const,
   media: (id: string) => ['media', id] as const,
   usage: {
     all: ['usage'] as const,

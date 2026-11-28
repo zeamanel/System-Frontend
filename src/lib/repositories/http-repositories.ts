@@ -57,6 +57,8 @@ import type {
   FavoritesRepository,
   GenerationRepository,
   NotificationsRepository,
+  MyInvitations,
+  OrganizationInvitation,
   OrganizationMember,
   OrganizationProfile,
   OrganizationRepository,
@@ -96,10 +98,14 @@ import type { DocumentLanguage } from '../languages'
 import { stashPendingNotes } from '../assistant/pending-notes'
 import {
   addOrganizationMember,
+  answerMyInvitation,
   createOrganization as createOrganizationEndpoint,
   getOrganization as getOrganizationEndpoint,
+  listMyInvitations,
+  listOrganizationInvitations,
   listOrganizationMembers,
   removeOrganizationMember,
+  revokeOrganizationInvitation,
   replaceSignatories as replaceSignatoriesEndpoint,
   setOrganizationMemberRole,
   updateOrganization as updateOrganizationEndpoint,
@@ -908,6 +914,22 @@ class HttpOrganizationRepository implements OrganizationRepository {
 
   addMember(email: string, role: 'admin' | 'member'): Promise<OrganizationMember[]> {
     return addOrganizationMember(email, role)
+  }
+
+  async listInvitations(): Promise<OrganizationInvitation[] | null> {
+    return (await nullOnNotFound(() => listOrganizationInvitations()))?.invitations ?? null
+  }
+
+  revokeInvitation(id: string): Promise<void> {
+    return revokeOrganizationInvitation(id)
+  }
+
+  myInvitations(): Promise<MyInvitations | null> {
+    return listMyInvitations()
+  }
+
+  async answerInvitation(id: string, answer: 'accept' | 'decline'): Promise<void> {
+    await answerMyInvitation(id, answer)
   }
 
   setMemberRole(userId: string, role: OrganizationRole): Promise<OrganizationMember[]> {
