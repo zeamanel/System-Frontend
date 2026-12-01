@@ -19,7 +19,7 @@ export const OCCUPATIONS: readonly Occupation[] = [
   {
     id: 'student',
     labelKey: 'occupation.student',
-    templateTypes: ['official_application_letter', 'cover_letter', 'appeal_letter', 'fee_deferral', 'recommendation_letter', 'sworn_affidavit_declaration', 'national_id_application', 'passport_renewal'],
+    templateTypes: ['cover_letter', 'official_application_letter', 'appeal_letter', 'fee_deferral', 'recommendation_letter', 'sworn_affidavit_declaration', 'national_id_application', 'passport_renewal'],
   },
   {
     id: 'employee',
@@ -34,37 +34,37 @@ export const OCCUPATIONS: readonly Occupation[] = [
   {
     id: 'business_owner',
     labelKey: 'occupation.business_owner',
-    templateTypes: ['proforma_invoice', 'commercial_invoice', 'goods_supply_agreement', 'service_agreement', 'payment_demand_letter', 'vat_monthly_report', 'commercial_lease_agreement', 'company_board_resolution', 'institutional_cooperation_letter', 'internal_office_memo', 'purchase_requisition_request'],
+    templateTypes: ['proforma_invoice', 'commercial_invoice', 'purchase_order', 'delivery_note', 'company_profile', 'goods_supply_agreement', 'service_agreement', 'payment_demand_letter', 'withholding_tax_receipt', 'vat_monthly_report', 'monthly_payroll', 'non_disclosure_agreement', 'commercial_lease_agreement', 'company_board_resolution', 'institutional_cooperation_letter', 'internal_office_memo', 'purchase_requisition_request'],
   },
   {
     id: 'hr_admin',
     labelKey: 'occupation.hr_admin',
-    templateTypes: ['employment_offer_letter', 'employment_contract', 'employment_termination_letter', 'employee_warning_letter', 'work_experience_certificate', 'salary_confirmation_letter', 'resignation_letter', 'internal_office_memo', 'authority_delegation_letter', 'official_meeting_notice', 'salary_advance_application', 'employee_explanation_letter'],
+    templateTypes: ['employment_offer_letter', 'employment_contract', 'monthly_payroll', 'employee_clearance_certificate', 'employment_termination_letter', 'employee_warning_letter', 'work_experience_certificate', 'salary_confirmation_letter', 'resignation_letter', 'internal_office_memo', 'authority_delegation_letter', 'official_meeting_notice', 'salary_advance_application', 'employee_explanation_letter', 'domestic_worker_contract'],
   },
   {
     id: 'accountant',
     labelKey: 'occupation.accountant',
-    templateTypes: ['vat_return_worksheet', 'vat_monthly_report', 'proforma_invoice', 'commercial_invoice', 'payment_receipt_acknowledgement', 'debt_acknowledgement', 'payment_demand_letter', 'purchase_requisition_request', 'field_mission_per_diem_request', 'salary_advance_application'],
+    templateTypes: ['monthly_payroll', 'withholding_tax_receipt', 'vat_return_worksheet', 'vat_monthly_report', 'proforma_invoice', 'commercial_invoice', 'purchase_order', 'payment_receipt_acknowledgement', 'debt_acknowledgement', 'payment_demand_letter', 'purchase_requisition_request', 'field_mission_per_diem_request', 'salary_advance_application'],
   },
   {
     id: 'lawyer',
     labelKey: 'occupation.lawyer',
-    templateTypes: ['statement_of_claim', 'statement_of_defence', 'power_of_attorney', 'dispute_settlement_agreement', 'sworn_affidavit_declaration', 'last_will_and_testament', 'debt_acknowledgement', 'guarantor_undertaking'],
+    templateTypes: ['statement_of_claim', 'statement_of_defence', 'power_of_attorney', 'dispute_settlement_agreement', 'sworn_affidavit_declaration', 'last_will_and_testament', 'debt_acknowledgement', 'guarantor_undertaking', 'non_disclosure_agreement', 'broker_commission_agreement'],
   },
   {
     id: 'print_shop',
     labelKey: 'occupation.print_shop',
-    templateTypes: ['power_of_attorney', 'authorization_letter', 'vehicle_sale_contract', 'lease_agreement', 'house_condominium_sale_contract', 'sworn_affidavit_declaration', 'official_application_letter', 'loan_agreement'],
+    templateTypes: ['power_of_attorney', 'authorization_letter', 'vehicle_sale_contract', 'lease_agreement', 'house_condominium_sale_contract', 'sworn_affidavit_declaration', 'official_application_letter', 'loan_agreement', 'cover_letter', 'equb_agreement', 'idir_bylaws', 'domestic_worker_contract', 'visa_invitation_letter'],
   },
   {
     id: 'real_estate',
     labelKey: 'occupation.real_estate',
-    templateTypes: ['lease_agreement', 'commercial_lease_agreement', 'house_condominium_sale_contract', 'lease_termination_notice', 'gift_deed', 'spousal_property_consent', 'power_of_attorney'],
+    templateTypes: ['lease_agreement', 'broker_commission_agreement', 'commercial_lease_agreement', 'house_condominium_sale_contract', 'lease_termination_notice', 'gift_deed', 'spousal_property_consent', 'power_of_attorney'],
   },
   {
     id: 'freelancer',
     labelKey: 'occupation.freelancer',
-    templateTypes: ['service_agreement', 'proforma_invoice', 'commercial_invoice', 'payment_receipt_acknowledgement', 'payment_demand_letter', 'recommendation_letter', 'cover_letter'],
+    templateTypes: ['service_agreement', 'proforma_invoice', 'non_disclosure_agreement', 'company_profile', 'commercial_invoice', 'payment_receipt_acknowledgement', 'payment_demand_letter', 'recommendation_letter', 'cover_letter', 'project_proposal'],
   },
   {
     id: 'farmer',

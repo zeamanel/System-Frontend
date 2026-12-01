@@ -210,6 +210,85 @@
       "pageCount": 2
     },
     {
+      "id": "d7e8f9a0-0010-4000-8000-000000000010",
+      "slug": "cover-letter-generic",
+      "category": "employment_hr",
+      "popularity": 90,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Job Application Letter",
+        "am": "የሥራ ማመልከቻ ደብዳቤ",
+        "om": "Xalayaa Iyyannoo Hojii"
+      },
+      "description": {
+        "en": "Application letter for an advertised vacancy: the position and where it was advertised, your qualifications and experience, and the documents attached, to send with your CV.",
+        "am": "ለወጣ የሥራ ማስታወቂያ የሚቀርብ ማመልከቻ፦ የሥራ መደቡና የወጣበት ቦታ፣ የትምህርት ዝግጅትዎና የሥራ ልምድዎ፣ እና የተያያዙ ሰነዶች፤ ከCVዎ ጋር የሚላክ።",
+        "om": "Xalayaa iyyannoo beeksisa hojii bahe tokkoof: gahee hojii fi bakka itti beeksifame, qophii barnootaa fi muuxannoo kee, fi galmeewwan walitti qabsiifaman; CV kee wajjin ergama."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Your Full Name, Phone & Email",
+            "am": "ሙሉ ስምዎ፣ ስልክና ኢሜይል",
+            "om": "Maqaa Guutuu, Bilbilaa fi Imeelii Kee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Position Applied For & Organization",
+            "am": "የሚያመለክቱበት የሥራ መደብና መሥሪያ ቤት",
+            "om": "Gahee Hojii Iyyattu fi Dhaabbata"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Where & When the Vacancy Was Advertised (and Reference No.)",
+            "am": "ማስታወቂያው የወጣበት ቦታና ቀን (እና የማስታወቂያ ቁጥር)",
+            "om": "Bakka fi Guyyaa Beeksisni Itti Bahe (fi Lakk. Beeksisaa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Education, Experience & Key Skills",
+            "am": "የትምህርት ዝግጅት፣ የሥራ ልምድና ዋና ክህሎቶች",
+            "om": "Barnoota, Muuxannoo fi Dandeettii Ijoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Why You Want This Job / This Organization",
+            "am": "ይህን ሥራ / ይህን መሥሪያ ቤት ለምን እንደፈለጉ",
+            "om": "Maaliif Hojii / Dhaabbata Kana Akka Barbaaddu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (CV, Certificates…)",
+            "am": "የተያያዙ ሰነዶች (CV፣ የትምህርት ማስረጃ…)",
+            "om": "Galmeewwan Walitti Qabsiifaman (CV, Ragaa Barnootaa…)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Applicant details & date",
+        "Addressee & subject",
+        "Position and vacancy reference",
+        "Qualifications & experience",
+        "Closing & attachments"
+      ],
+      "pageCount": 1
+    },
+    {
       "id": "d7e8f9a0-0003-4000-8000-000000000003",
       "slug": "kebele-id-application",
       "category": "government_administrative",
@@ -925,6 +1004,85 @@
         "Challenges, solutions & next focus"
       ],
       "pageCount": 3
+    },
+    {
+      "id": "d7e8f9a0-0090-4000-8000-000000000090",
+      "slug": "monthly-payroll-sheet",
+      "category": "employment_hr",
+      "popularity": 84,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Monthly Payroll Sheet",
+        "am": "የወር ደመወዝ መክፈያ ሠንጠረዥ (ፔሮል)",
+        "om": "Gabatee Kaffaltii Mindaa Ji'aa (Peeroolii)"
+      },
+      "description": {
+        "en": "Monthly payroll with each employee's gross pay, income tax, 7% pension and net pay, and the totals to remit (income tax, employee and employer pension), calculated by SenedDesk.",
+        "am": "የእያንዳንዱ ሠራተኛ ጠቅላላ ክፍያ፣ የገቢ ግብር፣ 7% የጡረታ መዋጮና የተጣራ ክፍያ፣ እንዲሁም ገቢ የሚደረጉ ድምሮች (የገቢ ግብር፣ የሠራተኛና የአሠሪ ጡረታ) በSenedDesk የሚሰሉበት የወር ፔሮል።",
+        "om": "Peeroolii ji'aa kaffaltii waliigalaa hojjetaa tokkoon tokkoo, gibira galii, soorama 7% fi kaffaltii qulqulluu, akkasumas ida'ama galii ta'u (gibira galii, soorama hojjetaa fi hojjechiisaa) SenedDesk'n herregu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Employer Name",
+            "am": "የአሠሪው ስም",
+            "om": "Maqaa Hojjechiisaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Payroll Month (e.g. Tikimt 2018 E.C.)",
+            "am": "የደመወዝ ወር (ለምሳሌ ጥቅምት 2018 ዓ.ም.)",
+            "om": "Ji'a Mindaa (fkn. Onkoloolessa 2018 A.L.H.)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Employees, one per line: Name, Position, Basic salary, Taxable allowances, Non-taxable allowances, Other deductions",
+            "am": "ሠራተኞች፣ በአንድ መስመር አንድ፦ ስም፣ የሥራ መደብ፣ መሠረታዊ ደመወዝ፣ ግብር የሚከፈልባቸው አበሎች፣ ግብር የማይከፈልባቸው አበሎች፣ ሌሎች ተቀናሾች",
+            "om": "Hojjettoota, sarara tokkotti tokko: Maqaa, Gahee Hojii, Mindaa Bu’uuraa, Abbaltii Gibirri Irraa Kaffalamu, Abbaltii Gibirri Irraa Hin Kaffalamne, Hir’isa Biroo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Employer TIN",
+            "am": "የአሠሪው የግብር ከፋይ መለያ ቁጥር (TIN)",
+            "om": "Lakk. Eenyummaa Gibira Kaffalaa Hojjechiisaa (TIN)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Pension Deducted? (yes / no)",
+            "am": "የጡረታ መዋጮ ይቀነሳል? (አዎ / አይ)",
+            "om": "Sooramni Ni Hir'ifamaa? (eeyyee / lakki)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Prepared by / Checked by / Approved by",
+            "am": "ያዘጋጀው / ያረጋገጠው / ያጸደቀው",
+            "om": "Kan Qopheesse / Kan Mirkaneesse / Kan Raggaasise"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Employer, month & TIN",
+        "Payroll table (gross, tax, pension, net)",
+        "Totals",
+        "Amounts to remit (income tax, pension)",
+        "Prepared / checked / approved"
+      ],
+      "pageCount": 1
     },
     {
       "id": "d7e8f9a0-0009-4000-8000-000000000009",
@@ -2130,6 +2288,93 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0091-4000-8000-000000000091",
+      "slug": "employee-clearance-certificate",
+      "category": "employment_hr",
+      "popularity": 80,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Employee Clearance Certificate",
+        "am": "የሠራተኛ ክሊራንስ (ከዕዳ ነጻ ማረጋገጫ)",
+        "om": "Ragaa Qulqullina Hojjetaa (Kiliraansii)"
+      },
+      "description": {
+        "en": "Clearance for an employee leaving the organization: each department confirms that property, cash advances, loans and documents have been returned or settled.",
+        "am": "ድርጅቱን ለሚለቅ ሠራተኛ የሚሰጥ ክሊራንስ፦ እያንዳንዱ የሥራ ክፍል ንብረት፣ የቅድሚያ ክፍያ፣ ብድርና ሰነዶች መመለሳቸውን ወይም መወራረዳቸውን ያረጋግጣል።",
+        "om": "Kiliraansii hojjetaa dhaabbata gadhiisuuf: kutaan hojii tokkoon tokkoo qabeenyi, kaffaltiin duraa, liqiifi galmeewwan deebi'uu ykn herregamuu isaanii mirkaneessa."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization Name",
+            "am": "የድርጅቱ ስም",
+            "om": "Maqaa Dhaabbataa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Employee Full Name",
+            "am": "የሠራተኛው ሙሉ ስም",
+            "om": "Maqaa Guutuu Hojjetaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Position & Department",
+            "am": "የሥራ መደብና የሥራ ክፍል",
+            "om": "Gahee Hojii fi Kutaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Last Working Day & Reason for Leaving",
+            "am": "የመጨረሻ የሥራ ቀንና የመልቀቂያ ምክንያት",
+            "om": "Guyyaa Hojii Dhumaa fi Sababa Gadhiisuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Departments & Status, one per line (e.g. Store: cleared; Finance: advance of 2,000 outstanding)",
+            "am": "የሥራ ክፍሎችና ሁኔታ፣ በአንድ መስመር አንድ (ለምሳሌ ንብረት ክፍል፦ ተመልሷል፤ ፋይናንስ፦ 2,000 ቅድሚያ ያልተወራረደ)",
+            "om": "Kutaalee fi Haala, sarara tokkotti tokko (fkn. Kuusaa: qulqullaa'eera; Faayinaansii: kaffaltii duraa 2,000 hin herregamne)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Employee ID No.",
+            "am": "የሠራተኛው መለያ ቁጥር",
+            "om": "Lakk. Eenyummaa Hojjetaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Organization & employee details",
+        "Department clearance table",
+        "Outstanding items",
+        "Final clearance statement",
+        "HR signature & stamp"
+      ],
+      "pageCount": 1
+    },
+    {
       "id": "d7e8f9a0-0022-4000-8000-000000000022",
       "slug": "vehicle-rental-agreement",
       "category": "legal_property",
@@ -2397,6 +2642,93 @@
         "Applicant signature & approvals"
       ],
       "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0095-4000-8000-000000000095",
+      "slug": "equb-agreement",
+      "category": "personal_social",
+      "popularity": 79,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Equb Agreement & Rules",
+        "am": "የዕቁብ ስምምነትና መተዳደሪያ ደንብ",
+        "om": "Waliigaltee fi Seera Iqqubii"
+      },
+      "description": {
+        "en": "Written agreement for an Equb: the members, the contribution and how often, the payout each round and the order of draws, guarantors, and what happens when someone pays late or stops.",
+        "am": "የዕቁብ የጽሑፍ ስምምነት፦ አባላቱ፣ መዋጮውና የሚከፈልበት ጊዜ፣ በየዙሩ የሚወጣው ገንዘብና የዕጣ ቅደም ተከተል፣ ዋሶች፣ እና አባል ሲዘገይ ወይም ሲያቋርጥ ምን እንደሚሆን።",
+        "om": "Waliigaltee barreeffamaa iqqubii: miseensota, gumaacha fi yeroo itti kaffalamu, maallaqa marsaa tokkoon ba'u fi tartiiba ixaa, wabii, fi miseensi yoo tursiise ykn addaan kute maal akka ta'u."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Equb Name & Organizer (ሰብሳቢ)",
+            "am": "የዕቁቡ ስምና ሰብሳቢ",
+            "om": "Maqaa Iqqubii fi Qindeessaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Contribution per Member per Round (ETB)",
+            "am": "የአንድ አባል የአንድ ዙር መዋጮ (ብር)",
+            "om": "Gumaacha Miseensa Tokkoo Marsaa Tokkotti (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How Often (weekly / monthly) & Start Date",
+            "am": "በምን ያህል ጊዜ (በሳምንት / በወር) እና የሚጀመርበት ቀን",
+            "om": "Yeroo Hammamiin (torbaan / ji'a) fi Guyyaa Jalqabaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Members, one per line (Name & Phone)",
+            "am": "አባላት፣ በአንድ መስመር አንድ (ስምና ስልክ)",
+            "om": "Miseensota, sarara tokkotti tokko (Maqaa fi Bilbila)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Order of Draws, Guarantors & Rules for Late Payment or Leaving",
+            "am": "የዕጣ አወጣጥ፣ ዋሶች፣ እና የዘገየ ክፍያ ወይም የማቋረጥ ደንቦች",
+            "om": "Tartiiba Ixaa, Wabii fi Seera Kaffaltii Tursiifamee ykn Addaan Kutuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Treasurer & Meeting Place",
+            "am": "ገንዘብ ያዥና የመሰብሰቢያ ቦታ",
+            "om": "Qabdaa Maallaqaa fi Bakka Walgahii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names)",
+            "am": "ምስክሮች (ስም)",
+            "om": "Ragaawwan (Maqaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Equb name, organizer & purpose",
+        "Contribution, frequency & payout per round",
+        "Members & draw order",
+        "Guarantors, late payment & leaving",
+        "Signatures & witnesses"
+      ],
+      "pageCount": 2
     },
     {
       "id": "d7e8f9a0-0016-4000-8000-000000000016",
@@ -2853,6 +3185,117 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0093-4000-8000-000000000093",
+      "slug": "purchase-order",
+      "category": "business_finance",
+      "popularity": 78,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Purchase Order",
+        "am": "የግዥ ትዕዛዝ (ፐርቼዝ ኦርደር)",
+        "om": "Ajaja Bittaa"
+      },
+      "description": {
+        "en": "Order to a supplier with the items, quantities and prices, the totals with VAT calculated by SenedDesk, delivery place and date, and payment terms.",
+        "am": "ለአቅራቢ የሚሰጥ የግዥ ትዕዛዝ፦ ዕቃዎች፣ ብዛትና ዋጋ፣ ተ.እ.ታን ጨምሮ በSenedDesk የሚሰሉ ድምሮች፣ የማስረከቢያ ቦታና ቀን፣ እና የክፍያ ሁኔታ።",
+        "om": "Ajaja dhiyeessaaf kennamu: meeshaalee, baay'ina fi gatii, ida'ama VAT dabalatee SenedDesk'n herregamu, bakka fi guyyaa dhiyeessaa, fi haala kaffaltii."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Buyer Organization",
+            "am": "ገዥው ድርጅት",
+            "om": "Dhaabbata Bitaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Supplier Name",
+            "am": "የአቅራቢው ስም",
+            "om": "Maqaa Dhiyeessaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "PO Number & Date",
+            "am": "የትዕዛዝ ቁጥርና ቀን",
+            "om": "Lakk. fi Guyyaa Ajajaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Items, one per line: Description, Quantity, Unit price",
+            "am": "ዕቃዎች፣ በአንድ መስመር አንድ፦ መግለጫ፣ ብዛት፣ የአንዱ ዋጋ",
+            "om": "Meeshaalee, sarara tokkotti tokko: Ibsa, Baay'ina, Gatii Tokkoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Delivery Place & Date",
+            "am": "የማስረከቢያ ቦታና ቀን",
+            "om": "Bakka fi Guyyaa Dhiyeessaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Supplier TIN",
+            "am": "የአቅራቢው TIN",
+            "om": "TIN Dhiyeessaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Quotation / Proforma Reference",
+            "am": "የዋጋ ማቅረቢያ / ፕሮፎርማ ቁጥር",
+            "om": "Lakk. Gatii Dhiyeessaa / Proformaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Payment Terms",
+            "am": "የክፍያ ሁኔታ",
+            "om": "Haala Kaffaltii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "VAT Charged? (yes / no)",
+            "am": "ተ.እ.ታ ይከፈላል? (አዎ / አይ)",
+            "om": "VAT Ni Kaffalamaa? (eeyyee / lakki)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "PO number & date",
+        "Buyer & supplier",
+        "Items table (quantity, unit price, total)",
+        "Subtotal, VAT & grand total",
+        "Delivery, payment terms & signature"
+      ],
+      "pageCount": 1
+    },
+    {
       "id": "d7e8f9a0-0023-4000-8000-000000000023",
       "slug": "business-partnership-agreement",
       "category": "business_finance",
@@ -3215,6 +3658,93 @@
         "Commitment & signature"
       ],
       "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0096-4000-8000-000000000096",
+      "slug": "idir-bylaws",
+      "category": "personal_social",
+      "popularity": 77,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Idir Bylaws",
+        "am": "የዕድር መተዳደሪያ ደንብ",
+        "om": "Dambii Bulchiinsa Idirii"
+      },
+      "description": {
+        "en": "Bylaws for an Idir: its name and purpose, membership and contributions, the support given on a death and to whom, the committee and meetings, fines, money management and how the bylaws change.",
+        "am": "የዕድር መተዳደሪያ ደንብ፦ ስሙና ዓላማው፣ አባልነትና መዋጮ፣ በሞት ጊዜ የሚሰጠው ድጋፍና ለማን፣ ኮሚቴውና ስብሰባዎች፣ ቅጣቶች፣ የገንዘብ አያያዝ እና ደንቡ እንዴት እንደሚሻሻል።",
+        "om": "Dambii idirii: maqaa fi kaayyoo isaa, miseensummaa fi gumaacha, deeggarsa du'a irratti kennamu fi eenyuuf, koree fi walgahii, adabbii, bulchiinsa maallaqaa fi dambiin akkamitti akka fooyya'u."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Idir Name, Area (Kebele / Woreda) & Founding Date",
+            "am": "የዕድሩ ስም፣ አካባቢ (ቀበሌ / ወረዳ) እና የተመሠረተበት ቀን",
+            "om": "Maqaa Idirii, Naannoo (Ganda / Aanaa) fi Guyyaa Hundeeffame"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Registration Fee & Monthly Contribution (ETB)",
+            "am": "የመመዝገቢያ ክፍያና ወርሃዊ መዋጮ (ብር)",
+            "om": "Kaffaltii Galmee fi Gumaacha Ji'aa (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Support on a Death: Amounts, Services & Who Is Covered (member, spouse, children, parents)",
+            "am": "በሞት ጊዜ የሚደረግ ድጋፍ፦ መጠን፣ አገልግሎቶችና የሚሸፈኑት (አባል፣ የትዳር አጋር፣ ልጆች፣ ወላጆች)",
+            "om": "Deeggarsa Du'aa: Hamma, Tajaajila fi Kan Haguugaman (miseensa, haadha/abbaa manaa, ijoollee, warra)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Committee Positions, Term of Office & Meetings",
+            "am": "የኮሚቴ ኃላፊነቶች፣ የአገልግሎት ዘመንና ስብሰባዎች",
+            "om": "Gahee Koree, Yeroo Tajaajilaa fi Walgahii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Fines & Rules (absence, late payment, conduct)",
+            "am": "ቅጣቶችና ደንቦች (መቅረት፣ የዘገየ ክፍያ፣ ሥነ ምግባር)",
+            "om": "Adabbii fi Seera (hafuu, kaffaltii tursiisuu, amala)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Bank Account & Signatories",
+            "am": "የባንክ ሂሳብና ፈራሚዎች",
+            "om": "Herrega Baankii fi Mallatteessitoota"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Other Services (illness, weddings, loans of items)",
+            "am": "ሌሎች አገልግሎቶች (ሕመም፣ ሠርግ፣ የዕቃ ውሰት)",
+            "om": "Tajaajila Biroo (dhukkuba, cidha, meeshaa liqeessuu)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Name, area & objectives",
+        "Membership & contributions",
+        "Support on a death",
+        "Committee, general assembly & meetings",
+        "Fines, money management, amendment & dissolution"
+      ],
+      "pageCount": 3
     },
     {
       "id": "d7e8f9a0-0025-4000-8000-000000000025",
@@ -3608,6 +4138,117 @@
         "Delegation period & reason",
         "Scope of authority & limits",
         "Signature & copies"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0092-4000-8000-000000000092",
+      "slug": "withholding-tax-receipt",
+      "category": "business_finance",
+      "popularity": 76,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Withholding Tax Receipt",
+        "am": "የቅድመ ግብር (ዊዝሆልዲንግ) ደረሰኝ",
+        "om": "Nagahee Gibira Qabamee (Withholding)"
+      },
+      "description": {
+        "en": "Receipt the payer gives the supplier for income tax withheld on a payment for goods or services, with both TINs, the invoice, the amount and the tax withheld, calculated by SenedDesk.",
+        "am": "ከፋዩ ለዕቃ ወይም ለአገልግሎት ክፍያ ላይ ቀንሶ ያስቀረውን የገቢ ግብር የሚያሳይ ለአቅራቢው የሚሰጥ ደረሰኝ፤ የሁለቱም TIN፣ ደረሰኙ፣ መጠኑና የተቀነሰው ግብር በSenedDesk ይሰላሉ።",
+        "om": "Nagahee kaffalaan dhiyeessaaf kennu, gibira galii kaffaltii meeshaa ykn tajaajilaa irraa qabame agarsiisu; TIN lamaan, nagahee, hamma fi gibira qabame SenedDesk'n herregama."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Withholding Agent (Payer) Name",
+            "am": "ቀናሽ (ከፋይ) ድርጅት ስም",
+            "om": "Maqaa Qabaa (Kaffalaa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Withholding Agent TIN",
+            "am": "የቀናሹ TIN",
+            "om": "TIN Qabaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Supplier (Payee) Name",
+            "am": "የአቅራቢው (ተከፋዩ) ስም",
+            "om": "Maqaa Dhiyeessaa (Kaffalamaa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Supplier TIN",
+            "am": "የአቅራቢው TIN",
+            "om": "TIN Dhiyeessaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Supplier Invoice No. & Date",
+            "am": "የአቅራቢው ደረሰኝ ቁጥርና ቀን",
+            "om": "Lakk. fi Guyyaa Nagahee Dhiyeessaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Goods or Services (and description)",
+            "am": "ዕቃ ወይስ አገልግሎት (እና መግለጫ)",
+            "om": "Meeshaa moo Tajaajila (fi ibsa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Amount Before VAT (ETB)",
+            "am": "ተ.እ.ታ ሳይጨምር የክፍያ መጠን (ብር)",
+            "om": "Hamma VAT Dura (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Receipt Serial No.",
+            "am": "የደረሰኝ ተራ ቁጥር",
+            "om": "Lakk. Tartiiba Nagahee"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Rate Applied, % (if not the standard 3%)",
+            "am": "የተቀነሰበት መጣኔ፣ % (ከመደበኛው 3% ውጭ ከሆነ)",
+            "om": "Dhibbeentaa, % (3% idilee yoo hin taane)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Receipt number & date",
+        "Withholding agent & supplier (TINs)",
+        "Invoice & payment details",
+        "Tax withheld (figures and words)",
+        "Signature & stamp"
       ],
       "pageCount": 1
     },
@@ -4024,6 +4665,109 @@
         "Attachments, CC & Signature"
       ],
       "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0097-4000-8000-000000000097",
+      "slug": "domestic-worker-contract",
+      "category": "employment_hr",
+      "popularity": 75,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Domestic Worker Employment Contract",
+        "am": "የቤት ሠራተኛ የቅጥር ውል",
+        "om": "Waliigaltee Qacarrii Hojjetaa Manaa"
+      },
+      "description": {
+        "en": "Employment contract between a household and a domestic worker: duties, wage and pay day, working hours and rest, leave, food and accommodation, and how either side may end it.",
+        "am": "በቤተሰብና በቤት ሠራተኛ መካከል የሚደረግ የቅጥር ውል፦ ተግባራት፣ ደመወዝና የክፍያ ቀን፣ የሥራ ሰዓትና ዕረፍት፣ ፈቃድ፣ ምግብና መኖሪያ፣ እና ውሉ እንዴት እንደሚቋረጥ።",
+        "om": "Waliigaltee qacarrii maatii fi hojjetaa manaa gidduutti: hojii, mindaa fi guyyaa kaffaltii, sa'aatii hojii fi boqonnaa, hayyama, nyaata fi bakka jireenyaa, fi akkamitti akka addaan cituu danda'u."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Employer Name & Address",
+            "am": "የአሠሪው ስምና አድራሻ",
+            "om": "Maqaa fi Teessoo Hojjechiisaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Worker Full Name, Age & ID",
+            "am": "የሠራተኛዋ/ው ሙሉ ስም፣ ዕድሜና መታወቂያ",
+            "om": "Maqaa Guutuu, Umurii fi Eenyummaa Hojjetaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Duties",
+            "am": "ተግባራት",
+            "om": "Hojiiwwan"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Monthly Wage (ETB) & Pay Day",
+            "am": "ወርሃዊ ደመወዝ (ብር) እና የክፍያ ቀን",
+            "om": "Mindaa Ji'aa (Birr) fi Guyyaa Kaffaltii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Working Hours, Weekly Rest Day & Leave",
+            "am": "የሥራ ሰዓት፣ ሳምንታዊ የዕረፍት ቀንና ፈቃድ",
+            "om": "Sa'aatii Hojii, Guyyaa Boqonnaa Torbanii fi Hayyama"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Food & Accommodation Provided",
+            "am": "የሚቀርብ ምግብና መኖሪያ",
+            "om": "Nyaata fi Bakka Jireenyaa Kennamu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Start Date & Trial Period",
+            "am": "የሚጀመርበት ቀንና የሙከራ ጊዜ",
+            "om": "Guyyaa Jalqabaa fi Yeroo Qormaataa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Notice to End the Contract",
+            "am": "ውሉን ለማቋረጥ የሚሰጥ ማስጠንቀቂያ",
+            "om": "Beeksisa Waliigaltee Addaan Kutuuf"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Guarantor (Name & Phone)",
+            "am": "ዋስ (ስምና ስልክ)",
+            "om": "Wabii (Maqaa fi Bilbila)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Parties",
+        "Duties & place of work",
+        "Wage & payment",
+        "Hours, rest & leave",
+        "Food, accommodation, termination & signatures"
+      ],
+      "pageCount": 2
     },
     {
       "id": "d7e8f9a0-0085-4000-8000-000000000085",
@@ -4744,6 +5488,101 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0100-4000-8000-000000000100",
+      "slug": "company-profile",
+      "category": "business_finance",
+      "popularity": 74,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Company Profile",
+        "am": "የድርጅት መገለጫ (ካምፓኒ ፕሮፋይል)",
+        "om": "Seenaa Dhaabbataa (Profaayilii Kampaanii)"
+      },
+      "description": {
+        "en": "Company profile for tenders and new clients: who you are, licences and registration, services or products, past projects and clients, team and equipment, and contacts.",
+        "am": "ለጨረታና ለአዲስ ደንበኞች የሚቀርብ የድርጅት መገለጫ፦ ማንነትዎ፣ ፈቃድና ምዝገባ፣ አገልግሎቶች ወይም ምርቶች፣ የተሠሩ ሥራዎችና ደንበኞች፣ ባለሙያዎችና መሣሪያዎች፣ እና አድራሻ።",
+        "om": "Seenaa dhaabbataa caalbaasii fi maamiltoota haaraaf: eenyummaa keessan, hayyamaa fi galmee, tajaajila ykn oomisha, pirojektoota darban fi maamiltoota, ogeeyyii fi meeshaalee, fi teessoo."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Company Name & Legal Form (PLC, sole proprietor…)",
+            "am": "የድርጅቱ ስምና ሕጋዊ ዓይነት (ኃ.የተ.የግ.ማ፣ የግል…)",
+            "om": "Maqaa fi Akaakuu Seeraa Dhaabbataa (PLC, dhuunfaa…)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Year Established, Trade Licence & TIN",
+            "am": "የተቋቋመበት ዓመት፣ የንግድ ፈቃድና TIN",
+            "om": "Bara Hundeeffame, Hayyama Daldalaa fi TIN"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Services or Products",
+            "am": "አገልግሎቶች ወይም ምርቶች",
+            "om": "Tajaajila ykn Oomisha"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Past Projects & Clients (with years)",
+            "am": "የተሠሩ ሥራዎችና ደንበኞች (ከነዓመቱ)",
+            "om": "Pirojektoota Darban fi Maamiltoota (bara wajjin)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Address, Phone, Email & Website",
+            "am": "አድራሻ፣ ስልክ፣ ኢሜይልና ድረ ገጽ",
+            "om": "Teessoo, Bilbila, Imeelii fi Weebsaayitii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Key Staff & Equipment",
+            "am": "ዋና ባለሙያዎችና መሣሪያዎች",
+            "om": "Ogeeyyii Ijoo fi Meeshaalee"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Mission & Vision",
+            "am": "ተልዕኮና ራዕይ",
+            "om": "Ergama fi Mul’ata"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Certifications, Grade & Memberships",
+            "am": "የምስክር ወረቀቶች፣ ደረጃና አባልነቶች",
+            "om": "Ragaalee, Sadarkaa fi Miseensummaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "About the company",
+        "Registration & licences",
+        "Services or products",
+        "Experience & clients",
+        "Team, equipment & contacts"
+      ],
+      "pageCount": 3
+    },
+    {
       "id": "d7e8f9a0-0083-4000-8000-000000000083",
       "slug": "book-narrative-chapter",
       "category": "books_publishing",
@@ -5048,6 +5887,196 @@
         "Repayment Terms",
         "Default",
         "Signatures & Witnesses"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0099-4000-8000-000000000099",
+      "slug": "non-disclosure-agreement",
+      "category": "business_finance",
+      "popularity": 73,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Non-Disclosure Agreement (NDA)",
+        "am": "የምስጢር ጥበቃ ስምምነት",
+        "om": "Waliigaltee Iccitii Eeguu"
+      },
+      "description": {
+        "en": "Confidentiality agreement, one-way or mutual: what counts as confidential, the purpose it may be used for, how long the duty lasts, what is excluded, and returning information at the end.",
+        "am": "የአንድ ወገን ወይም የሁለትዮሽ የምስጢር ጥበቃ ስምምነት፦ ምስጢር የሚባለው ምን እንደሆነ፣ የሚውልበት ዓላማ፣ ግዴታው የሚቆይበት ጊዜ፣ የማይካተቱት፣ እና በመጨረሻ መረጃውን መመለስ።",
+        "om": "Waliigaltee iccitii, gama tokkoo ykn gama lamaanii: maaltu iccitii akka ta'e, kaayyoo itti fayyadamu, dirqamni hammam akka turu, kan hin hammatamne, fi dhuma irratti odeeffannoo deebisuu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Disclosing Party (Name & Address)",
+            "am": "መረጃ ሰጪው ወገን (ስምና አድራሻ)",
+            "om": "Gama Odeeffannoo Kennu (Maqaa fi Teessoo)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Receiving Party (Name & Address)",
+            "am": "መረጃ ተቀባዩ ወገን (ስምና አድራሻ)",
+            "om": "Gama Odeeffannoo Fudhatu (Maqaa fi Teessoo)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Purpose of Sharing",
+            "am": "መረጃው የሚጋራበት ዓላማ",
+            "om": "Kaayyoo Qooddachuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "One-Way or Mutual",
+            "am": "የአንድ ወገን ወይስ የሁለትዮሽ",
+            "om": "Gama Tokkoo moo Gama Lamaanii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How Long Confidentiality Lasts",
+            "am": "ምስጢሩ የሚጠበቅበት ጊዜ",
+            "om": "Yeroo Iccitiin Itti Eegamu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Is Confidential (examples)",
+            "am": "ምስጢር የሆኑ መረጃዎች (ምሳሌዎች)",
+            "om": "Odeeffannoo Iccitii Ta'e (fakkeenya)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Penalty for Breach & Dispute Resolution",
+            "am": "ለጥሰት የሚጣል ቅጣትና የክርክር አፈታት",
+            "om": "Adabbii Cabsuu fi Furmaata Falmii"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Parties & purpose",
+        "Confidential information & exclusions",
+        "Obligations & permitted use",
+        "Term & return of information",
+        "Breach, disputes & signatures"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0103-4000-8000-000000000103",
+      "slug": "school-transfer-certificate",
+      "category": "education",
+      "popularity": 73,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "School Transfer / Leaving Certificate",
+        "am": "የትምህርት ቤት የዝውውር / የመልቀቂያ ማስረጃ",
+        "om": "Ragaa Jijjiirraa / Gadhiisa Mana Barumsaa"
+      },
+      "description": {
+        "en": "Certificate a school issues to a student who leaves or transfers: the grade completed and the academic year, promotion status, conduct, fees settled and the reason for leaving.",
+        "am": "ትምህርት ቤት ለሚለቅ ወይም ለሚዛወር ተማሪ የሚሰጥ ማስረጃ፦ ያጠናቀቀው ክፍልና የትምህርት ዘመን፣ የማለፍ ሁኔታ፣ ሥነ ምግባር፣ የተከፈሉ ክፍያዎችና የመልቀቂያ ምክንያት።",
+        "om": "Ragaa manni barumsaa barataa gadhiisu ykn jijjiiramuuf kennu: kutaa xumure fi bara barnootaa, haala darbuu, amala, kaffaltii xumurame fi sababa gadhiisuu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "School Name & Address",
+            "am": "የትምህርት ቤቱ ስምና አድራሻ",
+            "om": "Maqaa fi Teessoo Mana Barumsaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Student Full Name, Sex, Date of Birth & ID No.",
+            "am": "የተማሪው ሙሉ ስም፣ ፆታ፣ የትውልድ ቀንና መለያ ቁጥር",
+            "om": "Maqaa Guutuu, Saala, Guyyaa Dhalootaa fi Lakk. Eenyummaa Barataa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Last Grade Attended & Academic Year (E.C.)",
+            "am": "የተማረበት የመጨረሻ ክፍልና የትምህርት ዘመን (ዓ.ም.)",
+            "om": "Kutaa Dhumaa fi Bara Barnootaa (A.L.H.)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Result / Promotion Status",
+            "am": "ውጤት / የማለፍ ሁኔታ",
+            "om": "Bu'aa / Haala Darbuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Reason for Leaving & Date",
+            "am": "የመልቀቂያ ምክንያትና ቀን",
+            "om": "Sababa Gadhiisuu fi Guyyaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Conduct",
+            "am": "ሥነ ምግባር",
+            "om": "Amala"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Fees Settled?",
+            "am": "ክፍያዎች ተጠናቀዋል?",
+            "om": "Kaffaltiin Xumurameeraa?"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "School Transferring To",
+            "am": "የሚዛወርበት ትምህርት ቤት",
+            "om": "Mana Barumsaa Itti Jijjiiramu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "School header, reference & date",
+        "Student details",
+        "Grade, year & promotion status",
+        "Conduct, fees & reason for leaving",
+        "Director's signature & stamp"
       ],
       "pageCount": 1
     },
@@ -5362,6 +6391,196 @@
       "pageCount": 2
     },
     {
+      "id": "d7e8f9a0-0094-4000-8000-000000000094",
+      "slug": "delivery-note",
+      "category": "business_finance",
+      "popularity": 72,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Delivery Note / Goods Received Note",
+        "am": "የዕቃ ማስረከቢያ / መረከቢያ ሰነድ",
+        "om": "Ragaa Dhiyeessa / Fudhannaa Meeshaa"
+      },
+      "description": {
+        "en": "Note that goes with a delivery: the items and quantities delivered, the order it fills, the vehicle, and signatures of the person who delivered and the person who received them.",
+        "am": "ከዕቃ ርክክብ ጋር የሚሄድ ሰነድ፦ የተረከቡ ዕቃዎችና ብዛታቸው፣ የሚፈጽመው ትዕዛዝ፣ ተሽከርካሪው፣ እና ያስረከበውና የተረከበው ፊርማ።",
+        "om": "Ragaa dhiyeessa wajjin deemu: meeshaalee fi baay'ina dhiyaate, ajaja inni guutu, konkolaataa, fi mallattoo kan dhiyeessee fi kan fudhate."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Delivered by (Supplier)",
+            "am": "ያስረከበው (አቅራቢ)",
+            "om": "Kan Dhiyeesse (Dhiyeessaa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Delivered to (Customer)",
+            "am": "የተረከበው (ደንበኛ)",
+            "om": "Kan Fudhate (Maamila)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Delivery Note No. & Date",
+            "am": "የሰነዱ ቁጥርና ቀን",
+            "om": "Lakk. fi Guyyaa Ragaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Items Delivered, one per line: Description, Unit, Quantity",
+            "am": "የተረከቡ ዕቃዎች፣ በአንድ መስመር አንድ፦ መግለጫ፣ መለኪያ፣ ብዛት",
+            "om": "Meeshaalee Dhiyaatan, sarara tokkotti tokko: Ibsa, Safartuu, Baay'ina"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Purchase Order / Invoice Reference",
+            "am": "የግዥ ትዕዛዝ / የደረሰኝ ቁጥር",
+            "om": "Lakk. Ajaja Bittaa / Nagahee"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Vehicle Plate No. & Driver",
+            "am": "የተሽከርካሪ ሰሌዳ ቁጥርና አሽከርካሪ",
+            "om": "Lakk. Gabatee Konkolaataa fi Konkolaachisaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Remarks (shortages, damage)",
+            "am": "ማስታወሻ (ጉድለት፣ ጉዳት)",
+            "om": "Yaadannoo (hir'ina, miidhaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Note number & date",
+        "Supplier & customer",
+        "Items delivered (unit, quantity)",
+        "Condition & remarks",
+        "Delivered by / received by signatures"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0102-4000-8000-000000000102",
+      "slug": "project-proposal",
+      "category": "applications_certificates",
+      "popularity": 72,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Project Proposal / Concept Note",
+        "am": "የፕሮጀክት ሐሳብ ማቅረቢያ (ኮንሰፕት ኖት)",
+        "om": "Yaada Pirojektii (Concept Note)"
+      },
+      "description": {
+        "en": "Project proposal for a donor, government office or partner: the problem, objectives and activities, who benefits, expected results, the budget totalled by SenedDesk, and how progress is followed.",
+        "am": "ለለጋሽ፣ ለመንግሥት መሥሪያ ቤት ወይም ለአጋር የሚቀርብ የፕሮጀክት ሐሳብ፦ ችግሩ፣ ዓላማዎችና ተግባራት፣ ተጠቃሚዎች፣ የሚጠበቁ ውጤቶች፣ በSenedDesk የሚደመር በጀት፣ እና ክትትሉ።",
+        "om": "Yaada pirojektii arjooma kennaaf, waajjira mootummaa ykn michootaaf: rakkoo, kaayyoo fi gochaalee, fayyadamtoota, bu'aa eegamu, baajata SenedDesk'n ida'amu, fi hordoffii."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization & Contact Person",
+            "am": "ድርጅቱና አስተባባሪው",
+            "om": "Dhaabbata fi Nama Quunnamtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Project Title, Location & Duration",
+            "am": "የፕሮጀክቱ ርዕስ፣ ቦታና ቆይታ",
+            "om": "Mata Duree, Bakka fi Yeroo Pirojektii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Problem or Need",
+            "am": "ችግሩ ወይም ፍላጎቱ",
+            "om": "Rakkoo ykn Fedhii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Objectives & Main Activities",
+            "am": "ዓላማዎችና ዋና ተግባራት",
+            "om": "Kaayyoo fi Gochaalee Ijoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Beneficiaries & Expected Results",
+            "am": "ተጠቃሚዎችና የሚጠበቁ ውጤቶች",
+            "om": "Fayyadamtoota fi Bu'aa Eegamu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Budget, one line per item: Item, Amount (ETB)",
+            "am": "በጀት፣ በአንድ መስመር አንድ ዕቃ፦ ዝርዝር፣ መጠን (ብር)",
+            "om": "Baajata, sarara tokkotti tokko: Wanta, Hamma (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Donor / Call for Proposals Reference",
+            "am": "ለጋሹ / የጥሪ ማስታወቂያ ቁጥር",
+            "om": "Arjooma Kennaa / Lakk. Waamicha Yaadaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Monitoring, Evaluation & Sustainability",
+            "am": "ክትትል፣ ግምገማና ዘላቂነት",
+            "om": "Hordoffii, Madaallii fi Itti Fufiinsa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Partners & Their Roles",
+            "am": "አጋሮችና ድርሻቸው",
+            "om": "Michoota fi Gahee Isaanii"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Cover & summary",
+        "Background & problem",
+        "Objectives, activities & beneficiaries",
+        "Expected results & monitoring",
+        "Budget table & sustainability"
+      ],
+      "pageCount": 4
+    },
+    {
       "id": "d7e8f9a0-0080-4000-8000-000000000080",
       "slug": "book-outline",
       "category": "books_publishing",
@@ -5647,6 +6866,85 @@
       "pageCount": 2
     },
     {
+      "id": "d7e8f9a0-0101-4000-8000-000000000101",
+      "slug": "visa-invitation-letter",
+      "category": "applications_certificates",
+      "popularity": 71,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Visa Invitation / Sponsorship Letter",
+        "am": "የቪዛ ግብዣ / የስፖንሰርሺፕ ደብዳቤ",
+        "om": "Xalayaa Affeerraa / Deeggarsa Viizaa"
+      },
+      "description": {
+        "en": "Letter to an embassy or immigration office inviting a family member, friend or business guest: who you are, who you invite and why, the dates, where they will stay and who pays.",
+        "am": "የቤተሰብ አባልን፣ ጓደኛን ወይም የሥራ እንግዳን ለመጋበዝ ለኤምባሲ ወይም ለኢሚግሬሽን የሚጻፍ ደብዳቤ፦ ማንነትዎ፣ የሚጋብዙት ሰውና ምክንያቱ፣ ቀኖቹ፣ የሚያርፍበት ቦታና ወጪውን የሚሸፍነው።",
+        "om": "Xalayaa embaasii ykn waajjira imigireeshiniif barreeffamu, miseensa maatii, hiriyaa ykn keessummaa daldalaa affeeruuf: eenyummaa kee, nama affeertu fi sababa, guyyoota, bakka itti bulu fi kan baasii kaffalu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Your Name, Address & Status (citizen, resident, company)",
+            "am": "ስምዎ፣ አድራሻዎና ሁኔታዎ (ዜጋ፣ ነዋሪ፣ ድርጅት)",
+            "om": "Maqaa, Teessoo fi Haala Kee (lammii, jiraataa, dhaabbata)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Guest Full Name, Passport No. & Relationship",
+            "am": "የእንግዳው ሙሉ ስም፣ የፓስፖርት ቁጥርና ዝምድና",
+            "om": "Maqaa Guutuu, Lakk. Paaspoortii fi Firooma Keessummaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Embassy / Consulate or Immigration Office",
+            "am": "ኤምባሲ / ቆንስላ ወይም የኢሚግሬሽን ቢሮ",
+            "om": "Embaasii / Konsilaa ykn Waajjira Imigireeshinii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Purpose of Visit & Dates",
+            "am": "የጉብኝቱ ዓላማና ቀኖች",
+            "om": "Kaayyoo Daawwannaa fi Guyyoota"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Where the Guest Will Stay & Who Pays",
+            "am": "እንግዳው የሚያርፍበትና ወጪውን የሚሸፍነው",
+            "om": "Bakka Keessummaan Itti Bulu fi Kan Baasii Kaffalu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Documents Attached (ID, residence permit, bank statement…)",
+            "am": "የተያያዙ ሰነዶች (መታወቂያ፣ የመኖሪያ ፈቃድ፣ የባንክ መግለጫ…)",
+            "om": "Galmeewwan Walitti Qabsiifaman (Eenyummaa, hayyama jireenyaa, ibsa baankii…)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Host details & date",
+        "Addressee (embassy or office)",
+        "Guest details & relationship",
+        "Purpose, dates, stay & costs",
+        "Undertaking, signature & attachments"
+      ],
+      "pageCount": 1
+    },
+    {
       "id": "d7e8f9a0-0030-4000-8000-000000000030",
       "slug": "company-board-resolution",
       "category": "business_finance",
@@ -5860,6 +7158,93 @@
         "Signatures & Witnesses"
       ],
       "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0098-4000-8000-000000000098",
+      "slug": "broker-commission-agreement",
+      "category": "legal_property",
+      "popularity": 70,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Broker (Delala) Commission Agreement",
+        "am": "የደላላ የኮሚሽን ስምምነት",
+        "om": "Waliigaltee Komishinii Daldalaa (Dallaalaa)"
+      },
+      "description": {
+        "en": "Agreement between a client and a broker for the sale, purchase or rent of a house, land or vehicle: what the broker does, the commission and when it is paid, and how long the arrangement lasts.",
+        "am": "ቤት፣ መሬት ወይም ተሽከርካሪ ለመሸጥ፣ ለመግዛት ወይም ለማከራየት በደንበኛና በደላላ መካከል የሚደረግ ስምምነት፦ የደላላው ተግባር፣ ኮሚሽኑና የሚከፈልበት ጊዜ፣ እና ስምምነቱ የሚቆይበት ጊዜ።",
+        "om": "Waliigaltee maamilaa fi dallaalaa gidduutti mana, lafa ykn konkolaataa gurguruu, bituu ykn kireessuuf: hojii dallaalaa, komishinii fi yeroo itti kaffalamu, fi yeroo waliigalteen itti turu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Client Name (Seller / Buyer / Landlord / Tenant)",
+            "am": "የደንበኛው ስም (ሻጭ / ገዥ / አከራይ / ተከራይ)",
+            "om": "Maqaa Maamilaa (Gurgurtaa / Bitaa / Kireessaa / Kireeffataa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Broker Name, Phone & Licence No. (if any)",
+            "am": "የደላላው ስም፣ ስልክና የፈቃድ ቁጥር (ካለ)",
+            "om": "Maqaa, Bilbila fi Lakk. Hayyama Dallaalaa (yoo jiraate)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Property or Vehicle & What the Broker Must Do",
+            "am": "ንብረቱ ወይም ተሽከርካሪው እና ደላላው የሚሠራው",
+            "om": "Qabeenya ykn Konkolaataa fi Wanta Dallaalaan Hojjetu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Commission (e.g. 2% of the price, or a fixed amount) & When Paid",
+            "am": "ኮሚሽን (ለምሳሌ ከዋጋው 2% ወይም የተወሰነ መጠን) እና የሚከፈልበት ጊዜ",
+            "om": "Komishinii (fkn. gatii irraa 2%, ykn hamma murtaa'e) fi Yeroo Kaffalamu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Asking / Agreed Price (ETB)",
+            "am": "የተጠየቀው / የተስማሙበት ዋጋ (ብር)",
+            "om": "Gatii Gaafatame / Irratti Walii Galame (Birr)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Duration & Whether Exclusive",
+            "am": "የሚቆይበት ጊዜና ብቸኛ መሆኑ",
+            "om": "Yeroo fi Qofa Ta’uu Isaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names)",
+            "am": "ምስክሮች (ስም)",
+            "om": "Ragaawwan (Maqaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Parties",
+        "Property or vehicle & task",
+        "Commission & when it is due",
+        "Duration, exclusivity & ending",
+        "Signatures & witnesses"
+      ],
+      "pageCount": 1
     },
     {
       "id": "d7e8f9a0-0079-4000-8000-000000000079",
