@@ -2,6 +2,7 @@
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
+import { productionDataSettings } from './build-settings'
 
 const APP_VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
 
@@ -31,15 +32,8 @@ function serviceWorker(): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   if (mode === 'production') {
-    // If the deployment environment has VITE_DATA_SOURCE=fixtures (or unset),
-    // override it to 'http' so production connects to the live backend.
-    if (!process.env.VITE_DATA_SOURCE || process.env.VITE_DATA_SOURCE === 'fixtures') {
-      process.env.VITE_DATA_SOURCE = 'http'
-    }
-    if (!process.env.VITE_API_BASE_URL) {
-      process.env.VITE_API_BASE_URL =
-        'https://systembackendservice-506195874849.us-central1.run.app/api/v1'
-    }
+    // The live site uses the live backend; Cloudflare preview deploys use demo data (build-settings.ts).
+    Object.assign(process.env, productionDataSettings(process.env))
   }
 
   return {
