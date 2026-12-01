@@ -1,0 +1,76 @@
+// Writes the public pages as finished HTML after the build (npm run build):
+// the text is in the page itself, for search engines and share previews, and
+// the app takes over when it loads. Also writes app.html (the app shell, not
+// to be listed), sitemap.xml and robots.txt.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const dist = join(root, 'dist')
+const ssr = join(root, 'dist-ssr')
+
+const { renderPage, prerenderTargets, sitemapXml, robotsTxt, headHtml, isCloudflarePreview } = await import(pathToFileURL(join(ssr, 'entry.js')).href)
+
+const template = readFileSync(join(dist, 'index.html'), 'utf8')
+const manifestPath = join(dist, '.vite', 'manifest.json')
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+
+/** The stylesheets a page's code needs (its own and those of the code it imports). */
+function stylesFor(source) {
+  const seen = new Set()
+  const css = new Set()
+  const visit = (key) => {
+    if (seen.has(key) || !manifest[key]) return
+    seen.add(key)
+    for (const file of manifest[key].css ?? []) css.add(`/${file}`)
+    for (const imported of manifest[key].imports ?? []) visit(imported)
+  }
+  visit(source)
+  // The entry's styles are already linked by the template.
+  for (const file of manifest['index.html']?.css ?? []) css.delete(`/${file}`)
+  return [...css]
+}
+
+const PAGE_SOURCES = {
+  '/about': 'src/pages/info/AboutPage.tsx',
+  '/faq': 'src/pages/info/FaqPage.tsx',
+  '/terms': 'src/pages/info/LegalPage.tsx',
+  '/privacy': 'src/pages/info/LegalPage.tsx',
+  '/verify': 'src/pages/VerifyPage.tsx',
+}
+
+const withoutHead = template
+  .replace(/<title>[\s\S]*?<\/title>\s*/, '')
+  .replace(/<meta\s+name="description"[\s\S]*?\/?>\s*/, '')
+
+function page({ lang, head, styles = [], body = '' }) {
+  const links = styles.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`).join('\n    ')
+  return withoutHead
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace('</head>', `    ${head}\n    ${links}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+}
+
+// The app behind sign-in and private links (reviews, shares, verification results): never listed.
+const shell = page({ lang: 'en', head: '<title>SenedDesk</title>\n    <meta name="robots" content="noindex">' })
+writeFileSync(join(dist, 'app.html'), shell)
+writeFileSync(join(dist, 'index.html'), shell)
+
+let written = 0
+for (const target of prerenderTargets()) {
+  const { html, head } = await renderPage(target.url, target.path, target.locale)
+  const file = join(dist, target.file)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path]), body: html }))
+  written += 1
+}
+
+const preview = isCloudflarePreview(process.env)
+writeFileSync(join(dist, 'robots.txt'), robotsTxt({ preview }))
+if (!preview) writeFileSync(join(dist, 'sitemap.xml'), sitemapXml())
+
+// Build-only files: not served.
+rmSync(join(dist, '.vite'), { recursive: true, force: true })
+rmSync(ssr, { recursive: true, force: true })
+console.log(`prerender: ${written} pages, app.html, robots.txt${preview ? ' (preview: not listed)' : ', sitemap.xml'}`)

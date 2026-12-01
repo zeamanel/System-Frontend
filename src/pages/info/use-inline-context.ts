@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n'
 
 /** What the content needs to turn [[tokens]] into business details and links, in the reader's language. */
 export function useInlineContext(options?: { newTab?: boolean }): InlineContext {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const newTab = options?.newTab
   return useMemo(
     () => ({
@@ -20,7 +20,8 @@ export function useInlineContext(options?: { newTab?: boolean }): InlineContext 
         privacy: t('info.nav.privacy'),
       },
       newTab,
+      locale,
     }),
-    [t, newTab],
+    [t, newTab, locale],
   )
 }

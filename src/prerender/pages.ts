@@ -1,0 +1,51 @@
+import { LOCALES, type Locale } from '../i18n/locales'
+import { absoluteUrl, localizedPath } from '../seo/site'
+
+/**
+ * The public pages written as finished HTML at build time, so search engines
+ * and share previews read their text without running the app. Each is written
+ * once per language (/faq, /am/faq, /om/faq).
+ */
+export const PRERENDERED_PATHS = ['/about', '/faq', '/terms', '/privacy', '/verify'] as const
+
+export interface PrerenderTarget {
+  /** The address ('/am/faq'). */
+  url: string
+  /** The page without its language ('/faq'). */
+  path: string
+  locale: Locale
+  /** Where the HTML goes in the build ('am/faq.html'). */
+  file: string
+}
+
+export function prerenderTargets(paths: readonly string[] = PRERENDERED_PATHS): PrerenderTarget[] {
+  return paths.flatMap((path) =>
+    LOCALES.map((locale) => {
+      const url = localizedPath(path, locale)
+      // /faq is served from faq.html (Cloudflare Pages drops the .html), / from index.html.
+      const file = url === '/' ? 'index.html' : `${url.slice(1)}.html`
+      return { url, path, locale, file }
+    }),
+  )
+}
+
+const xml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/** sitemap.xml: every page in every language, each listing its other languages. */
+export function sitemapXml(paths: readonly string[] = PRERENDERED_PATHS): string {
+  const entries = paths.flatMap((path) =>
+    LOCALES.map((locale) => {
+      const alternates = [...LOCALES.map((other) => [other, localizedPath(path, other)] as const), ['x-default', localizedPath(path, 'en')] as const]
+        .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(absoluteUrl(href))}"/>`)
+        .join('\n')
+      return `  <url>\n    <loc>${xml(absoluteUrl(localizedPath(path, locale)))}</loc>\n${alternates}\n  </url>`
+    }),
+  )
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`
+}
+
+/** robots.txt: everything may be read; the app and private links say "noindex" themselves. */
+export function robotsTxt(options: { preview: boolean }): string {
+  if (options.preview) return 'User-agent: *\nDisallow: /\n'
+  return `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`
+}

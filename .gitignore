@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+dist-ssr/
 coverage/
 
 # Local environment files — only the example and production config are committed

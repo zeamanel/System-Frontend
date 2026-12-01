@@ -5,6 +5,7 @@ import { OnboardingGate } from './components/onboarding/OnboardingGate'
 import { LoadingState } from './components/ui'
 import { useI18n } from './i18n'
 import { RequireSession } from './session'
+import { UrlLocale } from './seo/UrlLocale'
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
@@ -31,6 +32,16 @@ const TermsPage = lazy(() => import('./pages/info/LegalPage').then((module) => (
 const PrivacyPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
+const PUBLIC_PREFIXES = ['', '/am', '/om'] as const
+const PUBLIC_ROUTES = [
+  { path: '/verify', Page: VerifyPage },
+  { path: '/verify/:code', Page: VerifyPage },
+  { path: '/about', Page: AboutPage },
+  { path: '/faq', Page: FaqPage },
+  { path: '/terms', Page: TermsPage },
+  { path: '/privacy', Page: PrivacyPage },
+]
+
 /** Central route table. Pages are lazy-loaded code-split chunks. */
 export function AppRoutes() {
   const { t } = useI18n()
@@ -42,12 +53,20 @@ export function AppRoutes() {
         {/* Public: the sign-in page, Google and the Telegram bot link here, so no sign-in is needed. */}
         <Route path="/review/:token" element={<ReviewPage />} />
         <Route path="/share/:token" element={<SharePage />} />
-        <Route path="/verify" element={<VerifyPage />} />
-        <Route path="/verify/:code" element={<VerifyPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/faq" element={<FaqPage />} />
-        <Route path="/terms" element={<TermsPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
+        {/* Public pages for search engines: English at /faq, Amharic at /am/faq, Afaan Oromoo at /om/faq. */}
+        {PUBLIC_PREFIXES.flatMap((prefix) =>
+          PUBLIC_ROUTES.map(({ path, Page }) => (
+            <Route
+              key={`${prefix}${path}`}
+              path={`${prefix}${path}`}
+              element={
+                <UrlLocale>
+                  <Page />
+                </UrlLocale>
+              }
+            />
+          )),
+        )}
         <Route path="/help" element={<Navigate to="/faq" replace />} />
         <Route
           element={

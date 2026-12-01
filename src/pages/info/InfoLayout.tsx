@@ -9,25 +9,36 @@ import { useI18n } from '../../i18n'
 import { useSession } from '../../session'
 import { Logo } from '../../components/layout/Logo'
 import { RegionMenu } from '../../components/layout/RegionMenu'
+import { localizedPath } from '../../seo/site'
+import { usePageHead } from '../../seo/use-page-head'
 
 /**
  * Frame of the public About / FAQs / Terms / Privacy pages. They work signed in
  * or out (the sign-in page, Google and the Telegram bot link to them), so they
  * sit outside the app shell with a light header of their own.
  */
-export function InfoLayout({ title, children }: { title: string; children: ReactNode }) {
-  const { t } = useI18n()
+export function InfoLayout({
+  title,
+  description,
+  path,
+  jsonLd,
+  children,
+}: {
+  title: string
+  /** One or two sentences for search results and share previews. */
+  description: string
+  /** The page's address without a language prefix ('/faq'). */
+  path: string
+  jsonLd?: Array<Record<string, unknown>>
+  children: ReactNode
+}) {
+  const { t, locale } = useI18n()
   const { state } = useSession()
   const { hash } = useLocation()
   const signedIn = state.status === 'authenticated'
 
-  useEffect(() => {
-    const previous = document.title
-    document.title = `${title} — ${env.appName}`
-    return () => {
-      document.title = previous
-    }
-  }, [title])
+  // "About SenedDesk" already names the app.
+  usePageHead({ title: title.includes(env.appName) ? title : `${title} — ${env.appName}`, description, path, locale, jsonLd })
 
   // A link such as /faq#payments or /privacy#keep scrolls to its place once the page is drawn.
   useEffect(() => {
@@ -46,7 +57,7 @@ export function InfoLayout({ title, children }: { title: string; children: React
           <Logo />
           <nav className="info__tabs" aria-label={t('info.nav.label')}>
             {INFO_PAGES.map((page) => (
-              <NavLink key={page} to={INFO_PATHS[page]} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
+              <NavLink key={page} to={localizedPath(INFO_PATHS[page], locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
                 {t(`info.nav.${page}` as const)}
               </NavLink>
             ))}

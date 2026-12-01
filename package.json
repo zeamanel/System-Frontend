@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/prerender/entry.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "prebuild": "npm run check:i18n",
     "check:i18n": "node scripts/check-i18n.mjs",
     "preview": "vite preview --port 4173",

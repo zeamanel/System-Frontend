@@ -1,9 +1,13 @@
 import { env } from '../config/env'
+import { splitLocale } from '../seo/site'
 import { isLocale, type Locale } from './locales'
 
 export const STORAGE_KEY = 'docuA4.locale'
 
 export function detectInitialLocale(): Locale {
+  // A public page's address says its language (/am/faq): it comes first.
+  const fromAddress = splitLocale(typeof globalThis.location?.pathname === 'string' ? globalThis.location.pathname : '').locale
+  if (fromAddress) return fromAddress
   try {
     const storedPrefs = globalThis.localStorage?.getItem('docuA4.preferences')
     if (storedPrefs) {

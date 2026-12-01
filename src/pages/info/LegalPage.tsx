@@ -1,3 +1,4 @@
+import { env } from '../../config/env'
 import { PRIVACY } from '../../content/info/privacy'
 import { TERMS } from '../../content/info/terms'
 import { LEGAL_REVIEWED_ON, LEGAL_UPDATED } from '../../content/info/meta'
@@ -19,7 +20,11 @@ export function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
   const title = t(kind === 'terms' ? 'info.nav.terms' : 'info.nav.privacy')
 
   return (
-    <InfoLayout title={title}>
+    <InfoLayout
+      title={title}
+      description={t(kind === 'terms' ? 'seo.terms.description' : 'seo.privacy.description', { app: env.appName })}
+      path={kind === 'terms' ? '/terms' : '/privacy'}
+    >
       <article className="info-page info-page--legal">
         <h1 className="info-page__title">{title}</h1>
         <p className="info-page__meta">{t('info.legal.updated', { date: formatLongDate(new Date(`${LEGAL_UPDATED}T12:00:00`)) })}</p>

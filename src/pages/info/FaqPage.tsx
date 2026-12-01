@@ -12,7 +12,9 @@ import { useInlineContext } from './use-inline-context'
 
 function blockText(blocks: Block[]): string {
   return blocks
-    .map((block) => (block.type === 'p' ? block.text : block.type === 'ul' ? block.items.join(' ') : ''))
+    .map((block) =>
+      block.type === 'p' ? block.text : block.type === 'ul' ? block.items.join(' ') : [block.head, ...block.rows].map((row) => row.join(', ')).join('. '),
+    )
     .join(' ')
 }
 
@@ -48,9 +50,27 @@ export default function FaqPage() {
   const total = groups.reduce((sum, group) => sum + group.items.length, 0)
   const shown = visible.reduce((sum, group) => sum + group.items.length, 0)
   const title = t('info.faq.title')
+  // Every question and answer, for search results (schema.org FAQPage).
+  const faqData = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: locale,
+        // A question whose answer is a business detail not set yet (the refund rule) is left out.
+        mainEntity: groups.flatMap((group) =>
+          group.items
+            .map((item) => ({ name: plainText(item.q, context), text: plainText(blockText(item.a), context).trim() }))
+            .filter((item) => item.text)
+            .map(({ name, text }) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+        ),
+      },
+    ],
+    [groups, context, locale],
+  )
 
   return (
-    <InfoLayout title={title}>
+    <InfoLayout title={title} description={t('seo.faq.description', { app: env.appName })} path="/faq" jsonLd={faqData}>
       <article className="info-page">
         <h1 className="info-page__title">{title}</h1>
         <p className="info-page__lead">{t('info.faq.lead', { app: env.appName })}</p>

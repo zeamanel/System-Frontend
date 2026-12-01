@@ -14,7 +14,8 @@ const APP_VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.me
 function serviceWorker(): Plugin {
   return {
     name: 'seneddesk-service-worker',
-    apply: 'build',
+    // The app build only (not the build-time page renderer).
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     generateBundle(_options, bundle) {
       const code = Object.keys(bundle).filter((file) => /\.(js|css)$/.test(file) && !file.endsWith('.map'))
       // The default Amharic faces (about 270 KB together), so Amharic reads right offline from the start.
@@ -30,7 +31,7 @@ function serviceWorker(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   if (mode === 'production') {
     // The live site uses the live backend; Cloudflare preview deploys use demo data (build-settings.ts).
     Object.assign(process.env, productionDataSettings(process.env))
@@ -41,6 +42,8 @@ export default defineConfig(({ mode }) => {
     // Shown on the Settings page, so support can tell which version a user has.
     define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
     build: {
+      // Which styles each page needs, for the pages written at build time (scripts/prerender.mjs).
+      manifest: !isSsrBuild,
       rollupOptions: {
         treeshake: {
           // The demo data files only declare sample data (their top-level code

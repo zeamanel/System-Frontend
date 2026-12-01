@@ -7,8 +7,9 @@ import type { Locale } from './locales'
 import { STORAGE_KEY, detectInitialLocale } from './initial-locale'
 import type { MessageKey, MessageVars } from './types'
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(detectInitialLocale)
+export function I18nProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
+  // initialLocale: pages written at build time say their language (there is no address or storage to read).
+  const [locale, setLocaleState] = useState<Locale>(() => initialLocale ?? detectInitialLocale())
   // Bumped when another locale's messages arrive, so text re-renders in it.
   const [loadedVersion, setLoadedVersion] = useState(0)
   useEffect(() => onLocaleLoaded(() => setLoadedVersion((version) => version + 1)), [])
