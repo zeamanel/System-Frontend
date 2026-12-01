@@ -6,7 +6,7 @@ import { absoluteUrl, localizedPath } from '../seo/site'
  * and share previews read their text without running the app. Each is written
  * once per language (/faq, /am/faq, /om/faq).
  */
-export const PRERENDERED_PATHS = ['/about', '/faq', '/terms', '/privacy', '/verify'] as const
+export const PRERENDERED_PATHS = ['/', '/about', '/faq', '/terms', '/privacy', '/verify'] as const
 
 export interface PrerenderTarget {
   /** The address ('/am/faq'). */

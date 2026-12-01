@@ -74,7 +74,18 @@ export function InfoLayout({
         {children}
       </main>
       <footer className="info__footer">
-        © {new Date().getFullYear()} {env.appName}
+        <nav className="info__footer-nav" aria-label={t('home.footer.nav', { app: env.appName })}>
+          <Link to={localizedPath('/', locale)}>{env.appName}</Link>
+          {INFO_PAGES.map((page) => (
+            <Link key={page} to={localizedPath(INFO_PATHS[page], locale)}>
+              {t(`info.nav.${page}` as const)}
+            </Link>
+          ))}
+          <Link to={localizedPath('/verify', locale)}>{t('verify.title')}</Link>
+        </nav>
+        <p>
+          © {new Date().getFullYear()} {env.appName}
+        </p>
       </footer>
     </div>
   )

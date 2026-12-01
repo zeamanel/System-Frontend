@@ -5,7 +5,12 @@ import { renderPage } from './entry'
 describe('pages written at build time', () => {
   it('cover every public page in every language', () => {
     const targets = prerenderTargets()
-    expect(targets).toHaveLength(15)
+    expect(targets).toHaveLength(18)
+    expect(targets.filter((t) => t.path === '/').map((t) => [t.url, t.file])).toEqual([
+      ['/', 'index.html'],
+      ['/am', 'am.html'],
+      ['/om', 'om.html'],
+    ])
     expect(targets.find((t) => t.url === '/am/faq')).toEqual({ url: '/am/faq', path: '/faq', locale: 'am', file: 'am/faq.html' })
     expect(targets.find((t) => t.url === '/verify')?.file).toBe('verify.html')
   })
@@ -39,7 +44,9 @@ describe('pages written at build time', () => {
 
   it('list every page in the sitemap, and keep previews out of search', () => {
     const sitemap = sitemapXml()
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe(15)
+    expect((sitemap.match(/<url>/g) ?? []).length).toBe(18)
+    expect(sitemap).toContain('<loc>https://seneddesk.com/</loc>')
+    expect(sitemap).toContain('<loc>https://seneddesk.com/am</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/om/privacy</loc>')
     expect(sitemap).toContain('hreflang="x-default" href="https://seneddesk.com/verify"')
     expect(robotsTxt({ preview: false })).toContain('Sitemap: https://seneddesk.com/sitemap.xml')

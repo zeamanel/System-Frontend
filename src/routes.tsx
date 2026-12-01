@@ -4,7 +4,7 @@ import { AppShell } from './components/layout'
 import { OnboardingGate } from './components/onboarding/OnboardingGate'
 import { LoadingState } from './components/ui'
 import { useI18n } from './i18n'
-import { RequireSession } from './session'
+import { RequireSession, useSession } from './session'
 import { UrlLocale } from './seo/UrlLocale'
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
@@ -31,8 +31,20 @@ const FaqPage = lazy(() => import('./pages/info/FaqPage'))
 const TermsPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.TermsPage })))
 const PrivacyPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const HomePage = lazy(() => import('./pages/HomePage'))
 
 const PUBLIC_PREFIXES = ['', '/am', '/om'] as const
+
+/** /am and /om: the home page for visitors; signed in, the workspace (at /). */
+function LocalizedHome() {
+  const { state } = useSession()
+  if (state.status === 'authenticated') return <Navigate to="/" replace />
+  return (
+    <UrlLocale>
+      <HomePage />
+    </UrlLocale>
+  )
+}
 const PUBLIC_ROUTES = [
   { path: '/verify', Page: VerifyPage },
   { path: '/verify/:code', Page: VerifyPage },
@@ -68,9 +80,19 @@ export function AppRoutes() {
           )),
         )}
         <Route path="/help" element={<Navigate to="/faq" replace />} />
+        {/* The home page in Amharic and Afaan Oromoo; signed in, the workspace is at /. */}
+        {(['/am', '/om'] as const).map((path) => (
+          <Route key={path} path={path} element={<LocalizedHome />} />
+        ))}
         <Route
           element={
-            <RequireSession>
+            <RequireSession
+              publicHome={
+                <UrlLocale>
+                  <HomePage />
+                </UrlLocale>
+              }
+            >
               <OnboardingGate>
                 <AppShell />
               </OnboardingGate>

@@ -33,6 +33,7 @@ function stylesFor(source) {
 }
 
 const PAGE_SOURCES = {
+  '/': 'src/pages/HomePage.tsx',
   '/about': 'src/pages/info/AboutPage.tsx',
   '/faq': 'src/pages/info/FaqPage.tsx',
   '/terms': 'src/pages/info/LegalPage.tsx',
@@ -53,9 +54,9 @@ function page({ lang, head, styles = [], body = '' }) {
 }
 
 // The app behind sign-in and private links (reviews, shares, verification results): never listed.
+// (index.html becomes the home page below.)
 const shell = page({ lang: 'en', head: '<title>SenedDesk</title>\n    <meta name="robots" content="noindex">' })
 writeFileSync(join(dist, 'app.html'), shell)
-writeFileSync(join(dist, 'index.html'), shell)
 
 let written = 0
 for (const target of prerenderTargets()) {

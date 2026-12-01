@@ -5,6 +5,7 @@ import type { SessionRepository, SessionUser } from '../lib/repositories'
 import { clearAllCustomerLocalData } from '../lib/saved-answers/party-memory'
 import { SessionContext } from './context'
 import type { SessionState } from './context'
+import { rememberSignedIn } from './signed-in-hint'
 
 /**
  * Loads the session from the data layer and exposes sign-in/out.
@@ -31,6 +32,11 @@ export function SessionProvider({
         ? { status: 'anonymous' }
         : { status: 'authenticated', user: initialUser },
   )
+
+  // Remembered for the next visit (see signed-in-hint.ts).
+  useEffect(() => {
+    if (state.status !== 'loading') rememberSignedIn(state.status === 'authenticated')
+  }, [state.status])
 
   useEffect(() => {
     if (initialUser !== undefined) return

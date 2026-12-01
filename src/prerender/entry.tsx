@@ -7,6 +7,7 @@ import { ToastProvider } from '../components/ui'
 import { I18nProvider, loadLocale } from '../i18n'
 import type { Locale } from '../i18n/locales'
 import { createQueryClient } from '../lib/query-client'
+import HomePage from '../pages/HomePage'
 import AboutPage from '../pages/info/AboutPage'
 import FaqPage from '../pages/info/FaqPage'
 import { PrivacyPage, TermsPage } from '../pages/info/LegalPage'
@@ -22,6 +23,7 @@ import { SessionContext, type SessionContextValue } from '../session/context'
  * stored preferences, the language from the address.
  */
 const PAGES: Record<string, ComponentType> = {
+  '/': HomePage,
   '/about': AboutPage,
   '/faq': FaqPage,
   '/terms': TermsPage,

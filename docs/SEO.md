@@ -21,6 +21,10 @@ Facebook, WhatsApp) read their text without running it.
   - `app.html`: the app shell for every other address (the app behind sign-in,
     review and share links, verification results), marked `noindex`;
   - `sitemap.xml` and `robots.txt` (preview deploys: `Disallow: /`, no sitemap).
+- **Home page.** `/`, `/am` and `/om` show the public home page
+  (`src/pages/HomePage.tsx`) to people who are not signed in; signed in, `/` is
+  the workspace. A remembered "signed in" flag (`src/session/signed-in-hint.ts`)
+  decides what shows while the sign-in loads, so neither sees the other's page flash.
 - **Serving.** Cloudflare Pages serves a file that exists (`/faq` → `faq.html`);
   `public/_redirects` sends every other address to `app.html`.
 
