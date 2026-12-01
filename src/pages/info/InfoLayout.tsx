@@ -10,6 +10,7 @@ import { useSession } from '../../session'
 import { Logo } from '../../components/layout/Logo'
 import { RegionMenu } from '../../components/layout/RegionMenu'
 import { localizedPath } from '../../seo/site'
+import { TEMPLATE_PAGES_PATH } from '../../content/templates/catalog'
 import { usePageHead } from '../../seo/use-page-head'
 
 /**
@@ -56,6 +57,9 @@ export function InfoLayout({
         <div className="info__bar-inner">
           <Logo />
           <nav className="info__tabs" aria-label={t('info.nav.label')}>
+            <NavLink to={localizedPath(TEMPLATE_PAGES_PATH, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
+              {t('publicTemplates.nav')}
+            </NavLink>
             {INFO_PAGES.map((page) => (
               <NavLink key={page} to={localizedPath(INFO_PATHS[page], locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
                 {t(`info.nav.${page}` as const)}
@@ -76,6 +80,7 @@ export function InfoLayout({
       <footer className="info__footer">
         <nav className="info__footer-nav" aria-label={t('home.footer.nav', { app: env.appName })}>
           <Link to={localizedPath('/', locale)}>{env.appName}</Link>
+          <Link to={localizedPath(TEMPLATE_PAGES_PATH, locale)}>{t('publicTemplates.title')}</Link>
           {INFO_PAGES.map((page) => (
             <Link key={page} to={localizedPath(INFO_PATHS[page], locale)}>
               {t(`info.nav.${page}` as const)}

@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
+import { PUBLIC_TEMPLATES } from '../content/templates/catalog'
 import { prerenderTargets, robotsTxt, sitemapXml } from './pages'
 import { renderPage } from './entry'
 
 describe('pages written at build time', () => {
   it('cover every public page in every language', () => {
     const targets = prerenderTargets()
-    expect(targets).toHaveLength(18)
+    // Home, the template list, one page per template, and five information pages: in three languages.
+    const pages = 2 + PUBLIC_TEMPLATES.length + 5
+    expect(targets).toHaveLength(pages * 3)
     expect(targets.filter((t) => t.path === '/').map((t) => [t.url, t.file])).toEqual([
       ['/', 'index.html'],
       ['/am', 'am.html'],
@@ -15,7 +18,9 @@ describe('pages written at build time', () => {
     expect(targets.find((t) => t.url === '/verify')?.file).toBe('verify.html')
   })
 
-  it.each(prerenderTargets())('$url has its text and its head', async ({ url, path, locale }) => {
+  // Every page except the templates (one each per language is enough here; all are written at build time).
+  const sample = prerenderTargets().filter((t) => !t.path.startsWith('/document-templates/') || t.path === '/document-templates/loan-agreement')
+  it.each(sample)('$url has its text and its head', async ({ url, path, locale }) => {
     const { html, head } = await renderPage(url, path, locale)
     expect(html).toMatch(/<h1[^>]*>[^<]+<\/h1>/)
     expect(head).toMatchObject({ path, locale })
@@ -44,7 +49,8 @@ describe('pages written at build time', () => {
 
   it('list every page in the sitemap, and keep previews out of search', () => {
     const sitemap = sitemapXml()
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe(18)
+    expect((sitemap.match(/<url>/g) ?? []).length).toBe((2 + PUBLIC_TEMPLATES.length + 5) * 3)
+    expect(sitemap).toContain('<loc>https://seneddesk.com/am/document-templates/loan-agreement</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/am</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/om/privacy</loc>')

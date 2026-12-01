@@ -25,6 +25,14 @@ Facebook, WhatsApp) read their text without running it.
   (`src/pages/HomePage.tsx`) to people who are not signed in; signed in, `/` is
   the workspace. A remembered "signed in" flag (`src/session/signed-in-hint.ts`)
   decides what shows while the sign-in loads, so neither sees the other's page flash.
+- **Template pages.** `/document-templates` lists every template by category;
+  `/document-templates/<slug>` is one template (what it asks, what it contains,
+  a "Create this document" button that signs in and comes back to the
+  template). They are built from `src/content/templates/catalog.json`, exported
+  from the backend's built-in templates. After changing templates there, run in
+  system-backend `npm run export:catalog -- ../System-Frontend/src/content/templates/catalog.json`
+  and commit the file. Templates made only in the admin Template Factory are in
+  the app but not on these pages until then.
 - **Serving.** Cloudflare Pages serves a file that exists (`/faq` → `faq.html`);
   `public/_redirects` sends every other address to `app.html`.
 

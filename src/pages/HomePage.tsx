@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom'
 import { env } from '../config/env'
 import { useI18n } from '../i18n'
 import type { MessageKey } from '../i18n'
-import { SITE_URL } from '../seo/site'
+import { localizedPath, SITE_URL } from '../seo/site'
+import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
 import { InfoLayout } from './info/InfoLayout'
 
 const FEATURES = ['templates', 'ai', 'editor', 'check', 'verify', 'review', 'business', 'telegram'] as const
 const STEPS = ['1', '2', '3'] as const
 const AUDIENCES = ['shops', 'business', 'legal', 'people'] as const
+/** Most used templates linked from the home page. */
+const POPULAR = 12
 
 /** Feature glyphs: simple outlined icons drawn with the text colour. */
 const ICONS: Record<(typeof FEATURES)[number], string> = {
@@ -50,9 +53,9 @@ export default function HomePage() {
             <Link className="btn btn--primary btn--lg" to="/login">
               {t('home.cta.start')}
             </Link>
-            <a className="btn btn--secondary btn--lg" href="#how">
-              {t('home.cta.how')}
-            </a>
+            <Link className="btn btn--secondary btn--lg" to={localizedPath(TEMPLATE_PAGES_PATH, locale)}>
+              {t('home.cta.templates')}
+            </Link>
           </div>
         </section>
 
@@ -71,6 +74,22 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="home-section" aria-labelledby="home-popular">
+          <h2 id="home-popular" className="home-section__title">
+            {t('home.popular.title')}
+          </h2>
+          <ul className="home-popular">
+            {PUBLIC_TEMPLATES.slice(0, POPULAR).map((template) => (
+              <li key={template.slug}>
+                <Link to={localizedPath(templatePath(template.slug), locale)}>{template.title[locale]}</Link>
+              </li>
+            ))}
+          </ul>
+          <p className="home-popular__all">
+            <Link to={localizedPath(TEMPLATE_PAGES_PATH, locale)}>{t('publicTemplates.all')}</Link>
+          </p>
         </section>
 
         <section id="how" className="home-section" aria-labelledby="home-how">

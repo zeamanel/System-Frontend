@@ -32,6 +32,8 @@ const TermsPage = lazy(() => import('./pages/info/LegalPage').then((module) => (
 const PrivacyPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
+const TemplateCatalogPage = lazy(() => import('./pages/public-templates/TemplateCatalogPage'))
+const PublicTemplatePage = lazy(() => import('./pages/public-templates/PublicTemplatePage'))
 
 const PUBLIC_PREFIXES = ['', '/am', '/om'] as const
 
@@ -52,6 +54,8 @@ const PUBLIC_ROUTES = [
   { path: '/faq', Page: FaqPage },
   { path: '/terms', Page: TermsPage },
   { path: '/privacy', Page: PrivacyPage },
+  { path: '/document-templates', Page: TemplateCatalogPage },
+  { path: '/document-templates/:slug', Page: PublicTemplatePage },
 ]
 
 /** Central route table. Pages are lazy-loaded code-split chunks. */

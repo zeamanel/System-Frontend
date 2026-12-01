@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from '../i18n/locales'
+import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
 import { absoluteUrl, localizedPath } from '../seo/site'
 
 /**
@@ -6,7 +7,16 @@ import { absoluteUrl, localizedPath } from '../seo/site'
  * and share previews read their text without running the app. Each is written
  * once per language (/faq, /am/faq, /om/faq).
  */
-export const PRERENDERED_PATHS = ['/', '/about', '/faq', '/terms', '/privacy', '/verify'] as const
+export const PRERENDERED_PATHS: readonly string[] = [
+  '/',
+  TEMPLATE_PAGES_PATH,
+  ...PUBLIC_TEMPLATES.map((template) => templatePath(template.slug)),
+  '/about',
+  '/faq',
+  '/terms',
+  '/privacy',
+  '/verify',
+]
 
 export interface PrerenderTarget {
   /** The address ('/am/faq'). */

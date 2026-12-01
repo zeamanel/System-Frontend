@@ -34,6 +34,7 @@ function stylesFor(source) {
 
 const PAGE_SOURCES = {
   '/': 'src/pages/HomePage.tsx',
+  '/document-templates': 'src/pages/public-templates/TemplateCatalogPage.tsx',
   '/about': 'src/pages/info/AboutPage.tsx',
   '/faq': 'src/pages/info/FaqPage.tsx',
   '/terms': 'src/pages/info/LegalPage.tsx',
@@ -63,7 +64,7 @@ for (const target of prerenderTargets()) {
   const { html, head } = await renderPage(target.url, target.path, target.locale)
   const file = join(dist, target.file)
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path]), body: html }))
+  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path] ?? (target.path.startsWith('/document-templates/') ? 'src/pages/public-templates/PublicTemplatePage.tsx' : '')), body: html }))
   written += 1
 }
 
