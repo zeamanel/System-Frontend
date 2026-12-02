@@ -1282,6 +1282,101 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0104-4000-8000-000000000104",
+      "slug": "inheritance-certificate-petition",
+      "category": "legal_property",
+      "popularity": 83,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Inheritance (Certificate of Heir) Petition",
+        "am": "የወራሽነት ማረጋገጫ ማመልከቻ",
+        "om": "Iyyannoo Ragaa Dhaaltummaa"
+      },
+      "description": {
+        "en": "Petition asking the court to declare who the heirs of a person who died are, so a bank account, house, vehicle or business can be transferred. Lists the deceased, the heirs and their shares, and the documents attached.",
+        "am": "የሟችን ወራሾች እንዲታወቁ ፍርድ ቤትን የሚጠይቅ ማመልከቻ፤ የባንክ ሂሳብ፣ ቤት፣ ተሽከርካሪ ወይም ንግድ ለማዛወር ያስፈልጋል። ሟቹን፣ ወራሾቹንና ድርሻቸውን፣ እንዲሁም የተያያዙ ሰነዶችን ይዘረዝራል።",
+        "om": "Iyyannoo dhaaltota nama du'e tokkoo akka beeksifaman mana murtii gaafatu; herrega baankii, mana, konkolaataa ykn daldala dabarsuuf barbaachisa. Nama du'e, dhaaltotaa fi qooda isaanii, akkasumas galmeewwan walitti qabsiifaman ni tarreessa."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Court the Petition Goes To",
+            "am": "ማመልከቻው የሚቀርብለት ፍርድ ቤት",
+            "om": "Mana Murtii Iyyannoon Dhiyaatuuf"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Deceased's Full Name, Last Address & Date of Death",
+            "am": "የሟች ሙሉ ስም፣ የመጨረሻ አድራሻና የሞት ቀን",
+            "om": "Maqaa Guutuu, Teessoo Dhumaa fi Guyyaa Du'aa Nama Du'ee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Your Full Name, Address & Relationship to the Deceased",
+            "am": "የእርስዎ ሙሉ ስም፣ አድራሻና ከሟች ጋር ያለዎት ዝምድና",
+            "om": "Maqaa Guutuu, Teessoo fi Firooma Kee Nama Du'e Waliin"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "All Heirs, one per line: Name, Relationship, Age, Address",
+            "am": "ሁሉም ወራሾች፣ በአንድ መስመር አንድ፦ ስም፣ ዝምድና፣ ዕድሜ፣ አድራሻ",
+            "om": "Dhaaltota Hunda, sarara tokkotti tokko: Maqaa, Firooma, Umurii, Teessoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What the Certificate Is Needed For (bank account, house, vehicle, business)",
+            "am": "ማረጋገጫው የሚያስፈልግበት ጉዳይ (የባንክ ሂሳብ፣ ቤት፣ ተሽከርካሪ፣ ንግድ)",
+            "om": "Wanta Ragaan Barbaachisuuf (herrega baankii, mana, konkolaataa, daldala)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Is There a Will? (and where it is)",
+            "am": "ኑዛዜ አለ? (እና የት እንዳለ)",
+            "om": "Dhaamsi Jiraa? (fi eessa akka jiru)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (death certificate, IDs, powers of attorney)",
+            "am": "የተያያዙ ሰነዶች (የሞት የምስክር ወረቀት፣ መታወቂያዎች፣ ውክልናዎች)",
+            "om": "Galmeewwan Walitti Qabsiifaman (ragaa du'aa, eenyummaa, wakkaalummaa)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Court & parties",
+        "The deceased & date of death",
+        "The heirs and their shares",
+        "Why the certificate is needed",
+        "Prayer, attachments & signature"
+      ],
+      "pageCount": 2
+    },
+    {
       "id": "d7e8f9a0-0013-4000-8000-000000000013",
       "slug": "loan-agreement",
       "category": "business_finance",
@@ -1906,6 +2001,101 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0105-4000-8000-000000000105",
+      "slug": "divorce-settlement-agreement",
+      "category": "legal_property",
+      "popularity": 81,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Divorce by Mutual Consent: Petition & Settlement",
+        "am": "በስምምነት የሚፈጸም ፍቺ፦ ማመልከቻና የስምምነት ውል",
+        "om": "Hiikkaa Waliigaltee: Iyyannoo fi Waliigaltee"
+      },
+      "description": {
+        "en": "Joint petition to the family court with the terms the spouses agreed: how common property and debts are divided, where the children live and who maintains them, and any support between the spouses.",
+        "am": "ባለትዳሮች የተስማሙበትን ይዞ ለቤተሰብ ፍርድ ቤት የሚቀርብ የጋራ ማመልከቻ፦ የጋራ ንብረትና ዕዳ አከፋፈል፣ ልጆች የሚኖሩበትና የሚያስተዳድራቸው፣ እንዲሁም በባለትዳሮች መካከል ያለ ድጋፍ።",
+        "om": "Iyyannoo waliinii mana murtii maatiitiif dhiyaatu, waliigaltee abbaan manaa fi haati manaa irratti walii galan: qabeenyaa fi idaa waliinii akkamitti akka qoodamu, ijoolleen eessa akka jiraatanii fi eenyu akka isaan guddisu, akkasumas deeggarsa isaan gidduu jiru."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Family Court the Petition Goes To",
+            "am": "ማመልከቻው የሚቀርብለት የቤተሰብ ፍርድ ቤት",
+            "om": "Mana Murtii Maatii Iyyannoon Dhiyaatuuf"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Both Spouses: Full Names, Addresses & ID Numbers",
+            "am": "የሁለቱም ባለትዳሮች ሙሉ ስም፣ አድራሻና የመታወቂያ ቁጥር",
+            "om": "Maqaa Guutuu, Teessoo fi Lakk. Eenyummaa Lamaanii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date & Place of Marriage, and How It Was Concluded (civil, religious, customary)",
+            "am": "የጋብቻው ቀንና ቦታ፣ እንዲሁም የተፈጸመበት ሁኔታ (በሕግ፣ በሃይማኖት፣ በባህል)",
+            "om": "Guyyaa fi Bakka Gaa’elaa, akkasumas Akkamitti Akka Raawwatame (seeraan, amantiin, aadaan)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Common Property and Debts, and How They Are Divided",
+            "am": "የጋራ ንብረትና ዕዳ፣ እንዲሁም አከፋፈላቸው",
+            "om": "Qabeenyaa fi Idaa Waliinii, akkasumas Akkaataa Qoodamuu Isaanii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Children: Names, Ages, Where They Live, Contact with the Other Parent & Maintenance",
+            "am": "ልጆች፦ ስም፣ ዕድሜ፣ የሚኖሩበት፣ ከሌላኛው ወላጅ ጋር ያላቸው ግንኙነትና ቀለብ",
+            "om": "Ijoollee: Maqaa, Umurii, Bakka Jireenyaa, Walitti Dhufeenya Warra Kaan Waliin fi Soorata"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Support Between the Spouses (if any)",
+            "am": "በባለትዳሮች መካከል የሚደረግ ድጋፍ (ካለ)",
+            "om": "Deeggarsa Abbaa Manaa fi Haadha Manaa Gidduu (yoo jiraate)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (marriage certificate, property documents)",
+            "am": "የተያያዙ ሰነዶች (የጋብቻ የምስክር ወረቀት፣ የንብረት ሰነዶች)",
+            "om": "Galmeewwan Walitti Qabsiifaman (ragaa gaa’elaa, galmee qabeenyaa)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Court & both spouses",
+        "The marriage & the request to dissolve it",
+        "Property and debts",
+        "The children",
+        "Approval, signatures & attachments"
+      ],
+      "pageCount": 3
+    },
+    {
       "id": "d7e8f9a0-0007-4000-8000-000000000007",
       "slug": "commercial-invoice",
       "category": "business_finance",
@@ -2375,6 +2565,117 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0110-4000-8000-000000000110",
+      "slug": "unfair-dismissal-complaint",
+      "category": "employment_hr",
+      "popularity": 80,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Unfair Dismissal Complaint",
+        "am": "ያላግባብ ከሥራ መሰናበትን የሚቃወም አቤቱታ",
+        "om": "Komii Hojii Irraa Haqaa Malee Ariʼamuu"
+      },
+      "description": {
+        "en": "Complaint by a worker dismissed without good cause or due procedure, for the labour court or the labour relations board: the employment, how the dismissal happened, why it was unlawful, and what is claimed (reinstatement, back pay, compensation and severance).",
+        "am": "ያለበቂ ምክንያት ወይም ሥርዓቱን ሳይጠብቅ የተሰናበተ ሠራተኛ ለሠራተኛ ጉዳይ ፍርድ ቤት ወይም ለሠራተኛና አሠሪ ጉዳይ ወሳኝ ቦርድ የሚያቀርበው አቤቱታ፦ የቅጥር ሁኔታ፣ ስንብቱ የተፈጸመበት መንገድ፣ ሕገ ወጥ የሆነበት ምክንያት፣ እና የሚጠየቀው (ወደ ሥራ መመለስ፣ ያለፈ ደመወዝ፣ ካሳና የስንብት ክፍያ)።",
+        "om": "Komii hojjetaan sababa gaʼaa malee ykn adeemsa eeguu malee ariʼame mana murtii dhimma hojjetaa ykn boordii dhimma hojjetaa fi hojjechiisaatiif dhiyeessu: haala qacarrii, akkaataa ariʼamni itti raawwatame, maaliif seeraan ala akka taʼe, fi wanti gaafatamu (hojiitti deebiʼuu, mindaa darbe, beenyaa fi kaffaltii ariʼamaa)."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Court or Labour Relations Board the Complaint Goes To",
+            "am": "አቤቱታው የሚቀርብለት ፍርድ ቤት ወይም ቦርድ",
+            "om": "Mana Murtii ykn Boordii Komiin Dhiyaatuuf"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Your Full Name, Address & Phone",
+            "am": "የእርስዎ ሙሉ ስም፣ አድራሻና ስልክ",
+            "om": "Maqaa Guutuu, Teessoo fi Bilbila Kee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Employer Name & Address",
+            "am": "የአሠሪው ስምና አድራሻ",
+            "om": "Maqaa fi Teessoo Hojjechiisaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Position, Start Date & Monthly Wage (ETB)",
+            "am": "የሥራ መደብ፣ የተቀጠሩበት ቀንና ወርሃዊ ደመወዝ (ብር)",
+            "om": "Gahee Hojii, Guyyaa Jalqabaa fi Mindaa Ji’aa (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date the Decision Was Served on You (YYYY-MM-DD)",
+            "am": "ውሳኔው የደረስዎት ቀን (ዓዓዓዓ-ወወ-ቀቀ፣ በፈረንጆቹ አቆጣጠር)",
+            "om": "Guyyaa Murtiin Sitti Dhiyaate (WWWW-JJ-GG, lakkoofsa Giriigooriyaan)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How the Dismissal Happened, and Why It Was Unlawful",
+            "am": "ስንብቱ የተፈጸመበት ሁኔታና ሕገ ወጥ የሆነበት ምክንያት",
+            "om": "Akkaataa Ariʼamni Itti Raawwatame fi Maaliif Seeraan Ala Akka Taʼe"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What You Claim (reinstatement, back pay, compensation, severance)",
+            "am": "የሚጠይቁት (ወደ ሥራ መመለስ፣ ያለፈ ደመወዝ፣ ካሳ፣ የስንብት ክፍያ)",
+            "om": "Wanta Gaafattu (hojiitti deebiʼuu, mindaa darbe, beenyaa, kaffaltii ariʼamaa)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Days Allowed to File, if Not the Usual 30",
+            "am": "ለማቅረብ የተፈቀደ ቀን፣ ከተለመደው 30 የተለየ ከሆነ",
+            "om": "Guyyoota Dhiyeessuuf Hayyamaman, yoo kan baratame 30 hin taane"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (contract, dismissal letter, payslips)",
+            "am": "የተያያዙ ሰነዶች (ውል፣ የስንብት ደብዳቤ፣ የደመወዝ ማስረጃ)",
+            "om": "Galmeewwan Walitti Qabsiifaman (waliigaltee, xalayaa ariʼamaa, ragaa mindaa)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Forum & parties",
+        "The employment",
+        "The dismissal & why it was unlawful",
+        "Relief claimed",
+        "Filing deadline, attachments & signature"
+      ],
+      "pageCount": 2
+    },
+    {
       "id": "d7e8f9a0-0022-4000-8000-000000000022",
       "slug": "vehicle-rental-agreement",
       "category": "legal_property",
@@ -2727,6 +3028,93 @@
         "Members & draw order",
         "Guarantors, late payment & leaving",
         "Signatures & witnesses"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0106-4000-8000-000000000106",
+      "slug": "child-custody-maintenance-agreement",
+      "category": "legal_property",
+      "popularity": 79,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Child Custody & Maintenance Agreement",
+        "am": "የልጅ አስተዳደግና ቀለብ ስምምነት",
+        "om": "Waliigaltee Kunuunsaa fi Soorata Daa’immanii"
+      },
+      "description": {
+        "en": "Written agreement between parents who live apart: where each child lives, how the other parent sees them, the monthly maintenance and how it is paid, and who pays school and medical costs.",
+        "am": "ተለያይተው ለሚኖሩ ወላጆች የሚደረግ የጽሑፍ ስምምነት፦ እያንዳንዱ ልጅ የሚኖርበት፣ ሌላኛው ወላጅ የሚያገኛቸው መንገድ፣ ወርሃዊ ቀለብና አከፋፈሉ፣ እንዲሁም የትምህርትና የሕክምና ወጪ የሚሸፍነው።",
+        "om": "Waliigaltee barreeffamaa warra adda baʼanii jiraatan gidduutti: daaʼimni tokkoon tokkoo eessa akka jiraatu, warri kaan akkamitti akka isaan argatu, soorata jiʼaa fi akkaataa kaffalamuu isaa, akkasumas eenyu baasii barnootaa fi yaalaa akka kaffalu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Both Parents: Full Names, Addresses & Phones",
+            "am": "የሁለቱም ወላጆች ሙሉ ስም፣ አድራሻና ስልክ",
+            "om": "Maqaa Guutuu, Teessoo fi Bilbila Warra Lamaanii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Children, one per line: Name, Date of Birth, Who They Live With",
+            "am": "ልጆች፣ በአንድ መስመር አንድ፦ ስም፣ የትውልድ ቀን፣ ከማን ጋር እንደሚኖሩ",
+            "om": "Daa’imman, sarara tokkotti tokko: Maqaa, Guyyaa Dhalootaa, Eenyu Waliin Akka Jiraatan"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How the Other Parent Sees the Children (days, holidays, travel)",
+            "am": "ሌላኛው ወላጅ ልጆቹን የሚያገኝበት ሁኔታ (ቀናት፣ በዓላት፣ ጉዞ)",
+            "om": "Warri Kaan Akkamitti Daa’imman Akka Argatan (guyyoota, ayyaana, imala)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Monthly Maintenance (ETB), Pay Day & How It Is Paid",
+            "am": "ወርሃዊ ቀለብ (ብር)፣ የክፍያ ቀንና አከፋፈል",
+            "om": "Soorata Ji’aa (Birr), Guyyaa Kaffaltii fi Akkaataa Kaffalamuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Who Pays School Fees & Medical Costs",
+            "am": "የትምህርትና የሕክምና ወጪ የሚሸፍነው",
+            "om": "Eenyu Kaffaltii Barnootaa fi Baasii Yaalaa Kaffala"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "When the Amount Is Reviewed & How Disagreements Are Settled",
+            "am": "መጠኑ የሚከለስበት ጊዜና አለመግባባት የሚፈታበት መንገድ",
+            "om": "Yeroo Hammi Itti Ilaalamuu fi Akkaataa Waldhabbiin Itti Furamu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "The parents",
+        "The children & where they live",
+        "Contact with the other parent",
+        "Maintenance & costs",
+        "Review, disputes & signatures"
       ],
       "pageCount": 2
     },
@@ -3296,6 +3684,109 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0109-4000-8000-000000000109",
+      "slug": "court-appeal-memorandum",
+      "category": "legal_property",
+      "popularity": 78,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Court Appeal Memorandum",
+        "am": "የይግባኝ አቤቱታ (ለፍርድ ቤት)",
+        "om": "Barreeffama Ol’iyyannoo Mana Murtii"
+      },
+      "description": {
+        "en": "Appeal against a judgment: the court and case appealed from, the parts of the decision complained of, the grounds of appeal numbered one by one, and what the appellate court is asked to do. SenedDesk works out the filing deadline from the date you were served.",
+        "am": "በተሰጠ ፍርድ ላይ የሚቀርብ ይግባኝ፦ ይግባኝ የተባለበት ፍርድ ቤትና መዝገብ፣ የሚቃወሙት የውሳኔው ክፍል፣ የይግባኝ ምክንያቶች በተራ ቁጥር፣ እና ከፍርድ ቤቱ የሚጠየቀው ውሳኔ። SenedDesk ውሳኔው ከደረስዎት ቀን ጀምሮ የማቅረቢያ ገደቡን ያሰላል።",
+        "om": "Ol’iyyannoo murtii irratti dhiyaatu: mana murtii fi galmee ol’iyyannoon irratti dhiyaate, kutaa murtii mormitu, sababoota ol’iyyannoo tokko tokkoon lakkaaʼaman, fi wanti manni murtii ol’aanaan akka raawwatu gaafatamu. SenedDesk guyyaa murtiin sitti dhiyaate irraa kaasee daangaa yeroo ni herrega."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Appellate Court",
+            "am": "ይግባኝ ሰሚ ፍርድ ቤት",
+            "om": "Mana Murtii Ol’iyyannoo Dhagaʼu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Court Appealed From, File No. & Date of Judgment",
+            "am": "ይግባኝ የተባለበት ፍርድ ቤት፣ የመዝገብ ቁጥርና የፍርድ ቀን",
+            "om": "Mana Murtii Ol’iyyannoon Irratti Dhiyaate, Lakk. Galmee fi Guyyaa Murtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Appellant & Respondent (names and addresses)",
+            "am": "ይግባኝ ባይና መልስ ሰጪ (ስምና አድራሻ)",
+            "om": "Ol’iyyataa fi Deebii Kennaa (maqaa fi teessoo)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date the Decision Was Served on You (YYYY-MM-DD)",
+            "am": "ውሳኔው የደረስዎት ቀን (ዓዓዓዓ-ወወ-ቀቀ፣ በፈረንጆቹ አቆጣጠር)",
+            "om": "Guyyaa Murtiin Sitti Dhiyaate (WWWW-JJ-GG, lakkoofsa Giriigooriyaan)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Grounds of Appeal: what the lower court got wrong, one per line",
+            "am": "የይግባኝ ምክንያቶች፦ የሥር ፍርድ ቤት የተሳሳተበት ነጥብ፣ በአንድ መስመር አንድ",
+            "om": "Sababoota Ol’iyyannoo: wanti manni murtii gadii itti dogoggore, sarara tokkotti tokko"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What You Ask the Appellate Court to Do",
+            "am": "ይግባኝ ሰሚው ፍርድ ቤት እንዲወስንልዎ የሚጠይቁት",
+            "om": "Wanta Manni Murtii Ol’iyyannoo Akka Murteessu Gaafattu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Days Allowed to File, if Not the Usual 30",
+            "am": "ለማቅረብ የተፈቀደ ቀን፣ ከተለመደው 30 የተለየ ከሆነ",
+            "om": "Guyyoota Dhiyeessuuf Hayyamaman, yoo kan baratame 30 hin taane"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (copy of the judgment, exhibits)",
+            "am": "የተያያዙ ሰነዶች (የፍርዱ ግልባጭ፣ ማስረጃዎች)",
+            "om": "Galmeewwan Walitti Qabsiifaman (garagalcha murtii, ragaalee)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Advocate (Name & Licence No.)",
+            "am": "ጠበቃ (ስምና የፈቃድ ቁጥር)",
+            "om": "Abukaatoo (Maqaa fi Lakk. Hayyamaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Appellate court & parties",
+        "The judgment appealed from",
+        "Grounds of appeal",
+        "Relief sought",
+        "Filing deadline, attachments & signature"
+      ],
+      "pageCount": 2
+    },
+    {
       "id": "d7e8f9a0-0023-4000-8000-000000000023",
       "slug": "business-partnership-agreement",
       "category": "business_finance",
@@ -3745,6 +4236,117 @@
         "Fines, money management, amendment & dissolution"
       ],
       "pageCount": 3
+    },
+    {
+      "id": "d7e8f9a0-0111-4000-8000-000000000111",
+      "slug": "tax-objection-appeal",
+      "category": "business_finance",
+      "popularity": 77,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Tax Objection / Appeal Letter",
+        "am": "የግብር ቅሬታ / ይግባኝ ደብዳቤ",
+        "om": "Xalayaa Komii / Ol’iyyannoo Gibiraa"
+      },
+      "description": {
+        "en": "Objection to a tax assessment or decision, addressed to the review department of the tax authority or to the Tax Appeal Commission: the assessment, the amounts disputed, the grounds, and the evidence attached. SenedDesk works out the deadline from the date you were served.",
+        "am": "በግብር ውሳኔ ወይም ግምት ላይ የሚቀርብ ቅሬታ፤ ለግብር ባለሥልጣኑ የቅሬታ ሰሚ ክፍል ወይም ለግብር ይግባኝ ኮሚሽን ይቀርባል፦ ውሳኔው፣ የሚከራከሩበት መጠን፣ ምክንያቶቹ፣ እና የተያያዘው ማስረጃ። SenedDesk ውሳኔው ከደረስዎት ቀን ጀምሮ ገደቡን ያሰላል።",
+        "om": "Komii murtii ykn tilmaama gibiraa irratti dhiyaatu, kutaa komii dhagaʼu abbaa taayitaa gibiraa ykn Komishinii Ol’iyyannoo Gibiraatiif: murtii, hamma irratti falmitu, sababoota, fi ragaa walitti qabsiifame. SenedDesk guyyaa murtiin sitti dhiyaate irraa kaasee daangaa ni herrega."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Tax Office / Review Department or Appeal Commission",
+            "am": "የግብር መሥሪያ ቤት / የቅሬታ ሰሚ ክፍል ወይም የይግባኝ ኮሚሽን",
+            "om": "Waajjira Gibiraa / Kutaa Komii Dhagaʼu ykn Komishinii Ol’iyyannoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Taxpayer Name",
+            "am": "የግብር ከፋዩ ስም",
+            "om": "Maqaa Kaffalaa Gibiraa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "TIN",
+            "am": "የግብር ከፋይ መለያ ቁጥር (TIN)",
+            "om": "Lakk. Eenyummaa Kaffalaa Gibiraa (TIN)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Assessment / Decision No., Date & Tax Type and Period",
+            "am": "የውሳኔ ቁጥር፣ ቀን፣ የግብር ዓይነትና ዘመን",
+            "om": "Lakk. Murtii, Guyyaa, Gosa Gibiraa fi Yeroo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Amount Assessed and Amount Disputed (ETB)",
+            "am": "የተወሰነውና የሚከራከሩበት መጠን (ብር)",
+            "om": "Hamma Murtaaʼe fi Hamma Irratti Falmitu (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date the Decision Was Served on You (YYYY-MM-DD)",
+            "am": "ውሳኔው የደረስዎት ቀን (ዓዓዓዓ-ወወ-ቀቀ፣ በፈረንጆቹ አቆጣጠር)",
+            "om": "Guyyaa Murtiin Sitti Dhiyaate (WWWW-JJ-GG, lakkoofsa Giriigooriyaan)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Grounds of Objection, one per line",
+            "am": "የቅሬታው ምክንያቶች፣ በአንድ መስመር አንድ",
+            "om": "Sababoota Komii, sarara tokkotti tokko"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Days Allowed to File, if Not the Usual 21",
+            "am": "ለማቅረብ የተፈቀደ ቀን፣ ከተለመደው 21 የተለየ ከሆነ",
+            "om": "Guyyoota Dhiyeessuuf Hayyamaman, yoo kan baratame 21 hin taane"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Evidence Attached (invoices, ledgers, bank statements)",
+            "am": "የተያያዘ ማስረጃ (ደረሰኞች፣ መዝገቦች፣ የባንክ መግለጫ)",
+            "om": "Ragaa Walitti Qabsiifame (nagahee, galmee, ibsa baankii)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Amount Already Paid Towards the Assessment (ETB)",
+            "am": "ለውሳኔው አስቀድሞ የተከፈለ መጠን (ብር)",
+            "om": "Hamma Duraan Murtiif Kaffalame (Birr)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Addressee & taxpayer (TIN)",
+        "The assessment objected to",
+        "Amounts in dispute",
+        "Grounds of objection",
+        "Deadline, evidence & signature"
+      ],
+      "pageCount": 2
     },
     {
       "id": "d7e8f9a0-0025-4000-8000-000000000025",
@@ -4251,6 +4853,188 @@
         "Signature & stamp"
       ],
       "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0108-4000-8000-000000000108",
+      "slug": "power-of-attorney-revocation",
+      "category": "legal_property",
+      "popularity": 76,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Power of Attorney Revocation",
+        "am": "የውክልና ስረዛ",
+        "om": "Haquu Wakkaalummaa"
+      },
+      "description": {
+        "en": "Notice cancelling a power of attorney already given, with copies to the agent, the office that registered it and anyone relying on it, so the agent can no longer act for you.",
+        "am": "ቀደም ሲል የተሰጠን ውክልና የሚሰርዝ ማስታወቂያ፤ ለተወካዩ፣ ውክልናውን ላስመዘገበው መሥሪያ ቤትና ለሚመለከታቸው ግልባጭ ይሰጣል፤ ከዚያ በኋላ ተወካዩ ወክሎ መሥራት አይችልም።",
+        "om": "Beeksisa wakkaalummaa duraan kenname haqu; bakka buʼaaf, waajjira galmeesseef fi kanneen itti fayyadamaniif garagalchi ni kennama; sana booda bakka buʼaan bakka bu’ee hojjechuu hin dandaʼu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Your Full Name, Address & ID Number",
+            "am": "የእርስዎ ሙሉ ስም፣ አድራሻና የመታወቂያ ቁጥር",
+            "om": "Maqaa Guutuu, Teessoo fi Lakk. Eenyummaa Kee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Agent's Full Name & Address",
+            "am": "የተወካዩ ሙሉ ስምና አድራሻ",
+            "om": "Maqaa Guutuu fi Teessoo Bakka Bu’aa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Power of Attorney Being Cancelled: Date, Registration No. & Office",
+            "am": "የሚሰረዘው ውክልና፦ ቀን፣ የምዝገባ ቁጥርና መሥሪያ ቤት",
+            "om": "Wakkaalummaa Haqamu: Guyyaa, Lakk. Galmee fi Waajjira"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date the Cancellation Takes Effect",
+            "am": "ስረዛው ተግባራዊ የሚሆንበት ቀን",
+            "om": "Guyyaa Haqamuun Hojiirra Oolu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Who Else Is Being Told (banks, offices, buyers)",
+            "am": "ሌሎች የሚነገራቸው (ባንኮች፣ መሥሪያ ቤቶች፣ ገዥዎች)",
+            "om": "Kanneen Biroo Itti Himamu (baankiiwwan, waajjiraalee, bitattoota)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Reason (optional)",
+            "am": "ምክንያት (አማራጭ)",
+            "om": "Sababa (filannoo)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Principal & agent",
+        "The power of attorney being cancelled",
+        "Revocation & effective date",
+        "Return of documents",
+        "Copies, witnesses & signature"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0114-4000-8000-000000000114",
+      "slug": "tender-bid-submission",
+      "category": "business_finance",
+      "popularity": 76,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Tender Bid Submission Letter & Declarations",
+        "am": "የጨረታ ማቅረቢያ ደብዳቤና ማረጋገጫዎች",
+        "om": "Xalayaa Dhiyeessa Caalbaasii fi Ibsa"
+      },
+      "description": {
+        "en": "Covering letter for a bid with the declarations tenders ask for: the bid price and how long it stands, bid security or a bid-securing declaration, and statements that the bidder is eligible, not in conflict of interest and has not colluded.",
+        "am": "ለጨረታ የሚቀርብ መሸኛ ደብዳቤ ከሚጠየቁት ማረጋገጫዎች ጋር፦ የጨረታ ዋጋና የሚጸናበት ጊዜ፣ የጨረታ ማስከበሪያ ወይም የማረጋገጫ ቃል፣ እንዲሁም ተጫራቹ ብቁ መሆኑን፣ የጥቅም ግጭት እንደሌለበትና ከማንም ጋር እንዳልተመሳጠረ የሚገልጹ ቃሎች።",
+        "om": "Xalayaa dabarsaa caalbaasiif dhiyaatu ibsawwan gaafataman waliin: gatii caalbaasii fi yeroo inni itti turu, wabii caalbaasii ykn ibsa wabii, akkasumas dorgomaan ulaagaa akka guutu, walitti bu’iinsi fedhii akka hin jirre fi eenyuun illee akka wal hin dhaʼin ibsuu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Procuring Entity & Address",
+            "am": "ጨረታውን ያወጣው መሥሪያ ቤትና አድራሻ",
+            "om": "Dhaabbata Caalbaasii Baase fi Teessoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Tender Title, Reference No. & Closing Date",
+            "am": "የጨረታው ርዕስ፣ የማጣቀሻ ቁጥርና የመዝጊያ ቀን",
+            "om": "Mata Duree Caalbaasii, Lakk. Wabii fi Guyyaa Cufaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Bidder Name, Trade Licence No., TIN & Address",
+            "am": "የተጫራቹ ስም፣ የንግድ ፈቃድ ቁጥር፣ TIN እና አድራሻ",
+            "om": "Maqaa Dorgomaa, Lakk. Hayyama Daldalaa, TIN fi Teessoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Total Bid Price (ETB, with and without VAT) & How Long It Stands",
+            "am": "ጠቅላላ የጨረታ ዋጋ (ብር፣ ከተ.እ.ታ ጋርና ያለሱ) እና የሚጸናበት ጊዜ",
+            "om": "Gatii Caalbaasii Waliigalaa (Birr, VAT waliin fi malee) fi Yeroo Inni Itti Turu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Bid Security: Bank Guarantee, CPO or Bid-Securing Declaration",
+            "am": "የጨረታ ማስከበሪያ፦ የባንክ ዋስትና፣ CPO ወይም የማረጋገጫ ቃል",
+            "om": "Wabii Caalbaasii: Wabii Baankii, CPO ykn Ibsa Wabii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Delivery or Completion Period",
+            "am": "የማስረከቢያ ወይም የማጠናቀቂያ ጊዜ",
+            "om": "Yeroo Dhiyeessaa ykn Xumuraa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (licence, VAT certificate, tax clearance, profile, references)",
+            "am": "የተያያዙ ሰነዶች (ፈቃድ፣ የተ.እ.ታ ምስክር፣ የግብር ክሊራንስ፣ መገለጫ፣ ማጣቀሻዎች)",
+            "om": "Galmeewwan Walitti Qabsiifaman (hayyama, ragaa VAT, kiliraansii gibiraa, profaayilii, wabii)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Authorized Signatory (Name & Title)",
+            "am": "ፈራሚው (ስምና ኃላፊነት)",
+            "om": "Mallatteessaa (Maqaa fi Gahee)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Procuring entity & tender reference",
+        "Bidder details",
+        "Bid price & validity",
+        "Bid security",
+        "Declarations, attachments & signature"
+      ],
+      "pageCount": 2
     },
     {
       "id": "d7e8f9a0-0017-4000-8000-000000000017",
@@ -4766,6 +5550,196 @@
         "Wage & payment",
         "Hours, rest & leave",
         "Food, accommodation, termination & signatures"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0112-4000-8000-000000000112",
+      "slug": "cooperative-society-bylaws",
+      "category": "personal_social",
+      "popularity": 75,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Cooperative Society Bylaws",
+        "am": "የኅብረት ሥራ ማኅበር መተዳደሪያ ደንብ",
+        "om": "Dambii Bulchiinsa Waldaa Hojii Gamtaa"
+      },
+      "description": {
+        "en": "Bylaws a cooperative needs to register and run: name and objectives, who may be a member, shares and fees, the general assembly, management and control committees, how surplus is divided, books and audit, and amendment and dissolution.",
+        "am": "የኅብረት ሥራ ማኅበር ለመመዝገብና ለመምራት የሚያስፈልገው መተዳደሪያ ደንብ፦ ስምና ዓላማ፣ አባል መሆን የሚችለው፣ አክሲዮንና መዋጮ፣ ጠቅላላ ጉባኤ፣ የሥራ አመራርና ቁጥጥር ኮሚቴ፣ የትርፍ አከፋፈል፣ የሂሳብ መዝገብና ኦዲት፣ እንዲሁም ማሻሻያና መፍረስ።",
+        "om": "Dambii waldaan hojii gamtaa galmaaʼuu fi hojjechuuf barbaachisu: maqaa fi kaayyoo, eenyu miseensa taʼuu akka dandaʼu, aksiyoonaa fi gumaacha, waliigala walgahii, koree hoji-raawwachiiftuu fi too’annoo, qooda buʼaa, galmee herregaa fi oodiitii, akkasumas fooyyaʼinaa fi diiggaa."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Cooperative Name, Kind (farmers, savings & credit, housing…) & Place",
+            "am": "የማኅበሩ ስም፣ ዓይነት (የአርሶ አደር፣ የቁጠባና ብድር፣ የቤት…) እና ቦታ",
+            "om": "Maqaa Waldaa, Gosa (qonnaan bultoota, qusannaa fi liqii, manaa…) fi Bakka"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Objectives & Main Activities",
+            "am": "ዓላማዎችና ዋና ተግባራት",
+            "om": "Kaayyoo fi Gochaalee Ijoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Who May Join, Registration Fee & Value of One Share (ETB)",
+            "am": "አባል መሆን የሚችለው፣ የመመዝገቢያ ክፍያና የአንድ አክሲዮን ዋጋ (ብር)",
+            "om": "Eenyu Makamuu Akka Dandaʼu, Kaffaltii Galmee fi Gatii Aksiyoona Tokkoo (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Management Committee, Control Committee, Their Terms & Meetings",
+            "am": "የሥራ አመራር ኮሚቴ፣ የቁጥጥር ኮሚቴ፣ የአገልግሎት ዘመናቸውና ስብሰባዎች",
+            "om": "Koree Hoji-raawwachiiftuu, Koree To’annoo, Yeroo Tajaajilaa fi Walgahii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How Surplus Is Divided, Reserve Fund & Keeping of Accounts",
+            "am": "የትርፍ አከፋፈል፣ የመጠባበቂያ ፈንድና የሂሳብ አያያዝ",
+            "om": "Qooda Buʼaa, Faayinaansii Ol’eeggannoo fi Bulchiinsa Herregaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Cooperative Office It Registers With",
+            "am": "የሚመዘገብበት የኅብረት ሥራ ጽሕፈት ቤት",
+            "om": "Waajjira Waldaa Hojii Gamtaa Itti Galmaaʼu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Discipline, Leaving & Expulsion of Members",
+            "am": "ተግሣጽ፣ አባልነት መልቀቅና ማሰናበት",
+            "om": "Naamusa, Miseensummaa Gadhiisuu fi Ariʼuu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Founding Members (Names)",
+            "am": "መሥራች አባላት (ስም)",
+            "om": "Miseensota Hundeessitoota (Maqaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Name, place & objectives",
+        "Membership, shares & fees",
+        "General assembly & committees",
+        "Surplus, reserve fund & accounts",
+        "Discipline, amendment & dissolution"
+      ],
+      "pageCount": 4
+    },
+    {
+      "id": "d7e8f9a0-0116-4000-8000-000000000116",
+      "slug": "bank-loan-application",
+      "category": "business_finance",
+      "popularity": 75,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Bank / Microfinance Loan Application",
+        "am": "የባንክ / የማይክሮፋይናንስ ብድር ማመልከቻ",
+        "om": "Iyyannoo Liqii Baankii / Maaykiroofaayinaansii"
+      },
+      "description": {
+        "en": "Loan request to a bank or microfinance institution: the amount and what it is for, the business and its income, how it will be repaid, the collateral or guarantors offered, and the documents attached.",
+        "am": "ለባንክ ወይም ለማይክሮፋይናንስ የሚቀርብ የብድር ጥያቄ፦ የሚጠየቀው መጠንና የሚውልበት ዓላማ፣ ንግዱና ገቢው፣ የመመለሻ ሁኔታ፣ የሚቀርብ መያዣ ወይም ዋሶች፣ እና የተያያዙ ሰነዶች።",
+        "om": "Gaaffii liqii baankii ykn maaykiroofaayinaansiif dhiyaatu: hamma gaafatamuu fi kaayyoo itti ooluu, daldalaa fi galii isaa, akkaataa deebiʼu, qabsiisa ykn wabii dhiyaatu, fi galmeewwan walitti qabsiifaman."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Bank / Microfinance Institution & Branch",
+            "am": "ባንኩ / ማይክሮፋይናንሱና ቅርንጫፍ",
+            "om": "Baankii / Maaykiroofaayinaansii fi Damee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Applicant or Business Name, Trade Licence No. & TIN",
+            "am": "የአመልካች ወይም የንግዱ ስም፣ የንግድ ፈቃድ ቁጥርና TIN",
+            "om": "Maqaa Iyyataa ykn Daldalaa, Lakk. Hayyama Daldalaa fi TIN"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Amount Requested (ETB) & What It Is For",
+            "am": "የሚጠየቀው መጠን (ብር) እና የሚውልበት ዓላማ",
+            "om": "Hamma Gaafatame (Birr) fi Kaayyoo Itti Oolu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Business, How Long It Has Run & Its Monthly Income",
+            "am": "ንግዱ፣ ከተጀመረ ያለው ጊዜና ወርሃዊ ገቢው",
+            "om": "Daldala, Hangam Akka Turee fi Galii Jiʼaa Isaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Repayment: Period, Instalment & Source of Repayment",
+            "am": "የመመለሻ ሁኔታ፦ ጊዜ፣ ክፍያና የመመለሻ ምንጭ",
+            "om": "Deebisuu: Yeroo, Kaffaltii fi Madda Deebisuu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Collateral Offered (title deed, vehicle, equipment) or Guarantors",
+            "am": "የሚቀርብ መያዣ (የይዞታ ማረጋገጫ፣ ተሽከርካሪ፣ መሣሪያ) ወይም ዋሶች",
+            "om": "Qabsiisa Dhiyaatu (ragaa qabiyyee, konkolaataa, meeshaa) ykn Wabii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Own Contribution / Equity (ETB)",
+            "am": "የራስ መዋጮ (ብር)",
+            "om": "Gumaacha Ofii (Birr)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Documents Attached (licence, financial statements, bank statement, quotations)",
+            "am": "የተያያዙ ሰነዶች (ፈቃድ፣ የሂሳብ መግለጫ፣ የባንክ መግለጫ፣ ፕሮፎርማ)",
+            "om": "Galmeewwan Walitti Qabsiifaman (hayyama, ibsa herregaa, ibsa baankii, proformaa)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Addressee & applicant",
+        "Amount requested & purpose",
+        "The business & its income",
+        "Repayment plan",
+        "Collateral, attachments & signature"
       ],
       "pageCount": 2
     },
@@ -5583,6 +6557,196 @@
       "pageCount": 3
     },
     {
+      "id": "d7e8f9a0-0107-4000-8000-000000000107",
+      "slug": "marriage-property-contract",
+      "category": "legal_property",
+      "popularity": 74,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Marriage Contract (Property & Household Terms)",
+        "am": "የጋብቻ ውል (የንብረትና የቤተሰብ አስተዳደር)",
+        "om": "Waliigaltee Gaa’elaa (Qabeenyaa fi Bulchiinsa Maatii)"
+      },
+      "description": {
+        "en": "Agreement spouses sign at or after marriage: which property each brought and keeps personal, which is common, how income and household costs are shared, and how property would be divided if the marriage ends.",
+        "am": "ባለትዳሮች በጋብቻ ጊዜ ወይም በኋላ የሚፈራረሙት ውል፦ እያንዳንዱ ያመጣውና የግሉ ሆኖ የሚቀረው ንብረት፣ የጋራ የሚሆነው፣ ገቢና የቤት ወጪ አከፋፈል፣ እንዲሁም ጋብቻው ቢፈርስ ንብረቱ የሚከፋፈልበት ሁኔታ።",
+        "om": "Waliigaltee abbaan manaa fi haati manaa yeroo gaa’elaa ykn booda mallatteessan: qabeenya tokkoon tokkoo fide kan dhuunfaa taʼee hafu, kan waliinii taʼu, galii fi baasii manaa akkamitti akka qoodamu, akkasumas yoo gaa’elli diigame qabeenyi akkamitti akka qoodamu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Both Spouses: Full Names, Addresses & ID Numbers",
+            "am": "የሁለቱም ባለትዳሮች ሙሉ ስም፣ አድራሻና የመታወቂያ ቁጥር",
+            "om": "Maqaa Guutuu, Teessoo fi Lakk. Eenyummaa Lamaanii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date & Place of Marriage (or the Planned Date)",
+            "am": "የጋብቻው ቀንና ቦታ (ወይም የታቀደበት ቀን)",
+            "om": "Guyyaa fi Bakka Gaa’elaa (ykn Guyyaa Karoorfame)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Property Each Spouse Brings and Keeps as Personal",
+            "am": "እያንዳንዱ ባለትዳር ይዞ የሚመጣውና የግሉ ሆኖ የሚቀረው ንብረት",
+            "om": "Qabeenya Tokkoon Tokkoon Isaanii Fidanii Kan Dhuunfaa Taʼee Hafu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Counts as Common Property, and How Income and Household Costs Are Shared",
+            "am": "የጋራ ንብረት የሚባለው፣ እንዲሁም ገቢና የቤት ወጪ አከፋፈል",
+            "om": "Maaltu Qabeenya Waliinii Akka Taʼe, akkasumas Galii fi Baasii Manaa Akkamitti Akka Qoodamu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Who Manages Common Property & What Needs Both Signatures",
+            "am": "የጋራ ንብረቱን የሚያስተዳድረውና የሁለቱንም ፊርማ የሚጠይቀው",
+            "om": "Eenyu Qabeenya Waliinii Bulchu fi Maaltu Mallattoo Lamaanii Barbaadu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "How Property Would Be Divided if the Marriage Ends",
+            "am": "ጋብቻው ቢፈርስ ንብረቱ የሚከፋፈልበት ሁኔታ",
+            "om": "Yoo Gaa’elli Diigame Qabeenyi Akkamitti Akka Qoodamu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "The spouses & the marriage",
+        "Personal property of each",
+        "Common property",
+        "Income, household costs & management",
+        "Dissolution, witnesses & signatures"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0115-4000-8000-000000000115",
+      "slug": "accident-report-insurance-claim",
+      "category": "personal_social",
+      "popularity": 74,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Traffic Accident Report & Insurance Claim",
+        "am": "የትራፊክ አደጋ ሪፖርትና የኢንሹራንስ ጥያቄ",
+        "om": "Gabaasa Balaa Tiraafikaa fi Gaaffii Inshuuraansii"
+      },
+      "description": {
+        "en": "Written account of a road accident for the insurer: the vehicles, drivers and policies, when and where it happened, how it happened, the damage and injuries, the police report reference, and what is claimed.",
+        "am": "ለኢንሹራንስ ድርጅት የሚቀርብ የመንገድ አደጋ የጽሑፍ ማብራሪያ፦ ተሽከርካሪዎቹ፣ አሽከርካሪዎቹና ፖሊሲዎቹ፣ የደረሰበት ጊዜና ቦታ፣ የአደጋው አፈጻጸም፣ የደረሰው ጉዳትና የሰው ጉዳት፣ የፖሊስ ሪፖርት ቁጥር፣ እና የሚጠየቀው ክፍያ።",
+        "om": "Ibsa barreeffamaa balaa daandii inshuuraansiif dhiyaatu: konkolaattota, konkolaachistoota fi poolisii, yeroo fi bakka itti uumame, akkaataa itti uumame, miidhaa fi madaa, lakk. gabaasa poolisii, fi wanta gaafatamu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Insurance Company, Policy No. & Period",
+            "am": "የኢንሹራንስ ድርጅት፣ የፖሊሲ ቁጥርና ዘመን",
+            "om": "Dhaabbata Inshuuraansii, Lakk. Poolisii fi Yeroo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Your Name, Phone, Vehicle Plate No. & Make",
+            "am": "ስምዎ፣ ስልክ፣ የተሽከርካሪ ሰሌዳ ቁጥርና ዓይነት",
+            "om": "Maqaa, Bilbila, Lakk. Gabatee Konkolaataa fi Gosa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date, Time & Exact Place of the Accident",
+            "am": "የአደጋው ቀን፣ ሰዓትና ትክክለኛ ቦታ",
+            "om": "Guyyaa, Saʼaatii fi Bakka Sirrii Balaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How the Accident Happened, in Order",
+            "am": "አደጋው የደረሰበት ሁኔታ፣ በቅደም ተከተል",
+            "om": "Akkaataa Balaan Itti Uumame, Tartiibaan"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Damage to Vehicles and Property, and Any Injuries",
+            "am": "በተሽከርካሪና በንብረት ላይ የደረሰ ጉዳት፣ እንዲሁም የሰው ጉዳት",
+            "om": "Miidhaa Konkolaataa fi Qabeenya Irra Gaʼe, akkasumas Madaa Namaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Police Station & Report / Case No.",
+            "am": "የፖሊስ ጣቢያና የሪፖርት / የመዝገብ ቁጥር",
+            "om": "Buufata Poolisii fi Lakk. Gabaasaa / Galmee"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Other Vehicle: Plate No., Driver & Insurer",
+            "am": "ሌላኛው ተሽከርካሪ፦ ሰሌዳ ቁጥር፣ አሽከርካሪና ኢንሹራንስ",
+            "om": "Konkolaataa Biraa: Lakk. Gabatee, Konkolaachisaa fi Inshuuraansii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Amount Claimed or Repair Estimate (ETB)",
+            "am": "የሚጠየቀው መጠን ወይም የጥገና ግምት (ብር)",
+            "om": "Hamma Gaafatamu ykn Tilmaama Suphaa (Birr)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witnesses (Names & Addresses)",
+            "am": "ምስክሮች (ስምና አድራሻ)",
+            "om": "Ragaawwan (Maqaa fi Teessoo)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Insurer & policy",
+        "Claimant, vehicle & driver",
+        "When, where & how it happened",
+        "Damage, injuries & police report",
+        "Claim, declaration & signature"
+      ],
+      "pageCount": 2
+    },
+    {
       "id": "d7e8f9a0-0083-4000-8000-000000000083",
       "slug": "book-narrative-chapter",
       "category": "books_publishing",
@@ -6077,6 +7241,93 @@
         "Grade, year & promotion status",
         "Conduct, fees & reason for leaving",
         "Director's signature & stamp"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0005-4000-8000-000000000005",
+      "slug": "student-admission-appeal",
+      "category": "education",
+      "popularity": 73,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Student Admission / Placement Appeal",
+        "am": "የተማሪ ምዝገባ / ምደባ ይግባኝ",
+        "om": "Ol’iyyannoo Galmee / Ramaddii Barataa"
+      },
+      "description": {
+        "en": "Appeal to a university, college or school against a rejected admission or an unwanted field or campus placement: the decision appealed, the grounds and any new evidence, and what the student asks for.",
+        "am": "ለዩኒቨርሲቲ፣ ለኮሌጅ ወይም ለትምህርት ቤት የሚቀርብ ይግባኝ፤ ያልተቀበሉት ምዝገባ ወይም ያልተፈለገ የትምህርት ዘርፍ ወይም ካምፓስ ምደባን በተመለከተ፦ ይግባኝ የተባለበት ውሳኔ፣ ምክንያቶቹና አዲስ ማስረጃ ካለ፣ እና ተማሪው የሚጠይቀው።",
+        "om": "Ol’iyyannoo yunivarsiitii, koolleejjii ykn mana barumsaatiif dhiyaatu, galmee kufaa taʼe ykn ramaddii damee barnootaa ykn mooraa hin barbaadamne irratti: murtii ol’iyyannoon irratti dhiyaate, sababoota fi ragaa haaraa yoo jiraate, fi wanta barataan gaafatu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "University, College or School & Office It Goes To",
+            "am": "ዩኒቨርሲቲ፣ ኮሌጅ ወይም ትምህርት ቤትና የሚቀርብለት ክፍል",
+            "om": "Yunivarsiitii, Koolleejjii ykn Mana Barumsaa fi Waajjira Dhiyaatuuf"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Student Full Name, ID / Registration No. & Phone",
+            "am": "የተማሪው ሙሉ ስም፣ የመለያ / የምዝገባ ቁጥርና ስልክ",
+            "om": "Maqaa Guutuu Barataa, Lakk. Eenyummaa / Galmee fi Bilbila"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Decision Appealed Against & Its Date",
+            "am": "ይግባኝ የተባለበት ውሳኔና ቀኑ",
+            "om": "Murtii Ol’iyyannoon Irratti Dhiyaate fi Guyyaa Isaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Grounds of the Appeal (results, health, family, error in the decision)",
+            "am": "የይግባኙ ምክንያቶች (ውጤት፣ ጤና፣ ቤተሰብ፣ በውሳኔው ላይ የተፈጸመ ስህተት)",
+            "om": "Sababoota Ol’iyyannoo (buʼaa, fayyaa, maatii, dogoggora murtii irratti)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What You Ask For (admission, change of field or campus)",
+            "am": "የሚጠይቁት (መመዝገብ፣ የትምህርት ዘርፍ ወይም ካምፓስ መቀየር)",
+            "om": "Wanta Gaafattu (galmaaʼuu, damee barnootaa ykn mooraa jijjiiruu)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Documents Attached (results, medical certificate, letters)",
+            "am": "የተያያዙ ሰነዶች (ውጤት፣ የሕክምና ማስረጃ፣ ደብዳቤዎች)",
+            "om": "Galmeewwan Walitti Qabsiifaman (buʼaa, ragaa yaalaa, xalayaa)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Parent or Guardian (Name & Phone)",
+            "am": "ወላጅ ወይም አሳዳጊ (ስምና ስልክ)",
+            "om": "Warra ykn Guddisaa (Maqaa fi Bilbila)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Addressee & date",
+        "Student details",
+        "The decision appealed",
+        "Grounds & evidence",
+        "Request, attachments & signature"
       ],
       "pageCount": 1
     },
@@ -6577,6 +7828,101 @@
         "Objectives, activities & beneficiaries",
         "Expected results & monitoring",
         "Budget table & sustainability"
+      ],
+      "pageCount": 4
+    },
+    {
+      "id": "d7e8f9a0-0113-4000-8000-000000000113",
+      "slug": "cso-annual-activity-report",
+      "category": "applications_certificates",
+      "popularity": 72,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "CSO Annual Activity & Financial Report",
+        "am": "የሲቪል ማኅበረሰብ ድርጅት ዓመታዊ የሥራና የሂሳብ ሪፖርት",
+        "om": "Gabaasa Waggaa Hojii fi Faayinaansii Dhaabbata Hawaasa Siiviilii"
+      },
+      "description": {
+        "en": "Annual report a civil society organization files with the Authority: the projects carried out and who benefited, income by source and expenditure by budget line totalled by SenedDesk, governance and the plan for next year.",
+        "am": "የሲቪል ማኅበረሰብ ድርጅት ለባለሥልጣኑ የሚያቀርበው ዓመታዊ ሪፖርት፦ የተከናወኑ ፕሮጀክቶችና ተጠቃሚዎች፣ በምንጭ የተገኘ ገቢና በበጀት ዝርዝር የወጣ ወጪ በSenedDesk ተደምሮ፣ አስተዳደርና የሚቀጥለው ዓመት ዕቅድ።",
+        "om": "Gabaasa waggaa dhaabbanni hawaasa siiviilii Abbaa Taayitaatiif dhiyeessu: pirojektoota raawwataman fi fayyadamtoota, galii madda isaatiin fi baasii tarree baajataatiin SenedDesk’n ida’ame, bulchiinsaa fi karoora waggaa itti aanuu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization Name, Registration No. & Reporting Year",
+            "am": "የድርጅቱ ስም፣ የምዝገባ ቁጥርና የሪፖርት ዓመት",
+            "om": "Maqaa Dhaabbataa, Lakk. Galmee fi Bara Gabaasaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Projects & Activities Carried Out, with Places",
+            "am": "የተከናወኑ ፕሮጀክቶችና ተግባራት፣ ከቦታቸው ጋር",
+            "om": "Pirojektoota fi Gochaalee Raawwataman, Bakka Isaanii Waliin"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Beneficiaries Reached & Results",
+            "am": "የተደረሱ ተጠቃሚዎችና ውጤቶች",
+            "om": "Fayyadamtoota Argaman fi Buʼaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Income, one line per source: Source, Amount (ETB)",
+            "am": "ገቢ፣ በአንድ መስመር አንድ ምንጭ፦ ምንጭ፣ መጠን (ብር)",
+            "om": "Galii, sarara tokkotti madda tokko: Madda, Hamma (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Expenditure, one line per item: Budget line, Amount (ETB)",
+            "am": "ወጪ፣ በአንድ መስመር አንድ ዝርዝር፦ የበጀት ዝርዝር፣ መጠን (ብር)",
+            "om": "Baasii, sarara tokkotti tokko: Tarree Baajataa, Hamma (Birr)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Board & General Assembly Meetings Held",
+            "am": "የቦርድና የጠቅላላ ጉባኤ ስብሰባዎች",
+            "om": "Walgahii Boordii fi Waliigala Walgahii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Challenges & Plan for Next Year",
+            "am": "ያጋጠሙ ችግሮችና የሚቀጥለው ዓመት ዕቅድ",
+            "om": "Rakkoolee fi Karoora Waggaa Itti Aanuu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "External Auditor",
+            "am": "የውጭ ኦዲተር",
+            "om": "Oodiitera Alaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Organization & reporting year",
+        "Activities & places",
+        "Beneficiaries & results",
+        "Income and expenditure",
+        "Governance, challenges & next year"
       ],
       "pageCount": 4
     },
@@ -7243,6 +8589,93 @@
         "Commission & when it is due",
         "Duration, exclusivity & ending",
         "Signatures & witnesses"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0006-4000-8000-000000000006",
+      "slug": "tuition-fee-deferral",
+      "category": "education",
+      "popularity": 70,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Tuition Fee Deferral / Payment Plan Request",
+        "am": "የትምህርት ክፍያ ማራዘሚያ / የክፍያ ዕቅድ ጥያቄ",
+        "om": "Gaaffii Yeroo Dabarsuu / Karoora Kaffaltii Barnootaa"
+      },
+      "description": {
+        "en": "Request to a school, college or university to postpone tuition or pay it in instalments: the amount owed, why payment is difficult now, the instalments proposed, and when it will be settled.",
+        "am": "ለትምህርት ቤት፣ ለኮሌጅ ወይም ለዩኒቨርሲቲ የሚቀርብ ጥያቄ፤ ክፍያውን ለማራዘም ወይም በክፍያ ለመክፈል፦ ያለብዎት መጠን፣ አሁን ለመክፈል የሚያስቸግርበት ምክንያት፣ የቀረበው የክፍያ ዕቅድ፣ እና የሚጠናቀቅበት ጊዜ።",
+        "om": "Gaaffii mana barumsaa, koolleejjii ykn yunivarsiitiitiif dhiyaatu, kaffaltii barnootaa yeroo dabarsuu ykn kutaa kutaan kaffaluuf: hamma irra jiru, maaliif amma kaffaluun akka rakkisu, karoora kaffaltii dhiyaate, fi yoom akka xumuramu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "School, College or University & Office It Goes To",
+            "am": "ትምህርት ቤት፣ ኮሌጅ ወይም ዩኒቨርሲቲና የሚቀርብለት ክፍል",
+            "om": "Mana Barumsaa, Koolleejjii ykn Yunivarsiitii fi Waajjira Dhiyaatuuf"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Student Full Name, ID No., Grade or Year & Programme",
+            "am": "የተማሪው ሙሉ ስም፣ የመለያ ቁጥር፣ ክፍል ወይም ዓመትና የትምህርት መርሐ ግብር",
+            "om": "Maqaa Guutuu Barataa, Lakk. Eenyummaa, Kutaa ykn Waggaa fi Sagantaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Amount Owed (ETB) & When It Was Due",
+            "am": "ያለብዎት መጠን (ብር) እና የሚከፈልበት ቀን",
+            "om": "Hamma Irra Jiru (Birr) fi Yoom Akka Kaffalamuu Qabu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Why Payment Is Difficult Now",
+            "am": "አሁን ለመክፈል የሚያስቸግርበት ምክንያት",
+            "om": "Maaliif Amma Kaffaluun Akka Rakkisu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Proposed Instalments & Final Payment Date",
+            "am": "የቀረበው የክፍያ ዕቅድና የመጨረሻ ክፍያ ቀን",
+            "om": "Karoora Kaffaltii Dhiyaate fi Guyyaa Kaffaltii Dhumaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Documents Attached (letter of support, medical or income evidence)",
+            "am": "የተያያዙ ሰነዶች (የድጋፍ ደብዳቤ፣ የሕክምና ወይም የገቢ ማስረጃ)",
+            "om": "Galmeewwan Walitti Qabsiifaman (xalayaa deeggarsaa, ragaa yaalaa ykn galii)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Parent or Guardian (Name & Phone)",
+            "am": "ወላጅ ወይም አሳዳጊ (ስምና ስልክ)",
+            "om": "Warra ykn Guddisaa (Maqaa fi Bilbila)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Addressee & date",
+        "Student & programme",
+        "Amount owed",
+        "Reason & proposed instalments",
+        "Undertaking, attachments & signature"
       ],
       "pageCount": 1
     },
