@@ -404,6 +404,125 @@
       "pageCount": 1
     },
     {
+      "id": "d7e8f9a0-0117-4000-8000-000000000117",
+      "slug": "official-response-decision-letter",
+      "category": "government_administrative",
+      "popularity": 88,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Official Response & Decision Letter",
+        "am": "መደበኛ የምላሽና የውሳኔ ደብዳቤ",
+        "om": "Xalayaa Deebii fi Murtii Idilee"
+      },
+      "description": {
+        "en": "The institution answering: a reply to a petition (መመልከቻ), application, complaint or appeal that gives the decision, the reasons for it, what happens next and how to ask for a review. For utilities, banks, universities, woredas and bureaus.",
+        "am": "ተቋሙ የሚሰጠው ምላሽ፦ ለመመልከቻ፣ ለማመልከቻ፣ ለቅሬታ ወይም ለይግባኝ የሚሰጥ ውሳኔ፣ ምክንያቱ፣ ቀጥሎ የሚሆነውና ዳግም ለማስታየት የሚቀርብበት መንገድ። ለመገልገያ ተቋማት፣ ለባንኮች፣ ለዩኒቨርሲቲዎች፣ ለወረዳዎችና ለቢሮዎች።",
+        "om": "Deebii dhaabbanni kennu: iyyannoo, gaaffii, komii ykn ol'iyyannoof murtii, sababa isaa, waan itti aanuu fi akkaataa irra deebi'anii ilaalchisanii gaafatamu. Dhaabbilee tajaajilaa, baankiiwwan, yunivarsiitiiwwan, aanaalee fi biiroowwaniif."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Your Office, Directorate or Branch",
+            "am": "የእርስዎ መሥሪያ ቤት፣ ዳይሬክቶሬት ወይም ቅርንጫፍ",
+            "om": "Waajjira, Daayirektooreetii ykn Damee Kee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Who the Reply Goes To (Name & Address)",
+            "am": "ምላሹ የሚሰጠው ለማን (ስምና አድራሻ)",
+            "om": "Deebiin Eenyuuf Kennamu (Maqaa fi Teessoo)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Request Being Answered: Subject, Their Reference No. & Date Received",
+            "am": "ምላሽ የሚሰጥበት ጥያቄ፦ ጉዳዩ፣ የእነሱ ማመሳከሪያ ቁጥርና የደረሰበት ቀን",
+            "om": "Gaaffii Deebii Argatu: Dhimma, Lakk. Wabii Isaanii fi Guyyaa Dhiyaate"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Decision",
+            "am": "ውሳኔው",
+            "om": "Murtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Reasons for the Decision",
+            "am": "የውሳኔው ምክንያቶች",
+            "om": "Sababoota Murtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Was Examined (records, site visit, committee)",
+            "am": "የተመረመረው ነገር (መዝገብ፣ የቦታ ጉብኝት፣ ኮሚቴ)",
+            "om": "Wanti Qoratame (galmee, daawwannaa bakkaa, koree)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "What Happens Next, and by When",
+            "am": "ቀጥሎ የሚሆነውና መቼ",
+            "om": "Wanti Itti Aanu, fi Yoom"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "How to Ask for a Review or Appeal, and the Deadline",
+            "am": "ዳግም እንዲታይ ወይም ይግባኝ የሚቀርብበት መንገድና የጊዜ ገደብ",
+            "om": "Akkaataa Irra Deebi'anii Ilaalchisuu ykn Ol'iyyannoo, fi Daangaa Yeroo"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Our Reference No.",
+            "am": "የእኛ ማመሳከሪያ ቁጥር",
+            "om": "Lakk. Wabii Keenya"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Copies To (CC)",
+            "am": "ግልባጭ (ለሚመለከታቸው)",
+            "om": "Garagalcha (Kanneen Ilaallatuuf)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Reference, date, addressee & subject",
+        "The request being answered",
+        "What was examined",
+        "The decision & reasons",
+        "Next steps, review route, signature & copies"
+      ],
+      "pageCount": 1
+    },
+    {
       "id": "d7e8f9a0-0014-4000-8000-000000000014",
       "slug": "employment-contract",
       "category": "employment_hr",
@@ -564,6 +683,117 @@
         "Header",
         "Extracted table",
         "Total row"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0118-4000-8000-000000000118",
+      "slug": "operational-status-report",
+      "category": "government_administrative",
+      "popularity": 87,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Operational Status Report",
+        "am": "የሥራ ክንውን ሪፖርት",
+        "om": "Gabaasa Haala Hojii"
+      },
+      "description": {
+        "en": "One report for any unit and any period: daily site progress, a weekly district update, a monthly branch or territory summary, or an NGO field report for head office. Activities against targets, key figures with their units, issues needing a decision, and next period.",
+        "am": "ለማንኛውም የሥራ ክፍልና ጊዜ የሚሆን አንድ ሪፖርት፦ የዕለት የግንባታ ክንውን፣ የሳምንት የወረዳ ሪፖርት፣ የወር የቅርንጫፍ ወይም የግዛት ማጠቃለያ፣ ወይም ለዋና መሥሪያ ቤት የሚላክ የመስክ ሪፖርት። ከዕቅድ አንጻር የተከናወነ ሥራ፣ ቁልፍ ቁጥሮች ከመለኪያቸው ጋር፣ ውሳኔ የሚሹ ጉዳዮችና የሚቀጥለው ጊዜ።",
+        "om": "Gabaasa tokko kutaa hojii fi yeroo kamiifuu: adeemsa guyyaa bakka ijaarsaa, gabaasa torbanii aanaa, cuunfaa jiʼaa damee ykn naannoo, ykn gabaasa dirree waajjira muummeef ergamu. Hojii karoora irraa raawwatame, lakkoofsota ijoo safartuu isaanii waliin, dhimmoota murtii barbaadan, fi yeroo itti aanu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization, Unit, District, Branch or Site",
+            "am": "ድርጅት፣ የሥራ ክፍል፣ ወረዳ፣ ቅርንጫፍ ወይም ቦታ",
+            "om": "Dhaabbata, Kutaa Hojii, Aanaa, Damee ykn Bakka"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "How Often This Report Is Made",
+            "am": "ሪፖርቱ የሚዘጋጅበት ጊዜ",
+            "om": "Gabaasni Yeroo Hammamiin Qophaaʼu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Period Covered (dates)",
+            "am": "የሚሸፍነው ጊዜ (ቀናት)",
+            "om": "Yeroo Inni Haguugu (guyyoota)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Activities and Results, one per line: Activity, Target, Achieved, Status",
+            "am": "ተግባራትና ውጤቶች፣ በአንድ መስመር አንድ፦ ተግባር፣ ዕቅድ፣ የተከናወነ፣ ሁኔታ",
+            "om": "Gochaalee fi Buʼaa, sarara tokkotti tokko: Gocha, Kaayyoo, Kan Raawwatame, Haala"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Key Figures, one per line: Item, Number, Unit (e.g. Revenue, 450000, ETB)",
+            "am": "ቁልፍ ቁጥሮች፣ በአንድ መስመር አንድ፦ ዝርዝር፣ ቁጥር፣ መለኪያ (ለምሳሌ ገቢ፣ 450000፣ ብር)",
+            "om": "Lakkoofsota Ijoo, sarara tokkotti tokko: Wanta, Lakkoofsa, Safartuu (fkn. Galii, 450000, Birr)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Add a Total Row to the Key Figures?",
+            "am": "ለቁልፍ ቁጥሮቹ የድምር ረድፍ ይጨመር?",
+            "om": "Lakkoofsota Ijootiif Sarara Ida’amaa Ni Dabalamuu?"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Issues, Risks & the Support or Decisions Needed",
+            "am": "ያጋጠሙ ችግሮች፣ ስጋቶችና የሚያስፈልግ ድጋፍ ወይም ውሳኔ",
+            "om": "Rakkoolee, Balaa fi Deeggarsa ykn Murtii Barbaachisu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Plan for the Next Period",
+            "am": "የሚቀጥለው ጊዜ ዕቅድ",
+            "om": "Karoora Yeroo Itti Aanuu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Prepared by / Approved by",
+            "am": "ያዘጋጀው / ያጸደቀው",
+            "om": "Kan Qopheesse / Kan Raggaasise"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Copies To (CC)",
+            "am": "ግልባጭ (ለሚመለከታቸው)",
+            "om": "Garagalcha (Kanneen Ilaallatuuf)"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Header: unit, period & prepared by",
+        "Summary",
+        "Activities and results against target",
+        "Key figures",
+        "Issues, support needed & next period"
       ],
       "pageCount": 2
     },
@@ -797,6 +1027,181 @@
       "pageCount": 3
     },
     {
+      "id": "d7e8f9a0-0122-4000-8000-000000000122",
+      "slug": "commercial-service-proposal",
+      "category": "business_finance",
+      "popularity": 86,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Commercial Service Proposal",
+        "am": "የአገልግሎት የንግድ ሐሳብ ማቅረቢያ",
+        "om": "Yaada Daldalaa Tajaajilaa"
+      },
+      "description": {
+        "en": "A business-to-business offer: what the client needs, the service proposed and what it excludes, deliverables and timeline, a priced table with 15% VAT, the service levels promised, and payment terms that spell out the tax the buyer will withhold.",
+        "am": "ከንግድ ወደ ንግድ የሚቀርብ ሐሳብ፦ ደንበኛው የሚፈልገው፣ የሚቀርበው አገልግሎትና የማይካተተው፣ የሚሰጡ ውጤቶችና የጊዜ ሰሌዳ፣ 15% ተ.እ.ታን የያዘ የዋጋ ሠንጠረዥ፣ የሚረጋገጥ የአገልግሎት ደረጃ፣ እና ገዥው የሚቀንሰውን ግብር የሚገልጽ የክፍያ ሁኔታ።",
+        "om": "Yaada daldalaa gara daldalaa: wanta maamilli barbaadu, tajaajila dhiyaatuu fi wanta hin hammatamne, buʼaa kennamuu fi sagantaa yeroo, gabatee gatii VAT 15% qabu, sadarkaa tajaajilaa waadaa galame, fi haala kaffaltii gibira bitaan hir'isu ibsu."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Client Organization & Contact Person",
+            "am": "የደንበኛው ድርጅትና ተገናኝ ሰው",
+            "om": "Dhaabbata Maamilaa fi Nama Quunnamtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Your Organization & Contact Person",
+            "am": "የእርስዎ ድርጅትና ተገናኝ ሰው",
+            "om": "Dhaabbata Kee fi Nama Quunnamtii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Proposal Title, Reference No. & Date",
+            "am": "የሐሳቡ ርዕስ፣ ማመሳከሪያ ቁጥርና ቀን",
+            "om": "Mata Duree Yaadaa, Lakk. Wabii fi Guyyaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What the Client Needs",
+            "am": "ደንበኛው የሚፈልገው",
+            "om": "Wanta Maamilli Barbaadu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Service Proposed: What Is Included and What Is Not",
+            "am": "የሚቀርበው አገልግሎት፦ የሚካተተውና የማይካተተው",
+            "om": "Tajaajila Dhiyaate: Wanta Hammatamuu fi Hin Hammatamne"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Price Items, one per line: Description, Quantity, Unit price",
+            "am": "የዋጋ ዝርዝሮች፣ በአንድ መስመር አንድ፦ መግለጫ፣ ብዛት፣ የአንዱ ዋጋ",
+            "om": "Tarreewwan Gatii, sarara tokkotti tokko: Ibsa, Baayʼina, Gatii Tokkoo"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Currency",
+            "am": "የገንዘብ ዓይነት",
+            "om": "Gosa Maallaqaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "VAT (15%) Charged?",
+            "am": "ተ.እ.ታ (15%) ይከፈላል?",
+            "om": "VAT (15%) Ni Kaffalamaa?"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Is the Client a Government Body or Public Enterprise?",
+            "am": "ደንበኛው የመንግሥት አካል ወይም የመንግሥት ድርጅት ነው?",
+            "om": "Maamilli Qaama Mootummaa ykn Dhaabbata Uummataa ti?"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Your TIN",
+            "am": "የእርስዎ TIN",
+            "om": "TIN Kee"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Client's TIN",
+            "am": "የደንበኛው TIN",
+            "om": "TIN Maamilaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Deliverables & Timeline",
+            "am": "የሚሰጡ ውጤቶችና የጊዜ ሰሌዳ",
+            "om": "Buʼaa Kennamuu fi Sagantaa Yeroo"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Service Levels (uptime, response and resolution times, support hours)",
+            "am": "የአገልግሎት ደረጃዎች (የአገልግሎት ተገኝነት፣ ምላሽና መፍትሔ የሚሰጥበት ጊዜ፣ የድጋፍ ሰዓት)",
+            "om": "Sadarkaa Tajaajilaa (yeroo tajaajilli jiru, yeroo deebii fi furmaataa, saʼaatii deeggarsaa)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "What the Client Provides",
+            "am": "ደንበኛው የሚያቀርበው",
+            "om": "Wanta Maamilli Dhiyeessu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "How Long the Offer Stands",
+            "am": "ሐሳቡ የሚጸናበት ጊዜ",
+            "om": "Yeroo Yaadni Itti Turu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Payment Terms",
+            "am": "የክፍያ ሁኔታ",
+            "om": "Haala Kaffaltii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Relevant Experience & References",
+            "am": "ተዛማጅ ልምድና ማጣቀሻዎች",
+            "om": "Muuxannoo Walqabatuu fi Wabii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Cover: parties, reference & validity",
+        "Understanding of the requirement",
+        "Proposed service, scope & exclusions",
+        "Deliverables, timeline & service levels",
+        "Pricing, taxes, payment terms & acceptance"
+      ],
+      "pageCount": 3
+    },
+    {
       "id": "d7e8f9a0-0011-4000-8000-000000000011",
       "slug": "custom-ai-document",
       "category": "translation_rewriting",
@@ -823,6 +1228,133 @@
         "Signatures"
       ],
       "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0119-4000-8000-000000000119",
+      "slug": "incident-discrepancy-report",
+      "category": "business_finance",
+      "popularity": 85,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Incident & Discrepancy Report",
+        "am": "የአደጋና የጉድለት ሪፖርት",
+        "om": "Gabaasa Balaa fi Hirʼinaa"
+      },
+      "description": {
+        "en": "One report for a network fault, a site accident, a shipment shortage or damage, or a quality or safety finding: what happened and where, what was found against what was expected, the action taken, the cause and the corrective action with an owner and a date.",
+        "am": "ለኔትወርክ ብልሽት፣ ለቦታ አደጋ፣ ለጭነት ጉድለት ወይም ጉዳት፣ ወይም ለጥራትና ደኅንነት ግኝት የሚሆን አንድ ሪፖርት፦ የሆነው ነገርና ቦታው፣ ከተጠበቀው አንጻር የተገኘው፣ የተወሰደው እርምጃ፣ መንስኤውና የማስተካከያ እርምጃ ከኃላፊውና ከቀኑ ጋር።",
+        "om": "Gabaasa tokko rakkoo networkii, balaa bakka hojii, hirʼina ykn miidhaa feʼumsaa, ykn argannoo qulqullinaa fi nageenyaaf: wanti taʼee fi bakki, wanti argame waan eegamu waliin, tarkaanfii fudhatame, kaasaa fi tarkaanfii sirreeffamaa itti gaafatamaa fi guyyaa waliin."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization, Unit or Site",
+            "am": "ድርጅት፣ የሥራ ክፍል ወይም ቦታ",
+            "om": "Dhaabbata, Kutaa Hojii ykn Bakka"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Type",
+            "am": "ዓይነት",
+            "om": "Gosa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date, Time & Exact Place",
+            "am": "ቀን፣ ሰዓትና ትክክለኛ ቦታ",
+            "om": "Guyyaa, Saʼaatii fi Bakka Sirrii"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Happened, in Order",
+            "am": "የሆነው ነገር፣ በቅደም ተከተል",
+            "om": "Wanti Taʼe, Tartiibaan"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Expected vs Actual, one per line: Item, Expected, Actual, Unit (leave empty if there is nothing to compare)",
+            "am": "ከተጠበቀው አንጻር የተገኘው፣ በአንድ መስመር አንድ፦ ዝርዝር፣ የተጠበቀ፣ የተገኘ፣ መለኪያ (የሚነጻጸር ከሌለ ባዶ ይተዉት)",
+            "om": "Kan Eegame fi Kan Argame, sarara tokkotti tokko: Wanta, Kan Eegame, Kan Argame, Safartuu (yoo wanti wal bira qabamu hin jirre duwwaa dhiisi)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Immediate Action Taken",
+            "am": "ወዲያውኑ የተወሰደ እርምጃ",
+            "om": "Tarkaanfii Battalaa Fudhatame"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Cause (where known) & Impact",
+            "am": "መንስኤ (ከታወቀ) እና ያስከተለው ተጽዕኖ",
+            "om": "Kaasaa (yoo beekame) fi Dhiibbaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Corrective Action, Responsible Person & Date",
+            "am": "የማስተካከያ እርምጃ፣ ኃላፊውና ቀኑ",
+            "om": "Tarkaanfii Sirreeffamaa, Itti Gaafatamaa fi Guyyaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "People Involved or Witnesses",
+            "am": "የተሳተፉ ሰዎች ወይም ምስክሮች",
+            "om": "Namoota Hirmaatan ykn Ragaawwan"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Attachments",
+            "am": "የተያያዙ ሰነዶች",
+            "om": "Galmeewwan Walitti Qabsiifaman"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Reported by / Verified by",
+            "am": "ያሳወቀው / ያረጋገጠው",
+            "om": "Kan Gabaase / Kan Mirkaneesse"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Our Reference No.",
+            "am": "የእኛ ማመሳከሪያ ቁጥር",
+            "om": "Lakk. Wabii Keenya"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Report no., date, unit & type",
+        "When, where & who",
+        "What happened",
+        "Expected vs actual (when given)",
+        "Action taken, cause, corrective action & signatures"
+      ],
+      "pageCount": 2
     },
     {
       "id": "d7e8f9a0-0012-4000-8000-000000000012",
@@ -1081,6 +1613,165 @@
         "Totals",
         "Amounts to remit (income tax, pension)",
         "Prepared / checked / approved"
+      ],
+      "pageCount": 1
+    },
+    {
+      "id": "d7e8f9a0-0120-4000-8000-000000000120",
+      "slug": "counterparty-formal-notice",
+      "category": "business_finance",
+      "popularity": 84,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Formal Notice to a Counterparty",
+        "am": "ለተዋዋይ ወገን የሚሰጥ መደበኛ ማስታወቂያ",
+        "om": "Beeksisa Idilee Gama Waliigaltee"
+      },
+      "description": {
+        "en": "Notice to someone you have a contract with: a subcontractor behind schedule, a dealer breaking terms, a vendor to be warned, or a borrower whose collateral needs attention. States the obligation missed, what must be put right and by when, and what follows if it is not.",
+        "am": "ውል ላለዎት ወገን የሚሰጥ ማስታወቂያ፦ ከዕቅድ የዘገየ ንዑስ ተቋራጭ፣ ውሉን የጣሰ አከፋፋይ፣ ማስጠንቀቂያ የሚያስፈልገው አቅራቢ፣ ወይም መያዣው ትኩረት የሚሻ ተበዳሪ። ያልተፈጸመውን ግዴታ፣ መስተካከል ያለበትንና እስከ መቼ፣ እንዲሁም ካልተስተካከለ የሚከተለውን ይገልጻል።",
+        "om": "Beeksisa nama waliigaltee qabduuf: qindeessaa gad aanaa yeroo dabarse, raabsaa waliigaltee cabse, dhiyeessaa akeekkachiisa barbaadu, ykn liqeeffataa qabsiisni isaa xiyyeeffannoo barbaadu. Dirqama hin raawwatamin, wanta sirraaʼuu qabuu fi hanga yoomitti, akkasumas yoo hin sirroofne wanta itti aanu ibsa."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Your Organization",
+            "am": "የእርስዎ ድርጅት",
+            "om": "Dhaabbata Kee"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Recipient (Name & Address)",
+            "am": "ተቀባይ (ስምና አድራሻ)",
+            "om": "Fudhataa (Maqaa fi Teessoo)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Kind of Notice",
+            "am": "የማስታወቂያው ዓይነት",
+            "om": "Gosa Beeksisaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Contract or Relationship: Title, Number & Date",
+            "am": "ውሉ ወይም ግንኙነቱ፦ ርዕስ፣ ቁጥርና ቀን",
+            "om": "Waliigaltee ykn Walitti Dhufeenya: Mata Duree, Lakkoofsa fi Guyyaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "The Obligation Not Met, and What Actually Happened (with dates)",
+            "am": "ያልተፈጸመው ግዴታና በትክክል የሆነው (ከቀኖች ጋር)",
+            "om": "Dirqama Hin Raawwatamin, fi Wanti Dhugumaan Taʼe (guyyoota waliin)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Must Be Put Right",
+            "am": "መስተካከል ያለበት ነገር",
+            "om": "Wanta Sirraaʼuu Qabu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date of This Notice (YYYY-MM-DD)",
+            "am": "የዚህ ማስታወቂያ ቀን (ዓዓዓዓ-ወወ-ቀቀ፣ በፈረንጆቹ አቆጣጠር)",
+            "om": "Guyyaa Beeksisa Kanaa (WWWW-JJ-GG, lakkoofsa Giriigooriyaan)"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Days Given to Put It Right (15 if left empty)",
+            "am": "ለማስተካከል የተሰጠ ቀን (ባዶ ከሆነ 15)",
+            "om": "Guyyoota Sirreessuuf Kennaman (yoo duwwaa taʼe 15)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Or an Exact Deadline Date (YYYY-MM-DD), which overrides the days",
+            "am": "ወይም ትክክለኛ የጊዜ ገደብ ቀን (ዓዓዓዓ-ወወ-ቀቀ)፣ ከቀኖቹ ይቀድማል",
+            "om": "Ykn Guyyaa Daangaa Sirrii (WWWW-JJ-GG), kan guyyoota caalu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Amount Involved",
+            "am": "የሚመለከተው መጠን",
+            "om": "Hamma Ilaallatu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Currency",
+            "am": "የገንዘብ ዓይነት",
+            "om": "Gosa Maallaqaa"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "What Follows if It Is Not Put Right",
+            "am": "ካልተስተካከለ የሚከተለው",
+            "om": "Yoo Hin Sirroofne Wanti Itti Aanu"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Previous Notices (dates & references)",
+            "am": "ቀደም ያሉ ማስታወቂያዎች (ቀንና ማመሳከሪያ)",
+            "om": "Beeksisawwan Duraanii (guyyaa fi wabii)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Our Reference No.",
+            "am": "የእኛ ማመሳከሪያ ቁጥር",
+            "om": "Lakk. Wabii Keenya"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Copies To (CC)",
+            "am": "ግልባጭ (ለሚመለከታቸው)",
+            "om": "Garagalcha (Kanneen Ilaallatuuf)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Signed by (Name & Title)",
+            "am": "የፈራሚው ስምና ኃላፊነት",
+            "om": "Maqaafi Gahee Mallatteessaa"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Reference, date, addressee & subject",
+        "The contract concerned",
+        "The obligation and what happened",
+        "What is required, and by when",
+        "Consequences, rights reserved, signature & copies"
       ],
       "pageCount": 1
     },
@@ -1373,6 +2064,141 @@
         "The heirs and their shares",
         "Why the certificate is needed",
         "Prayer, attachments & signature"
+      ],
+      "pageCount": 2
+    },
+    {
+      "id": "d7e8f9a0-0121-4000-8000-000000000121",
+      "slug": "handover-completion-certificate",
+      "category": "business_finance",
+      "popularity": 83,
+      "supportedLanguages": [
+        "am",
+        "en",
+        "om"
+      ],
+      "title": {
+        "en": "Handover & Completion Certificate",
+        "am": "የርክክብና የማጠናቀቂያ ምስክር ወረቀት",
+        "om": "Ragaa Walharkaa Fuudhaa fi Xumuraa"
+      },
+      "description": {
+        "en": "Record of one party handing over to another: construction works at provisional or final handover, a shift or duty handover, or assets and a store. Lists what is handed over and its condition, what is still outstanding, the readings taken, and the defects liability period.",
+        "am": "አንድ ወገን ለሌላው የሚያስረክብበት መዝገብ፦ የግንባታ ሥራ በጊዜያዊ ወይም በመጨረሻ ርክክብ፣ የፈረቃ ወይም የኃላፊነት ርክክብ፣ ወይም ንብረትና መጋዘን። የሚረከበውንና ሁኔታውን፣ ያልተጠናቀቀውን፣ የተወሰዱ ንባቦችንና የጉድለት ዋስትና ጊዜን ይዘረዝራል።",
+        "om": "Galmee gama tokko gama biraatti dabarsuu: hojii ijaarsaa walharkaa fuudhaa yeroo ykn dhumaa irratti, walharkaa fuudhaa sochii hojii ykn itti gaafatamummaa, ykn qabeenyaa fi kuusaa. Wanta dabarfamuu fi haala isaa, wanta hafe, dubbisa fudhatame, fi yeroo wabii hirʼinaa tarreessa."
+      },
+      "questions": [
+        {
+          "label": {
+            "en": "Organization, Project or Site",
+            "am": "ድርጅት፣ ፕሮጀክት ወይም ቦታ",
+            "om": "Dhaabbata, Pirojektii ykn Bakka"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "What Is Being Handed Over",
+            "am": "የሚረከበው ነገር",
+            "om": "Wanti Dabarfamu"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Stage of Handover",
+            "am": "የርክክቡ ደረጃ",
+            "om": "Sadarkaa Walharkaa Fuudhaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Handing Over: Name, Title & Organization",
+            "am": "የሚያስረክበው፦ ስም፣ ኃላፊነትና ድርጅት",
+            "om": "Kan Dabarsu: Maqaa, Gahee fi Dhaabbata"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Taking Over: Name, Title & Organization",
+            "am": "የሚረከበው፦ ስም፣ ኃላፊነትና ድርጅት",
+            "om": "Kan Fudhatu: Maqaa, Gahee fi Dhaabbata"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Date & Time of Handover",
+            "am": "የርክክቡ ቀንና ሰዓት",
+            "om": "Guyyaa fi Saʼaatii Walharkaa Fuudhaa"
+          },
+          "required": true
+        },
+        {
+          "label": {
+            "en": "Items Handed Over, one per line: Item, Description, Quantity, Condition",
+            "am": "የተረከቡ ዕቃዎች፣ በአንድ መስመር አንድ፦ ዕቃ፣ መግለጫ፣ ብዛት፣ ሁኔታ",
+            "om": "Wantoota Dabarfaman, sarara tokkotti tokko: Wanta, Ibsa, Baayʼina, Haala"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "What Is Complete",
+            "am": "የተጠናቀቀው ሥራ",
+            "om": "Wanti Xumurame"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Outstanding Items, Defects or Pending Tasks",
+            "am": "ያልተጠናቀቁ ጉዳዮች፣ ጉድለቶች ወይም የቀሩ ሥራዎች",
+            "om": "Wantoota Hafan, Hirʼina ykn Hojiiwwan Hafan"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Readings or Figures at Handover (meter, fuel, cash, stock), one per line",
+            "am": "በርክክብ ጊዜ የተወሰዱ ንባቦች ወይም ቁጥሮች (ቆጣሪ፣ ነዳጅ፣ ጥሬ ገንዘብ፣ ክምችት)፣ በአንድ መስመር አንድ",
+            "om": "Dubbisa ykn Lakkoofsa Yeroo Walharkaa Fuudhaa (meetira, boba’aa, maallaqa, kuusaa), sarara tokkotti tokko"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Defects Liability or Warranty Period",
+            "am": "የጉድለት ዋስትና ወይም የዋራንቲ ጊዜ",
+            "om": "Yeroo Wabii Hirʼinaa ykn Waarantii"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Witness (Name & Title)",
+            "am": "ምስክር (ስምና ኃላፊነት)",
+            "om": "Ragaa (Maqaa fi Gahee)"
+          },
+          "required": false
+        },
+        {
+          "label": {
+            "en": "Our Reference No.",
+            "am": "የእኛ ማመሳከሪያ ቁጥር",
+            "om": "Lakk. Wabii Keenya"
+          },
+          "required": false
+        }
+      ],
+      "sections": [
+        "Certificate no., date & stage",
+        "Handing over & taking over",
+        "What is handed over, with condition",
+        "Outstanding items & readings",
+        "Defects liability, declarations & signatures"
       ],
       "pageCount": 2
     },
@@ -1873,7 +2699,7 @@
         },
         {
           "label": {
-            "en": "Withholding Tax (2%) & VAT Responsibility",
+            "en": "Withholding Tax & VAT Responsibility",
             "am": "የዊዝሆልዲንግ ታክስና የቫት ክፍያ ኃላፊነት",
             "om": "Itti gaafatamummaa taaksii fi VAT"
           },
