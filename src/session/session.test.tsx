@@ -54,3 +54,51 @@ describe('RequireSession', () => {
     expect(screen.queryByText('protected content')).not.toBeInTheDocument()
   })
 })
+
+describe('RequireSession at the home address', () => {
+  const home = (initialUser: SessionUser | null | undefined) =>
+    render(
+      <I18nProvider>
+        <SessionProvider initialUser={initialUser} repository={{ getCurrent: () => new Promise(() => {}) } as never}>
+          <MemoryRouter initialEntries={['/']}>
+            <Routes>
+              <Route path="/login" element={<LoginStub />} />
+              <Route
+                path="/"
+                element={
+                  <RequireSession publicHome={<p>public home</p>}>
+                    <Protected />
+                  </RequireSession>
+                }
+              />
+            </Routes>
+          </MemoryRouter>
+        </SessionProvider>
+      </I18nProvider>,
+    )
+
+  it('shows the public home page to visitors, and the workspace once signed in', () => {
+    home(null)
+    expect(screen.getByText('public home')).toBeInTheDocument()
+    expect(screen.queryByText('login page')).not.toBeInTheDocument()
+  })
+
+  it('signed in: the workspace, never the public page', () => {
+    home(adminUser)
+    expect(screen.getByText('protected content')).toBeInTheDocument()
+    expect(screen.queryByText('public home')).not.toBeInTheDocument()
+    // Remembered for the next visit.
+    expect(window.localStorage.getItem('docuA4.signedIn')).toBe('1')
+  })
+
+  it('while the sign-in loads: the home page if this browser was not signed in, else a wait', () => {
+    window.localStorage.removeItem('docuA4.signedIn')
+    const first = home(undefined)
+    expect(screen.getByText('public home')).toBeInTheDocument()
+    first.unmount()
+    window.localStorage.setItem('docuA4.signedIn', '1')
+    home(undefined)
+    expect(screen.queryByText('public home')).not.toBeInTheDocument()
+    expect(screen.queryByText('protected content')).not.toBeInTheDocument()
+  })
+})

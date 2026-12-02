@@ -1,2 +1,4 @@
-# Cloudflare Pages SPA fallback — serve the app shell for all routes
-/*    /index.html   200
+# Cloudflare Pages: files that exist are served as they are (the pages
+# written at build time: /faq is faq.html, /am/faq is am/faq.html). Every
+# other address is the app, served from its shell, which is not to be listed.
+/*    /app.html   200

@@ -1,10 +1,11 @@
 import './pages.css'
 
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { isFixtureDataSource } from '../lib/repositories'
 import { useSession } from '../session'
+import { safeNext } from '../lib/auth/next'
 import { renderInline } from '../content/info/inline'
 import { useInlineContext } from './info/use-inline-context'
 import { authErrorKey, isCancelledPopup, MIN_PASSWORD_LENGTH } from '../lib/auth/errors'
@@ -24,6 +25,9 @@ type Mode = 'signin' | 'signup' | 'reset'
 export default function LoginPage() {
   const { t } = useI18n()
   const navigate = useNavigate()
+  // After sign-in, back to the template chosen on a public template page (an app address only).
+  const [params] = useSearchParams()
+  const next = safeNext(params.get('next'))
   const { state, signIn, signUp, resetPassword, signInWithGoogle } = useSession()
   // New tab: the sign-in form keeps what was typed while the terms are read.
   const inline = useInlineContext({ newTab: true })
@@ -38,7 +42,7 @@ export default function LoginPage() {
   const [googlePending, setGooglePending] = useState(false)
 
   if (state.status === 'authenticated') {
-    return <Navigate to="/" replace />
+    return <Navigate to={next} replace />
   }
 
   const switchMode = (next: Mode) => {
@@ -54,7 +58,7 @@ export default function LoginPage() {
     setError(null)
     try {
       await signIn(signInEmail, signInPassword)
-      navigate('/', { replace: true })
+      navigate(next, { replace: true })
     } catch (failure) {
       setError(t(authErrorKey(failure, 'signin')))
     } finally {
@@ -72,7 +76,7 @@ export default function LoginPage() {
     setError(null)
     try {
       await signUp(email.trim(), password)
-      navigate('/', { replace: true })
+      navigate(next, { replace: true })
     } catch (failure) {
       setError(t(authErrorKey(failure, 'signup')))
     } finally {
@@ -102,7 +106,7 @@ export default function LoginPage() {
     setError(null)
     try {
       await signInWithGoogle()
-      navigate('/', { replace: true })
+      navigate(next, { replace: true })
     } catch (failure) {
       // Closing the Google window is a choice, not an error.
       if (!isCancelledPopup(failure)) setError(t(authErrorKey(failure, 'google')))

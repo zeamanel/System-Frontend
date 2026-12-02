@@ -2,6 +2,7 @@
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
+import { productionDataSettings } from './build-settings'
 
 const APP_VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
 
@@ -13,7 +14,8 @@ const APP_VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.me
 function serviceWorker(): Plugin {
   return {
     name: 'seneddesk-service-worker',
-    apply: 'build',
+    // The app build only (not the build-time page renderer).
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     generateBundle(_options, bundle) {
       const code = Object.keys(bundle).filter((file) => /\.(js|css)$/.test(file) && !file.endsWith('.map'))
       // The default Amharic faces (about 270 KB together), so Amharic reads right offline from the start.
@@ -29,17 +31,10 @@ function serviceWorker(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   if (mode === 'production') {
-    // If the deployment environment has VITE_DATA_SOURCE=fixtures (or unset),
-    // override it to 'http' so production connects to the live backend.
-    if (!process.env.VITE_DATA_SOURCE || process.env.VITE_DATA_SOURCE === 'fixtures') {
-      process.env.VITE_DATA_SOURCE = 'http'
-    }
-    if (!process.env.VITE_API_BASE_URL) {
-      process.env.VITE_API_BASE_URL =
-        'https://systembackendservice-506195874849.us-central1.run.app/api/v1'
-    }
+    // The live site uses the live backend; Cloudflare preview deploys use demo data (build-settings.ts).
+    Object.assign(process.env, productionDataSettings(process.env))
   }
 
   return {
@@ -47,6 +42,8 @@ export default defineConfig(({ mode }) => {
     // Shown on the Settings page, so support can tell which version a user has.
     define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
     build: {
+      // Which styles each page needs, for the pages written at build time (scripts/prerender.mjs).
+      manifest: !isSsrBuild,
       rollupOptions: {
         treeshake: {
           // The demo data files only declare sample data (their top-level code

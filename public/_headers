@@ -1,11 +1,18 @@
 # Cloudflare Pages headers
 # https://developers.cloudflare.com/pages/configuration/headers/
 
+# Content-Security-Policy: what the app may load. Scripts only from the app
+# itself and Google (the Drive picker, Firebase sign-in); the API and Firebase
+# Auth for requests; the Firebase sign-in frame and Google's picker as frames.
+# Styles allow inline style attributes (the editor and React use them); the
+# script rules are what stop injected code. Changing the API address or the
+# Firebase project means changing it here too (src/config/csp.test.ts checks).
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://systembackendservice-506195874849.us-central1.run.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://system-backend-511115.firebaseapp.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Hashed build assets can be cached aggressively
 /assets/*

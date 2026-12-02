@@ -84,6 +84,29 @@
   border-top: 1px solid var(--color-border-subtle);
 }
 
+.info__footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.info__footer-nav a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.info__footer-nav a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.info__footer p {
+  margin: 0;
+}
+
 /* ---- Page body ---- */
 
 .info-page {

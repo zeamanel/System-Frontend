@@ -2,6 +2,8 @@ import { Fragment, createElement } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { OperatorConfig } from '../../config/env'
+import type { Locale } from '../../i18n/locales'
+import { localizedPath } from '../../seo/site'
 
 export const INFO_PAGES = ['about', 'faq', 'terms', 'privacy'] as const
 export type InfoPage = (typeof INFO_PAGES)[number]
@@ -29,6 +31,8 @@ export interface InlineContext {
   linkLabels: Record<InfoPage, string>
   /** Open [[link:…]] in a new tab (so the sign-in form keeps what was typed). */
   newTab?: boolean
+  /** Links go to the page in this language (/am/faq). */
+  locale?: Locale
 }
 
 /**
@@ -85,7 +89,7 @@ export function renderInline(text: string, context: InlineContext): ReactNode {
       parts.push(
         createElement(
           Link,
-          { key, to: INFO_PATHS[page], ...(context.newTab ? { target: '_blank', rel: 'noopener' } : {}) },
+          { key, to: localizedPath(INFO_PATHS[page], context.locale ?? 'en'), ...(context.newTab ? { target: '_blank', rel: 'noopener' } : {}) },
           context.linkLabels[page],
         ),
       )

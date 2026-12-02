@@ -10,6 +10,8 @@ import { verifyDocument, type VerifyResult } from '../lib/finals/client'
 import { Logo } from '../components/layout/Logo'
 import { RegionMenu } from '../components/layout/RegionMenu'
 import { Button, Input, PanelLoading } from '../components/ui'
+import { env } from '../config/env'
+import { usePageHead } from '../seo/use-page-head'
 
 /**
  * Public page (no sign-in): checks a verification code printed on a final
@@ -23,6 +25,14 @@ export default function VerifyPage() {
   const [typed, setTyped] = useState(codeParam ?? '')
   const [result, setResult] = useState<VerifyResult | null>(null)
   const [checking, setChecking] = useState(false)
+  // The checking page is public; a page for one code is a private result, not for search engines.
+  usePageHead({
+    title: `${t('verify.title')} — ${env.appName}`,
+    description: t('seo.verify.description', { app: env.appName }),
+    path: '/verify',
+    locale,
+    noindex: Boolean(codeParam),
+  })
 
   useEffect(() => {
     if (!codeParam) {
