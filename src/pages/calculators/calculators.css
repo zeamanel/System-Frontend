@@ -1,0 +1,115 @@
+/* The public calculators: one column of cards, the answer first. */
+.calc {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.calc__answer {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.calc__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.calc__check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.calc__check input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.calc-result {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-result th,
+.calc-result td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: start;
+  font-weight: 400;
+}
+
+.calc-result td {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.calc-result__row--total > * {
+  font-weight: 600;
+  border-bottom-width: 2px;
+}
+
+.calc-result__note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.calc-band--active > * {
+  background: var(--color-primary-subtle);
+  font-weight: 600;
+}
+
+.calc-note {
+  margin: var(--space-3) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.calc-related {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.calc-faq__q {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.calc-faq__q:first-of-type {
+  margin-top: 0;
+}
+
+.calc-faq__a {
+  margin: 0;
+}
+
+.calc-cards {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calc__kind {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.calc__kind legend {
+  padding: 0 0 var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}

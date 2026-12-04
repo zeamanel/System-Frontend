@@ -40,6 +40,9 @@ const PAGE_SOURCES = {
   '/terms': 'src/pages/info/LegalPage.tsx',
   '/privacy': 'src/pages/info/LegalPage.tsx',
   '/verify': 'src/pages/VerifyPage.tsx',
+  '/calculators': 'src/pages/calculators/CalculatorIndexPage.tsx',
+  '/calculators/salary-income-tax': 'src/pages/calculators/PayrollCalculatorPage.tsx',
+  '/calculators/withholding-tax': 'src/pages/calculators/WithholdingCalculatorPage.tsx',
 }
 
 const withoutHead = template
