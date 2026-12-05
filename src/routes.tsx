@@ -34,6 +34,8 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const TemplateCatalogPage = lazy(() => import('./pages/public-templates/TemplateCatalogPage'))
 const PublicTemplatePage = lazy(() => import('./pages/public-templates/PublicTemplatePage'))
+const AnswerIndexPage = lazy(() => import('./pages/answers/AnswerIndexPage'))
+const AnswerPage = lazy(() => import('./pages/answers/AnswerPage'))
 const CalculatorIndexPage = lazy(() => import('./pages/calculators/CalculatorIndexPage'))
 const PayrollCalculatorPage = lazy(() => import('./pages/calculators/PayrollCalculatorPage'))
 const WithholdingCalculatorPage = lazy(() => import('./pages/calculators/WithholdingCalculatorPage'))
@@ -62,6 +64,8 @@ const PUBLIC_ROUTES = [
   { path: '/calculators', Page: CalculatorIndexPage },
   { path: '/calculators/salary-income-tax', Page: PayrollCalculatorPage },
   { path: '/calculators/withholding-tax', Page: WithholdingCalculatorPage },
+  { path: '/answers', Page: AnswerIndexPage },
+  { path: '/answers/:slug', Page: AnswerPage },
 ]
 
 /** Central route table. Pages are lazy-loaded code-split chunks. */

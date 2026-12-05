@@ -1,0 +1,33 @@
+/* The answer pages: the answer first, then the detail, in one column. */
+@import '../calculators/calculators.css';
+
+.answer {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.answer__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.answer__kicker {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* The quotable paragraph: a little larger than the body, and not buried. */
+.answer__lead {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}

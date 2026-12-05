@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ANSWER_SLUGS } from '../content/answers/catalog'
 import { CALCULATORS } from '../content/calculators/catalog'
 import { PUBLIC_TEMPLATES } from '../content/templates/catalog'
 import { prerenderTargets, robotsTxt, sitemapXml } from './pages'
@@ -7,9 +8,10 @@ import { renderPage } from './entry'
 describe('pages written at build time', () => {
   it('cover every public page in every language', () => {
     const targets = prerenderTargets()
-    // Home, the template list, one page per template, the calculator list and
-    // one page per calculator, and five information pages: in three languages.
-    const pages = 2 + PUBLIC_TEMPLATES.length + 1 + CALCULATORS.length + 5
+    // Home, the template list and one page per template; the calculator list
+    // and one page per calculator; the answer list and one page per answer;
+    // and five information pages: each in three languages.
+    const pages = 2 + PUBLIC_TEMPLATES.length + 1 + CALCULATORS.length + 1 + ANSWER_SLUGS.length + 5
     expect(targets).toHaveLength(pages * 3)
     expect(targets.filter((t) => t.path === '/').map((t) => [t.url, t.file])).toEqual([
       ['/', 'index.html'],
@@ -51,7 +53,7 @@ describe('pages written at build time', () => {
 
   it('list every page in the sitemap, and keep previews out of search', () => {
     const sitemap = sitemapXml()
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe((2 + PUBLIC_TEMPLATES.length + 1 + CALCULATORS.length + 5) * 3)
+    expect((sitemap.match(/<url>/g) ?? []).length).toBe((2 + PUBLIC_TEMPLATES.length + 1 + CALCULATORS.length + 1 + ANSWER_SLUGS.length + 5) * 3)
     expect(sitemap).toContain('<loc>https://seneddesk.com/am/document-templates/loan-agreement</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/</loc>')
     expect(sitemap).toContain('<loc>https://seneddesk.com/am</loc>')

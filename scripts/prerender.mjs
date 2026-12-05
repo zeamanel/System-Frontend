@@ -40,6 +40,7 @@ const PAGE_SOURCES = {
   '/terms': 'src/pages/info/LegalPage.tsx',
   '/privacy': 'src/pages/info/LegalPage.tsx',
   '/verify': 'src/pages/VerifyPage.tsx',
+  '/answers': 'src/pages/answers/AnswerIndexPage.tsx',
   '/calculators': 'src/pages/calculators/CalculatorIndexPage.tsx',
   '/calculators/salary-income-tax': 'src/pages/calculators/PayrollCalculatorPage.tsx',
   '/calculators/withholding-tax': 'src/pages/calculators/WithholdingCalculatorPage.tsx',
@@ -67,7 +68,11 @@ for (const target of prerenderTargets()) {
   const { html, head } = await renderPage(target.url, target.path, target.locale)
   const file = join(dist, target.file)
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path] ?? (target.path.startsWith('/document-templates/') ? 'src/pages/public-templates/PublicTemplatePage.tsx' : '')), body: html }))
+  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path] ?? (target.path.startsWith('/document-templates/')
+        ? 'src/pages/public-templates/PublicTemplatePage.tsx'
+        : target.path.startsWith('/answers/')
+          ? 'src/pages/answers/AnswerPage.tsx'
+          : '')), body: html }))
   written += 1
 }
 

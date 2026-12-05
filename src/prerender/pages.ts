@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from '../i18n/locales'
+import { ANSWER_PAGES_PATH, ANSWER_SLUGS, answerPath } from '../content/answers/catalog'
 import { CALCULATOR_PAGES_PATH, CALCULATORS, calculatorPath } from '../content/calculators/catalog'
 import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
 import { absoluteUrl, localizedPath } from '../seo/site'
@@ -14,6 +15,8 @@ export const PRERENDERED_PATHS: readonly string[] = [
   ...PUBLIC_TEMPLATES.map((template) => templatePath(template.slug)),
   CALCULATOR_PAGES_PATH,
   ...CALCULATORS.map((calculator) => calculatorPath(calculator.slug)),
+  ANSWER_PAGES_PATH,
+  ...ANSWER_SLUGS.map((slug) => answerPath(slug)),
   '/about',
   '/faq',
   '/terms',
