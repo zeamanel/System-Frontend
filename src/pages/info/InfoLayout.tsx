@@ -10,6 +10,8 @@ import { useSession } from '../../session'
 import { Logo } from '../../components/layout/Logo'
 import { RegionMenu } from '../../components/layout/RegionMenu'
 import { localizedPath } from '../../seo/site'
+import { ANSWER_PAGES_PATH } from '../../content/answers/catalog'
+import { CALCULATOR_PAGES_PATH } from '../../content/calculators/catalog'
 import { TEMPLATE_PAGES_PATH } from '../../content/templates/catalog'
 import { usePageHead } from '../../seo/use-page-head'
 
@@ -60,6 +62,12 @@ export function InfoLayout({
             <NavLink to={localizedPath(TEMPLATE_PAGES_PATH, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
               {t('publicTemplates.nav')}
             </NavLink>
+            <NavLink to={localizedPath(CALCULATOR_PAGES_PATH, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
+              {t('calc.nav')}
+            </NavLink>
+            <NavLink to={localizedPath(ANSWER_PAGES_PATH, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
+              {t('answers.nav')}
+            </NavLink>
             {INFO_PAGES.map((page) => (
               <NavLink key={page} to={localizedPath(INFO_PATHS[page], locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
                 {t(`info.nav.${page}` as const)}
@@ -81,6 +89,8 @@ export function InfoLayout({
         <nav className="info__footer-nav" aria-label={t('home.footer.nav', { app: env.appName })}>
           <Link to={localizedPath('/', locale)}>{env.appName}</Link>
           <Link to={localizedPath(TEMPLATE_PAGES_PATH, locale)}>{t('publicTemplates.title')}</Link>
+          <Link to={localizedPath(CALCULATOR_PAGES_PATH, locale)}>{t('calc.index.title')}</Link>
+          <Link to={localizedPath(ANSWER_PAGES_PATH, locale)}>{t('answers.index.title')}</Link>
           {INFO_PAGES.map((page) => (
             <Link key={page} to={localizedPath(INFO_PATHS[page], locale)}>
               {t(`info.nav.${page}` as const)}

@@ -71,7 +71,7 @@ describe('public info pages', () => {
     await screen.findByRole('heading', { level: 1, name: 'Frequently asked questions' })
     expect(screen.getByTestId('where')).toHaveTextContent('/faq')
     const tabs = screen.getByRole('navigation', { name: 'Help and legal' })
-    expect(within(tabs).getAllByRole('link').map((link) => link.textContent)).toEqual(['Templates', 'About', 'FAQs', 'Terms of Service', 'Privacy Policy'])
+    expect(within(tabs).getAllByRole('link').map((link) => link.textContent)).toEqual(['Templates', 'Calculators', 'Answers', 'About', 'FAQs', 'Terms of Service', 'Privacy Policy'])
     expect(within(tabs).getByRole('link', { name: 'FAQs' })).toHaveClass('info__tab--active')
     fireEvent.click(within(tabs).getByRole('link', { name: 'Privacy Policy' }))
     await screen.findByRole('heading', { level: 1, name: 'Privacy Policy' })

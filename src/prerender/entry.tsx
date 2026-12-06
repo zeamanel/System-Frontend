@@ -8,6 +8,11 @@ import { I18nProvider, loadLocale } from '../i18n'
 import type { Locale } from '../i18n/locales'
 import { createQueryClient } from '../lib/query-client'
 import HomePage from '../pages/HomePage'
+import AnswerIndexPage from '../pages/answers/AnswerIndexPage'
+import AnswerPage from '../pages/answers/AnswerPage'
+import CalculatorIndexPage from '../pages/calculators/CalculatorIndexPage'
+import PayrollCalculatorPage from '../pages/calculators/PayrollCalculatorPage'
+import WithholdingCalculatorPage from '../pages/calculators/WithholdingCalculatorPage'
 import AboutPage from '../pages/info/AboutPage'
 import FaqPage from '../pages/info/FaqPage'
 import { PrivacyPage, TermsPage } from '../pages/info/LegalPage'
@@ -29,6 +34,11 @@ const PAGES: Array<{ pattern: string; Page: ComponentType }> = [
   { pattern: '/', Page: HomePage },
   { pattern: '/document-templates', Page: TemplateCatalogPage },
   { pattern: '/document-templates/:slug', Page: PublicTemplatePage },
+  { pattern: '/calculators', Page: CalculatorIndexPage },
+  { pattern: '/calculators/salary-income-tax', Page: PayrollCalculatorPage },
+  { pattern: '/calculators/withholding-tax', Page: WithholdingCalculatorPage },
+  { pattern: '/answers', Page: AnswerIndexPage },
+  { pattern: '/answers/:slug', Page: AnswerPage },
   { pattern: '/about', Page: AboutPage },
   { pattern: '/faq', Page: FaqPage },
   { pattern: '/terms', Page: TermsPage },
