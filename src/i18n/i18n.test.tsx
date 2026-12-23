@@ -49,7 +49,7 @@ describe('I18nProvider', () => {
     expect(screen.getByText(/Sara/)).toBeInTheDocument()
   })
 
-  it('serves English placeholder strings without crashing when om is active', async () => {
+  it('switches to Afaan Oromoo', async () => {
     const user = userEvent.setup()
     render(
       <I18nProvider>
@@ -60,8 +60,8 @@ describe('I18nProvider', () => {
     await user.click(screen.getByRole('button', { name: 'switch-om' }))
 
     expect(screen.getByText('om')).toBeInTheDocument()
-    expect(screen.getByText('Home')).toBeInTheDocument()
-    expect(screen.getByText('Welcome, Sara')).toBeInTheDocument()
+    expect(await screen.findByText('Jalqaba')).toBeInTheDocument()
+    expect(screen.getByText('Baga nagaan dhuftan, Sara')).toBeInTheDocument()
   })
 })
 

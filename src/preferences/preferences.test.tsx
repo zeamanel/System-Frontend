@@ -175,7 +175,7 @@ describe('Preferences & Localization System', () => {
     expect(screen.getByTestId('save-status').textContent).toBe('saved')
   })
 
-  it('falls back to English on missing translations for Afaan Oromoo', async () => {
+  it('shows the menus in Afaan Oromoo once it is selected', async () => {
     const user = userEvent.setup()
 
     render(
@@ -187,7 +187,7 @@ describe('Preferences & Localization System', () => {
     )
 
     await user.click(screen.getByRole('button', { name: 'Select Oromoo' }))
-    expect(screen.getByTestId('nav-home').textContent).toBe('Home')
+    expect(screen.getByTestId('nav-home').textContent).toBe('Jalqaba')
   })
 
   it('safely rejects unsupported locales', () => {

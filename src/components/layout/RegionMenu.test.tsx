@@ -6,9 +6,6 @@ import { PreferencesContext } from '../../preferences/context'
 import type { PreferencesContextValue } from '../../preferences/context'
 import { RegionMenu } from './RegionMenu'
 
-const OM_NOTICE =
-  'Afaan Oromoo interface coming soon — templates and documents in Afaan Oromoo are available.'
-
 const preferencesValue: PreferencesContextValue = {
   preferences: {
     countryCode: 'ET',
@@ -61,56 +58,45 @@ describe('RegionMenu language options', () => {
     window.localStorage.clear()
   })
 
-  it('keeps Afaan Oromoo listed with the fallback hint while unselected', async () => {
+  it('lists each language by its own name, with no "still in English" note', async () => {
     const user = userEvent.setup()
     renderRegionMenu()
     await openMenu(user)
 
-    // om stays selectable (templates browsing) and is flagged, not hidden.
-    expect(screen.getAllByRole('radio')).toHaveLength(3)
-    const omOption = screen.getByRole('radio', { name: /Afaan Oromoo/ })
-    expect(omOption).toHaveTextContent('UI strings fall back to English')
-    expect(screen.queryByText(OM_NOTICE)).not.toBeInTheDocument()
+    expect(screen.getAllByRole('radio').map((option) => option.textContent)).toEqual([
+      'English',
+      'አማርኛ',
+      'Afaan Oromoo',
+    ])
   })
 
-  it('shows the Afaan Oromoo notice when om is selected, keeping English labels', async () => {
+  it('switches the menu itself to Afaan Oromoo and saves the choice', async () => {
     const user = userEvent.setup()
     renderRegionMenu()
     await openMenu(user)
 
-    await user.click(screen.getByRole('radio', { name: /Afaan Oromoo/ }))
+    await user.click(screen.getByRole('radio', { name: 'Afaan Oromoo' }))
 
-    // The honest notice replaces the generic hint for the selected locale.
-    expect(screen.getByText(OM_NOTICE)).toBeInTheDocument()
-    expect(screen.queryByText('UI strings fall back to English')).not.toBeInTheDocument()
-
-    // Selection applied: om checked, English unchecked, preference persisted.
-    expect(screen.getByRole('radio', { name: /Afaan Oromoo/ })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    )
-    expect(screen.getByRole('radio', { name: 'English' })).toHaveAttribute(
-      'aria-checked',
-      'false',
-    )
+    expect(screen.getByRole('radio', { name: 'Afaan Oromoo' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: 'English' })).toHaveAttribute('aria-checked', 'false')
     expect(preferencesValue.setPreferredLanguage).toHaveBeenCalledWith('om')
-
-    // No crash and no silent fallback: English interface strings still render.
-    expect(screen.getByText('Language')).toBeInTheDocument()
-    expect(screen.getByText('Country')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Region and language' })).toHaveTextContent('OM')
+    expect(await screen.findByText('Biyya')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Naannoo fi afaan' })).toHaveTextContent('OM')
   })
 
-  it('still shows the notice when the menu is reopened while om is active', async () => {
-    const user = userEvent.setup()
-    renderRegionMenu()
-    await openMenu(user)
-    await user.click(screen.getByRole('radio', { name: /Afaan Oromoo/ }))
-
-    await user.keyboard('{Escape}')
-    expect(screen.queryByText(OM_NOTICE)).not.toBeInTheDocument()
-
-    await openMenu(user)
-    expect(screen.getByText(OM_NOTICE)).toBeInTheDocument()
+  it('moves the panel back in when it would start off the left of a phone screen', async () => {
+    const width = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(360)
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ left: -16, right: 226 } as DOMRect)
+    try {
+      const user = userEvent.setup()
+      renderRegionMenu()
+      await openMenu(user)
+      expect(screen.getByRole('dialog')).toHaveStyle({ transform: 'translateX(24px)' })
+    } finally {
+      rect.mockRestore()
+      width.mockRestore()
+    }
   })
 })
