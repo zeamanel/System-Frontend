@@ -371,3 +371,9 @@
     padding-block: var(--space-1);
   }
 }
+
+@media (pointer: coarse) {
+  .editor-toolbar__title {
+    min-height: 40px;
+  }
+}

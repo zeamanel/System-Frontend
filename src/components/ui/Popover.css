@@ -44,3 +44,11 @@
 .popover__panel--left {
   left: 0;
 }
+
+@media (pointer: coarse) {
+  .popover__trigger {
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+  }
+}

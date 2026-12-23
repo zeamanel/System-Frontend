@@ -249,3 +249,9 @@
     text-align: left;
   }
 }
+
+@media (pointer: coarse) {
+  .home-popular a {
+    padding: 10px 0;
+  }
+}

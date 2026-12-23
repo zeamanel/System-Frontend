@@ -71,11 +71,16 @@ export function InfoLayout({
             <NavLink to={localizedPath(ANSWER_PAGES_PATH, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
               {t('answers.nav')}
             </NavLink>
-            {INFO_PAGES.map((page) => (
-              <NavLink key={page} to={localizedPath(INFO_PATHS[page], locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
-                {t(`info.nav.${page}` as const)}
-              </NavLink>
-            ))}
+            {/* Terms and Privacy are in the footer only; on a phone About is too. */}
+            <NavLink to={localizedPath(INFO_PATHS.faq, locale)} className={({ isActive }) => (isActive ? 'info__tab info__tab--active' : 'info__tab')}>
+              {t('info.nav.faq')}
+            </NavLink>
+            <NavLink
+              to={localizedPath(INFO_PATHS.about, locale)}
+              className={({ isActive }) => (isActive ? 'info__tab info__tab--wide-only info__tab--active' : 'info__tab info__tab--wide-only')}
+            >
+              {t('info.nav.about')}
+            </NavLink>
           </nav>
           <div className="info__actions">
             <RegionMenu />

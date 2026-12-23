@@ -49,3 +49,16 @@
   box-shadow: var(--shadow-md);
   pointer-events: none;
 }
+
+/* Fingers: the area around the small icon takes the tap too. */
+@media (pointer: coarse) {
+  .info-hint__button {
+    position: relative;
+  }
+
+  .info-hint__button::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+}

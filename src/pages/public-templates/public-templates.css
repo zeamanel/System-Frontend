@@ -236,3 +236,14 @@
     -webkit-line-clamp: 2;
   }
 }
+
+@media (pointer: coarse) {
+  .ptpl__crumbs {
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .ptpl__crumbs a {
+    padding: 10px 0;
+  }
+}

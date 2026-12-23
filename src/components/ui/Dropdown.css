@@ -89,3 +89,9 @@
   display: inline-flex;
   color: var(--color-text-tertiary);
 }
+
+@media (pointer: coarse) {
+  .dropdown__trigger {
+    height: 40px;
+  }
+}
