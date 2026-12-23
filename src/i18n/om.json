@@ -2198,5 +2198,13 @@
   "verify.compare": "Barreeffama kana garagalcha waraqaa wajjin jecha jechaan walbira qabi.",
   "verify.noText": "Inni galmee baase barreeffama asitti agarsiisuu hin barbaanne. Mata duree, kan baase fi guyyaa mirkaneessi.",
   "verify.another": "Koodii biraa mirkaneessi",
-  "verify.loading": "Mirkaneessaa jira…"
+  "verify.loading": "Mirkaneessaa jira…",
+  "editor.refreshTelegram": "Piroofaayilii Telegiraamii haaromsi",
+  "editor.unlinkTelegram": "Walqunnamtii piroofaayilii Telegiraamii addaan kuti",
+  "editor.telegramVault.refresh": "Faayilota Telegiraamii haaromsi",
+  "common.dismissNotification": "Beeksisa cufi",
+  "publicTemplates.none": "Fakkeenyi “{query}” waliin wal-fakkaatu hin jiru. Jecha biraa yaalaa, yookaan ramaddiiwwan ilaalaa.",
+  "publicTemplates.categories": "Ramaddiiwwan",
+  "publicTemplates.showAll": "Hunda isaanii {count} agarsiisi",
+  "publicTemplates.found": "Fakkeenyota {count} kan {total}"
 }

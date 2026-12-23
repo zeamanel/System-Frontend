@@ -461,3 +461,10 @@
     display: none;
   }
 }
+
+.info__not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

@@ -59,6 +59,18 @@ describe('public info pages', () => {
     expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
   })
 
+  it('an address that does not exist says so to a visitor, instead of asking them to sign in', async () => {
+    renderAt('/documnet-templates')
+    expect(await screen.findByText('Page not found')).toBeInTheDocument()
+    expect(screen.getByTestId('where')).toHaveTextContent('/documnet-templates')
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex')
+  })
+
+  it('a page of the app still asks a visitor to sign in', async () => {
+    renderAt('/documents')
+    await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent('/login'))
+  })
+
   it('shows "Open app" instead of "Sign in" to someone who is signed in', async () => {
     renderAt('/about', signedIn)
     await screen.findByRole('heading', { level: 1, name: 'About SenedDesk' })

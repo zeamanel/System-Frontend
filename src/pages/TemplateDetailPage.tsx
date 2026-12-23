@@ -7,6 +7,7 @@ import { useFavoriteTemplateIdSet, useToggleFavoriteTemplate } from '../hooks/us
 import { useTemplateDetail } from '../hooks/use-templates'
 import { useStartTemplateDocument } from '../hooks/use-start-template-document'
 import { templateIcon } from '../components/templates/template-icons'
+import { templateTags } from '../components/templates/template-tags'
 import { ArrowLeftIcon, StarIcon } from '../components/icons'
 import {
   Badge,
@@ -20,7 +21,7 @@ import {
 } from '../components/ui'
 
 export default function TemplateDetailPage() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { templateId = '' } = useParams<'templateId'>()
   const template = useTemplateDetail(templateId)
   const favoriteIds = useFavoriteTemplateIdSet()
@@ -58,6 +59,7 @@ export default function TemplateDetailPage() {
   const detail = template.data
   const Icon = templateIcon(detail.iconKey)
   const favorited = favoriteIds.has(detail.id)
+  const tags = templateTags(detail, locale, t)
 
   return (
     <div className="page template-detail">
@@ -76,15 +78,9 @@ export default function TemplateDetailPage() {
             <Badge variant="neutral">
               {t(`category.${detail.category}` as MessageKey)}
             </Badge>
-            <Badge variant="neutral">
-              {detail.documentTypeId.toUpperCase()}
-            </Badge>
-            <Badge variant="neutral">
-              {detail.language.toUpperCase()}
-            </Badge>
-            {detail.region ? (
-              <Badge variant="neutral">{detail.region}</Badge>
-            ) : null}
+            {tags.documentType ? <Badge variant="neutral">{tags.documentType}</Badge> : null}
+            <Badge variant="neutral">{tags.language}</Badge>
+            {tags.region ? <Badge variant="neutral">{tags.region}</Badge> : null}
             {detail.institution ? (
               <Badge variant="neutral">{detail.institution}</Badge>
             ) : null}
@@ -96,7 +92,6 @@ export default function TemplateDetailPage() {
             <Badge variant="neutral">
               {t('template.questionCount', { count: detail.questionCount })}
             </Badge>
-            <Badge variant="neutral">v{detail.version}</Badge>
           </div>
         </div>
         <div className="template-detail__actions">

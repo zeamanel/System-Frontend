@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { findPublicTemplate, PUBLIC_TEMPLATES, relatedTemplates, templatesByCategory } from '../../content/templates/catalog'
@@ -42,6 +42,35 @@ describe('public template catalogue', () => {
     const loan = findPublicTemplate('loan-agreement')!
     expect(relatedTemplates(loan).every((t) => t.category === loan.category && t.slug !== loan.slug)).toBe(true)
     expect(findPublicTemplate('nope')).toBeNull()
+  })
+})
+
+describe('TemplateCatalogPage', () => {
+  const links = () => screen.getAllByRole('link').filter((link) => /\/document-templates\/./.test(link.getAttribute('href') ?? ''))
+
+  it('links every template and every category', () => {
+    show('/document-templates')
+    expect(links()).toHaveLength(PUBLIC_TEMPLATES.length)
+    const categories = within(screen.getByRole('navigation', { name: 'Categories' })).getAllByRole('link')
+    expect(categories).toHaveLength(templatesByCategory().length)
+    for (const link of categories) expect(document.getElementById(link.getAttribute('href')!.slice(1))).not.toBeNull()
+  })
+
+  it('finds a template by its name, in any interface language, and says when there is none', () => {
+    show('/document-templates', 'am')
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'money loan' } })
+    expect(links().map((link) => link.getAttribute('href'))).toContain('/am/document-templates/loan-agreement')
+    expect(links().length).toBeLessThan(PUBLIC_TEMPLATES.length)
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzzz' } })
+    expect(links()).toHaveLength(0)
+    expect(screen.getByText(/“zzzz”/)).toBeInTheDocument()
+  })
+
+  it('opens the rest of a category', () => {
+    show('/document-templates')
+    const before = screen.getAllByRole('button', { name: /^Show all/ })
+    fireEvent.click(before[0])
+    expect(screen.getAllByRole('button', { name: /^Show all/ })).toHaveLength(before.length - 1)
   })
 })
 

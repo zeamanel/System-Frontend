@@ -2198,5 +2198,13 @@
   "verify.compare": "Compare this text with the paper copy, word by word.",
   "verify.noText": "The issuer chose not to show the text here. Check the title, the issuer and the date.",
   "verify.another": "Check another code",
-  "verify.loading": "Checking…"
+  "verify.loading": "Checking…",
+  "editor.refreshTelegram": "Refresh Telegram profiles",
+  "editor.unlinkTelegram": "Unlink Telegram profile",
+  "editor.telegramVault.refresh": "Refresh Telegram files",
+  "common.dismissNotification": "Dismiss notification",
+  "publicTemplates.none": "No template matches “{query}”. Try another word, or browse the categories.",
+  "publicTemplates.categories": "Categories",
+  "publicTemplates.showAll": "Show all {count}",
+  "publicTemplates.found": "{count} of {total} templates"
 }

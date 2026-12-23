@@ -640,8 +640,8 @@ export function GuidedFieldsPanel({
               className="guided-fields-panel__refresh-btn"
               data-testid="refresh-telegram-vault-btn"
               onClick={() => void loadTelegramProfiles()}
-              title="Refresh Telegram profiles"
-              aria-label="Refresh Telegram profiles"
+              title={t('editor.refreshTelegram')}
+              aria-label={t('editor.refreshTelegram')}
             >
               ↻
             </button>
@@ -969,8 +969,8 @@ export function GuidedFieldsPanel({
                       className="guided-fields-panel__unlink-btn"
                       data-testid={`unlink-party-telegram-${fieldKey}-0`}
                       onClick={() => handleUnlinkTelegram(fieldKey, 0, question.label, currentValue)}
-                      aria-label="Unlink Telegram ID"
-                      title="Unlink"
+                      aria-label={t('editor.unlinkTelegram')}
+                      title={t('editor.unlinkTelegram')}
                     >
                       ✕
                     </button>
@@ -1073,8 +1073,8 @@ export function GuidedFieldsPanel({
                               onClick={() =>
                                 handleUnlinkTelegram(fieldKey, idx, question.label, currentValue)
                               }
-                              aria-label="Unlink Telegram ID"
-                              title="Unlink"
+                              aria-label={t('editor.unlinkTelegram')}
+                              title={t('editor.unlinkTelegram')}
                             >
                               ✕
                             </button>

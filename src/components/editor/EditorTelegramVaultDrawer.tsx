@@ -248,8 +248,8 @@ export function EditorTelegramVaultDrawer({
                   className="editor-telegram-vault-drawer__btn editor-telegram-vault-drawer__btn--refresh"
                   data-testid="vault-drawer-refresh-btn"
                   onClick={() => void loadData()}
-                  title="Refresh"
-                  aria-label="Refresh Telegram Vault"
+                  title={t('editor.telegramVault.refresh')}
+                  aria-label={t('editor.telegramVault.refresh')}
                 >
                   ↻
                 </button>
