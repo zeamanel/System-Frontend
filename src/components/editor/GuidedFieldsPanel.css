@@ -84,6 +84,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Longer labels (Afaan Oromoo) put the buttons on a second line instead of off the panel. */
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
   margin-bottom: 0;
 }
 
@@ -240,6 +243,7 @@
 
 .guided-fields-panel__header-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
@@ -438,6 +442,42 @@
   .guided-fields-panel__footer {
     max-height: none;
     overflow: visible;
+  }
+}
+
+/* Tablets and phones: the fixed footer left about one question in view. The
+   whole panel scrolls as one column; only the Generate button (or its
+   confirmation) stays in reach at the bottom. The footer box is dissolved so
+   the button can stick to the panel rather than to the footer. */
+@media (max-width: 960px) {
+  .guided-fields-panel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: 5rem;
+  }
+
+  .guided-fields-panel__body {
+    flex: none;
+    overflow: visible;
+  }
+
+  .guided-fields-panel__footer {
+    display: contents;
+  }
+
+  .guided-fields-panel__footer > * {
+    flex-shrink: 0;
+    margin: 0 var(--space-3) var(--space-3);
+  }
+
+  .guided-fields-panel__footer > .btn,
+  .guided-fields-panel__footer > .editor-panel__confirm {
+    position: sticky;
+    bottom: var(--space-3);
+    z-index: 1;
+    width: auto;
+    min-height: 44px;
+    box-shadow: 0 0 0 var(--space-3) var(--color-surface), 0 -14px 14px rgb(13 13 16 / 0.05);
   }
 }
 
