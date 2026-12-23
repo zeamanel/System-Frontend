@@ -431,6 +431,8 @@
   "editor.pageAriaLabel": "ገጽ",
   "editor.zoomLabel": "ማጉሊያ",
   "editor.zoomFit": "አዛማድ",
+  "editor.zoomIn": "አጉላ",
+  "editor.zoomWholePage": "ሙሉውን ገጽ አሳይ",
   "editor.pagesCount": "{count} ገጾች",
   "category.all": "ሁሉም ዘርፎች",
   "category.government_administrative": "መንግሥትና አስተዳደር",

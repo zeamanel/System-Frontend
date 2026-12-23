@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import { useI18n } from '../../i18n'
+import { PHONE_LAYOUT_QUERY, useMediaQuery } from '../../hooks/use-media-query'
 import type { DocumentModel, PageSetup } from '../../lib/editor/types'
 import { firstPageNumber, pageNumbersVisible } from '../../lib/editor/page-numbers'
 import { PageNumberControls, type PageNumberControlsProps } from './PageNumberControls'
@@ -7,7 +9,7 @@ import { contentHeightMm } from '../../lib/editor/model'
 import { pageChapters } from '../../lib/editor/book'
 import { PAGINATION_SAFETY_FACTOR, paginateBlocks, type PageSlice, type SplittableBlock } from '../../lib/editor/paginate'
 import { fragmentWindow, lineItemHeights, lineStartsFromRects, textOffsetOf, textPositionAt, type TextGeometry } from '../../lib/editor/fragments'
-import { fitWidthZoom } from '../../lib/editor/a4'
+import { fitWidthZoom, readableZoom } from '../../lib/editor/a4'
 import { fontStack } from '../../lib/editor/fonts'
 import { textDirection } from '../../lib/editor/direction'
 import { languageDirection } from '../../lib/languages'
@@ -15,7 +17,7 @@ import { documentStyleId } from '../../lib/editor/styles'
 import { useMediaUrls } from '../../hooks/use-media'
 import { cssEscape, findEditable, focusEditable, type EditableRef } from './caret'
 import { BlockView, type BlockLabels } from './blocks/BlockView'
-import { SparkIcon } from '../icons'
+import { SparkIcon, ZoomInIcon, ZoomOutIcon } from '../icons'
 import type { EditorApi } from './editor-api'
 import './editor.css'
 
@@ -99,6 +101,7 @@ export function A4PagesCanvas({
   tip,
   branding,
 }: A4PagesCanvasProps) {
+  const { t } = useI18n()
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const pagesWrapRef = useRef<HTMLDivElement | null>(null)
   const [zoomMode, setZoomMode] = useState<ZoomMode>('fit')
@@ -110,6 +113,8 @@ export function A4PagesCanvas({
   const startNumber = firstPageNumber(model.page)
   const showPageNumbers = pageNumbersVisible(model.page, pages.length)
   const zoom = zoomMode === 'fit' ? fit : zoomMode
+  const phone = useMediaQuery(PHONE_LAYOUT_QUERY)
+  const readable = readableZoom(model.fontSize, fit)
   const blocksById = useMemo(() => {
     const map = new Map<string, DocumentModel['blocks'][number]>()
     model.blocks.forEach((block) => map.set(block.id, block))
@@ -272,7 +277,7 @@ export function A4PagesCanvas({
   useEffect(() => {
     const scroll = scrollRef.current
     if (!scroll) return
-    const update = (): void => setFit(fitWidthZoom(scroll.clientWidth, model.page.orientation, paperSize))
+    const update = (): void => setFit(fitWidthZoom(scroll.clientWidth, model.page.orientation, paperSize, phone ? 24 : 48))
     update()
     if (typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', update)
@@ -281,7 +286,34 @@ export function A4PagesCanvas({
     const observer = new ResizeObserver(update)
     observer.observe(scroll)
     return () => observer.disconnect()
-  }, [model.page.orientation, paperSize])
+  }, [model.page.orientation, paperSize, phone])
+
+  // Phones: a whole page across the screen is too small to edit. A tap on text zooms in to a
+  // readable size and brings the tapped place to the upper part of the screen, clear of the keyboard.
+  const tappedRef = useRef<{ block: HTMLElement; caret: Range | null } | null>(null)
+  const onPagesClick = (event: MouseEvent<HTMLDivElement>): void => {
+    if (!phone || !editable || zoomMode !== 'fit' || readable <= fit) return
+    const block = (event.target as Element).closest<HTMLElement>('[contenteditable="true"]')
+    if (!block) return
+    const selection = document.getSelection()
+    const caret = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null
+    tappedRef.current = { block, caret: caret && block.contains(caret.startContainer) ? caret.cloneRange() : null }
+    setZoomMode(readable)
+  }
+  useLayoutEffect(() => {
+    const tapped = tappedRef.current
+    const scroller = scrollRef.current
+    tappedRef.current = null
+    if (!tapped || !scroller || !tapped.block.isConnected) return
+    const view = scroller.getBoundingClientRect()
+    const block = tapped.block.getBoundingClientRect()
+    const line = tapped.caret?.getClientRects()[0] ?? block
+    // Start of the line at the left edge when the tapped place still shows; otherwise that place in the middle.
+    const fromStart = line.left - block.left
+    const left = fromStart < view.width * 0.8 ? block.left - view.left - 16 : line.left - view.left - view.width / 2
+    scroller.scrollLeft += left
+    scroller.scrollTop += line.top - view.top - view.height * 0.3
+  }, [zoom])
 
   // A paragraph continued over pages has a copy in every window; the caret must be in the
   // window that shows its line (arrow keys or a focus restore can put it on a hidden line).
@@ -495,6 +527,7 @@ export function A4PagesCanvas({
           .filter(Boolean)
           .join(' ')}
         ref={pagesWrapRef}
+        onClick={onPagesClick}
         aria-busy={lockedNotice ? true : undefined}
         style={{ zoom, fontFamily: fontStack(model.font), fontSize: `${model.fontSize}pt` }}
         lang={model.language}
@@ -643,7 +676,8 @@ export function A4PagesCanvas({
 
       <div className="doc-canvas-toolbar" role="toolbar" aria-label={zoomLabel}>
         <span className="doc-canvas-toolbar__pages">{pagesLabel(pages.length)}</span>
-        {pageNumbers ? (
+        {/* Phones: page numbers are set in the Format panel. */}
+        {pageNumbers && !phone ? (
           <PageNumberControls
             shown={showPageNumbers}
             automatic={model.page.showPageNumbers === undefined}
@@ -653,31 +687,44 @@ export function A4PagesCanvas({
             onStartChange={(start) => pageNumbers.onUpdatePageSetup({ pageNumberStart: start === 1 ? undefined : start })}
           />
         ) : null}
-        <div className="doc-canvas-toolbar__zoom">
+        {phone ? (
           <button
             type="button"
-            className={['doc-zoom-chip', zoomMode === 'fit' ? 'doc-zoom-chip--active' : null]
-              .filter(Boolean)
-              .join(' ')}
-            aria-pressed={zoomMode === 'fit'}
-            onClick={() => setZoomMode('fit')}
+            className="doc-zoom-toggle"
+            onClick={() => setZoomMode(zoomMode === 'fit' ? (readable > fit ? readable : 1) : 'fit')}
+            aria-label={zoomMode === 'fit' ? t('editor.zoomIn') : t('editor.zoomWholePage')}
+            title={zoomMode === 'fit' ? t('editor.zoomIn') : t('editor.zoomWholePage')}
+            data-testid="zoom-toggle"
           >
-            {fitLabel}
+            {zoomMode === 'fit' ? <ZoomInIcon size={20} /> : <ZoomOutIcon size={20} />}
           </button>
-          {[0.5, 0.75, 1].map((value) => (
+        ) : (
+          <div className="doc-canvas-toolbar__zoom">
             <button
-              key={value}
               type="button"
-              className={['doc-zoom-chip', zoomMode === value ? 'doc-zoom-chip--active' : null]
+              className={['doc-zoom-chip', zoomMode === 'fit' ? 'doc-zoom-chip--active' : null]
                 .filter(Boolean)
                 .join(' ')}
-              aria-pressed={zoomMode === value}
-              onClick={() => setZoomMode(value)}
+              aria-pressed={zoomMode === 'fit'}
+              onClick={() => setZoomMode('fit')}
             >
-              {Math.round(value * 100)}%
+              {fitLabel}
             </button>
-          ))}
-        </div>
+            {[0.5, 0.75, 1].map((value) => (
+              <button
+                key={value}
+                type="button"
+                className={['doc-zoom-chip', zoomMode === value ? 'doc-zoom-chip--active' : null]
+                  .filter(Boolean)
+                  .join(' ')}
+                aria-pressed={zoomMode === value}
+                onClick={() => setZoomMode(value)}
+              >
+                {Math.round(value * 100)}%
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

@@ -90,6 +90,24 @@
   flex: 1;
 }
 
+/* The file, phone and Telegram tools: plain toolbar buttons, or pressed from the More menu. */
+.editor-toolbar__tools,
+.editor-toolbar__tools > span {
+  display: contents;
+}
+
+.editor-toolbar__tools--in-menu > span > button {
+  display: none;
+}
+
+.editor-export-menu__more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
 .editor-toolbar__divider {
   width: 1px;
   height: 22px;
@@ -746,18 +764,16 @@
   color: var(--color-text-secondary);
 }
 
-/* Desktop: a small pill in the corner, over the page margin instead of across the text. */
-@media (min-width: 961px) {
-  .doc-canvas-toolbar {
-    z-index: 5;
-    align-self: flex-end;
-    width: max-content;
-    max-width: 100%;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
-    border-radius: var(--radius-round);
-    box-shadow: var(--shadow-md);
-  }
+/* A small pill in the corner, over the page margin instead of across the text. */
+.doc-canvas-toolbar {
+  z-index: 5;
+  align-self: flex-end;
+  width: max-content;
+  max-width: 100%;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-md);
 }
 
 .doc-canvas-toolbar__zoom {
@@ -2018,11 +2034,47 @@ figure.doc-block--image-right .doc-image {
   font-size: var(--text-sm);
 }
 
+/* Phones: the page count and one zoom button, in the corner. */
+.doc-zoom-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
 @media (max-width: 640px) {
-  /* Phones: the bar wraps, pages and numbers on the first line, zoom below. */
-  .doc-canvas-toolbar {
-    flex-wrap: wrap;
-    row-gap: var(--space-1);
+  /* Most of the width for the page (fitWidthZoom leaves the same 24px). */
+  .doc-canvas-scroll {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (max-width: 960px) {
+  /* The bar stays in the corner of the screen however far the zoomed page is scrolled. */
+  .editor-workspace .doc-canvas-toolbar,
+  .shared-view .doc-canvas-toolbar {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(var(--editor-mobile-bar-height, 0px) + env(safe-area-inset-bottom, 0px) + var(--space-2));
+  }
+
+  /* Room to scroll the last lines clear of it. */
+  .editor-workspace .doc-canvas-scroll,
+  .shared-view .doc-canvas-scroll {
+    padding-bottom: 72px;
+  }
+
+  /* On a review link the comments follow the document: the bar goes above the pages, clear of them. */
+  .review-page .doc-canvas-toolbar {
+    position: static;
+    order: -1;
+    margin: 0 0 var(--space-3);
   }
 }
 

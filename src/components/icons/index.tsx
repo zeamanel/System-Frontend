@@ -76,6 +76,24 @@ export function SearchIcon({ size = 18, ...rest }: IconProps) {
   )
 }
 
+export function ZoomInIcon({ size = 18, ...rest }: IconProps) {
+  return (
+    <svg {...svgProps(size)} {...rest}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20.5 20.5-4.2-4.2M11 8v6M8 11h6" />
+    </svg>
+  )
+}
+
+export function ZoomOutIcon({ size = 18, ...rest }: IconProps) {
+  return (
+    <svg {...svgProps(size)} {...rest}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20.5 20.5-4.2-4.2M8 11h6" />
+    </svg>
+  )
+}
+
 export function ChevronDownIcon({ size = 18, ...rest }: IconProps) {
   return (
     <svg {...svgProps(size)} {...rest}>

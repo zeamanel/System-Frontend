@@ -431,6 +431,8 @@
   "editor.pageAriaLabel": "Page",
   "editor.zoomLabel": "Zoom",
   "editor.zoomFit": "Fit",
+  "editor.zoomIn": "Zoom in",
+  "editor.zoomWholePage": "Show the whole page",
   "editor.pagesCount": "{count} pages",
   "category.all": "All categories",
   "category.government_administrative": "Government & admin",
