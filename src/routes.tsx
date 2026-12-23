@@ -31,6 +31,7 @@ const FaqPage = lazy(() => import('./pages/info/FaqPage'))
 const TermsPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.TermsPage })))
 const PrivacyPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const PublicNotFoundPage = lazy(() => import('./pages/info/PublicNotFoundPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const TemplateCatalogPage = lazy(() => import('./pages/public-templates/TemplateCatalogPage'))
 const PublicTemplatePage = lazy(() => import('./pages/public-templates/PublicTemplatePage'))
@@ -52,6 +53,18 @@ function LocalizedHome() {
     </UrlLocale>
   )
 }
+
+/** An address that is no page: said plainly to visitors too, instead of asking them to sign in. */
+function UnknownAddress() {
+  const { state } = useSession()
+  if (state.status === 'anonymous') return <PublicNotFoundPage />
+  return (
+    <RequireSession>
+      <AppShell />
+    </RequireSession>
+  )
+}
+
 const PUBLIC_ROUTES = [
   { path: '/verify', Page: VerifyPage },
   { path: '/verify/:code', Page: VerifyPage },
@@ -130,6 +143,8 @@ export function AppRoutes() {
           <Route path="billing" element={<BillingPage />} />
           <Route path="admin" element={<AdminPage />} />
           <Route path="search" element={<SearchPage />} />
+        </Route>
+        <Route element={<UnknownAddress />}>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -15,6 +15,46 @@
   font-size: var(--text-sm);
 }
 
+.ptpl__search {
+  margin-top: var(--space-5);
+}
+
+.ptpl__none {
+  margin: 0 auto var(--space-10);
+  width: min(46rem, 100%);
+  color: var(--color-text-secondary);
+}
+
+.ptpl__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.ptpl__category {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.ptpl__category:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.ptpl__category span {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
 .ptpl__kicker {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);
@@ -87,6 +127,12 @@
 
 .ptpl-group {
   margin: 0 0 var(--space-10);
+  /* A category link lands below the sticky header. */
+  scroll-margin-top: 5rem;
+}
+
+.ptpl-group__all {
+  display: none;
 }
 
 .ptpl-group h2 {
@@ -142,4 +188,34 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-12) 0;
+}
+
+/* Phones: 118 full cards made a page about 23 screens long. The rest of a category stays in the
+   page (for search engines) and opens with "Show all". */
+@media (max-width: 640px) {
+  .ptpl-group {
+    margin-bottom: var(--space-8);
+    scroll-margin-top: 8rem;
+  }
+
+  .ptpl-group--short .ptpl-grid > li:nth-child(n + 6) {
+    display: none;
+  }
+
+  .ptpl-group__all {
+    display: inline-flex;
+    width: 100%;
+  }
+
+  .ptpl-grid {
+    gap: var(--space-2);
+  }
+
+  .ptpl-card {
+    padding: var(--space-3);
+  }
+
+  .ptpl-card__text {
+    -webkit-line-clamp: 2;
+  }
 }

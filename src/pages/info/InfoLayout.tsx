@@ -25,6 +25,7 @@ export function InfoLayout({
   description,
   path,
   jsonLd,
+  noindex,
   children,
 }: {
   title: string
@@ -33,6 +34,8 @@ export function InfoLayout({
   /** The page's address without a language prefix ('/faq'). */
   path: string
   jsonLd?: Array<Record<string, unknown>>
+  /** Keep the page out of search results (an address that does not exist). */
+  noindex?: boolean
   children: ReactNode
 }) {
   const { t, locale } = useI18n()
@@ -41,7 +44,7 @@ export function InfoLayout({
   const signedIn = state.status === 'authenticated'
 
   // "About SenedDesk" already names the app.
-  usePageHead({ title: title.includes(env.appName) ? title : `${title} — ${env.appName}`, description, path, locale, jsonLd })
+  usePageHead({ title: title.includes(env.appName) ? title : `${title} — ${env.appName}`, description, path, locale, jsonLd, noindex })
 
   // A link such as /faq#payments or /privacy#keep scrolls to its place once the page is drawn.
   useEffect(() => {
