@@ -2206,5 +2206,10 @@
   "publicTemplates.none": "No template matches “{query}”. Try another word, or browse the categories.",
   "publicTemplates.categories": "Categories",
   "publicTemplates.showAll": "Show all {count}",
-  "publicTemplates.found": "{count} of {total} templates"
+  "publicTemplates.found": "{count} of {total} templates",
+  "samples.enlarge": "View larger",
+  "samples.dialogTitle": "Sample document",
+  "samples.title": "What the finished document looks like",
+  "samples.note": "A sample with made-up names and numbers. Yours is written from your own answers.",
+  "home.samples.title": "See what you get"
 }

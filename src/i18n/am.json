@@ -2206,5 +2206,10 @@
   "publicTemplates.none": "ከ“{query}” ጋር የሚዛመድ አብነት የለም። ሌላ ቃል ይሞክሩ ወይም ምድቦቹን ይመልከቱ።",
   "publicTemplates.categories": "ምድቦች",
   "publicTemplates.showAll": "ሁሉንም {count} አሳይ",
-  "publicTemplates.found": "{count} ከ {total} አብነቶች"
+  "publicTemplates.found": "{count} ከ {total} አብነቶች",
+  "samples.enlarge": "አጉልተው ይመልከቱ",
+  "samples.dialogTitle": "የሰነድ ናሙና",
+  "samples.title": "ያለቀለት ሰነድ ምን ይመስላል",
+  "samples.note": "ይህ ናሙና ነው፤ ስሞቹና ቁጥሮቹ እውነተኛ አይደሉም። የእርስዎ ሰነድ በራስዎ መልሶች ይዘጋጃል።",
+  "home.samples.title": "የሚያገኙትን ሰነድ ይመልከቱ"
 }

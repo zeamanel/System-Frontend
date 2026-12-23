@@ -91,6 +91,23 @@
   color: var(--color-text-secondary);
 }
 
+.ptpl-sample {
+  width: min(34rem, 100%);
+  margin: 0 auto var(--space-8);
+}
+
+.ptpl-sample h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.ptpl-sample__note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
 .ptpl__body {
   display: flex;
   flex-direction: column;

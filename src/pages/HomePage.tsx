@@ -1,16 +1,20 @@
 import './home.css'
 
 import { Link } from 'react-router-dom'
+import { SamplePage } from '../components/samples/SamplePage'
 import { env } from '../config/env'
+import { SAMPLES } from '../content/samples'
 import { useI18n } from '../i18n'
 import type { MessageKey } from '../i18n'
 import { localizedPath, SITE_URL } from '../seo/site'
-import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
+import { findPublicTemplate, PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
 import { InfoLayout } from './info/InfoLayout'
 
 const FEATURES = ['templates', 'ai', 'editor', 'check', 'verify', 'review', 'business', 'telegram'] as const
 const STEPS = ['1', '2', '3'] as const
 const AUDIENCES = ['shops', 'business', 'legal', 'people'] as const
+/** Finished documents shown under the introduction. */
+const SHOWN_SAMPLES = ['proforma-invoice', 'employment-contract', 'cover-letter-generic'] as const
 /** Most used templates linked from the home page. */
 const POPULAR = 12
 
@@ -57,6 +61,21 @@ export default function HomePage() {
               {t('home.cta.templates')}
             </Link>
           </div>
+        </section>
+
+        <section className="home-section" aria-labelledby="home-samples">
+          <h2 id="home-samples" className="home-section__title">
+            {t('home.samples.title')}
+          </h2>
+          <ul className="home-samples">
+            {SHOWN_SAMPLES.map((slug) => (
+              <li key={slug}>
+                <SamplePage sample={SAMPLES[locale][slug]} />
+                <Link to={localizedPath(templatePath(slug), locale)}>{findPublicTemplate(slug)?.title[locale]}</Link>
+              </li>
+            ))}
+          </ul>
+          <p className="home-samples__note">{t('samples.note')}</p>
         </section>
 
         <section className="home-section" aria-labelledby="home-features">

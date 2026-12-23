@@ -1,7 +1,9 @@
 import './public-templates.css'
 
 import { Link, useParams } from 'react-router-dom'
+import { SamplePage } from '../../components/samples/SamplePage'
 import { env } from '../../config/env'
+import { findSample } from '../../content/samples'
 import { findPublicTemplate, relatedTemplates, TEMPLATE_PAGES_PATH, templatePath } from '../../content/templates/catalog'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
@@ -35,6 +37,7 @@ export default function PublicTemplatePage() {
     .filter((language): language is 'en' | 'am' | 'om' => ['en', 'am', 'om'].includes(language))
     .map((language) => t(`language.${language}` as MessageKey))
   const related = relatedTemplates(template)
+  const sample = findSample(locale, template.slug)
   const home = localizedPath('/', locale)
   const catalog = localizedPath(TEMPLATE_PAGES_PATH, locale)
 
@@ -71,6 +74,14 @@ export default function PublicTemplatePage() {
             <span className="ptpl__cta-hint">{t('publicTemplates.createHint')}</span>
           </div>
         </header>
+
+        {sample ? (
+          <section className="ptpl-sample" aria-labelledby="ptpl-sample">
+            <h2 id="ptpl-sample">{t('samples.title')}</h2>
+            <SamplePage sample={sample} />
+            <p className="ptpl-sample__note">{t('samples.note')}</p>
+          </section>
+        ) : null}
 
         <div className="ptpl__body">
           {template.questions.length > 0 ? (

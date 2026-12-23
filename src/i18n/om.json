@@ -2206,5 +2206,10 @@
   "publicTemplates.none": "Fakkeenyi “{query}” waliin wal-fakkaatu hin jiru. Jecha biraa yaalaa, yookaan ramaddiiwwan ilaalaa.",
   "publicTemplates.categories": "Ramaddiiwwan",
   "publicTemplates.showAll": "Hunda isaanii {count} agarsiisi",
-  "publicTemplates.found": "Fakkeenyota {count} kan {total}"
+  "publicTemplates.found": "Fakkeenyota {count} kan {total}",
+  "samples.enlarge": "Guddisii ilaali",
+  "samples.dialogTitle": "Agarsiisa galmee",
+  "samples.title": "Galmeen xumurame maal fakkaata",
+  "samples.note": "Kun agarsiisa; maqaa fi lakkoofsonni isaa kan dhugaa miti. Galmeen kee deebii kee irraa qophaa’a.",
+  "home.samples.title": "Waan argattu ilaali"
 }

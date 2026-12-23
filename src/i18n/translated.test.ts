@@ -58,6 +58,6 @@ describe.each([
 describe('Amharic wording', () => {
   it('uses one word for template (አብነት); ናሙና is a sample', () => {
     const samples = Object.keys(am).filter((key) => (am as Record<string, string>)[key].includes('ናሙና'))
-    expect(samples).toEqual(['login.devNote'])
+    expect(samples).toEqual(['login.devNote', 'samples.dialogTitle', 'samples.note'])
   })
 })
