@@ -12,7 +12,8 @@ export const A4_HEIGHT_PX = A4_HEIGHT_MM * MM_TO_PX
 export const A4_LANDSCAPE_WIDTH_PX = A4_HEIGHT_MM * MM_TO_PX
 export const A4_LANDSCAPE_HEIGHT_PX = A4_WIDTH_MM * MM_TO_PX
 
-export const MIN_ZOOM = 0.4
+/** Low enough for a whole A4 page across a 320px phone. */
+export const MIN_ZOOM = 0.35
 export const MAX_ZOOM = 1.5
 
 export function clampZoom(zoom: number): number {
@@ -31,6 +32,7 @@ export function fitWidthZoom(
   viewportWidthPx: number,
   orientation: PageOrientation = 'portrait',
   size: PageSize = 'a4',
+  gutterPx = 48,
 ): number {
   if (viewportWidthPx <= 0) return 1
   const sheetWidthPx =
@@ -39,8 +41,20 @@ export function fitWidthZoom(
       : orientation === 'landscape'
         ? A4_LANDSCAPE_WIDTH_PX
         : A4_WIDTH_PX
-  const byWidth = (viewportWidthPx - 48) / sheetWidthPx
+  const byWidth = (viewportWidthPx - gutterPx) / sheetWidthPx
   return clampZoom(Math.min(1, byWidth))
+}
+
+/** Body text on screen at least this tall (CSS pixels) can be read and edited on a phone. */
+const READABLE_TEXT_PX = 13
+
+/**
+ * Zoom at which the document's body text is comfortable to read and edit on a
+ * phone, where a whole page across the screen makes 11pt text about 6px tall.
+ * Never smaller than `fit`.
+ */
+export function readableZoom(fontSizePt: number, fit: number): number {
+  return Math.max(fit, clampZoom(Math.min(1, READABLE_TEXT_PX / (fontSizePt * (96 / 72)))))
 }
 
 /**

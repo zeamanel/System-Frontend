@@ -37,32 +37,29 @@
     display: none;
   }
 
+  /* One row: back, title, save state, then the few actions used all the time.
+     The rest are in the More menu, so the page gets the height. */
   .editor-toolbar {
+    flex-wrap: nowrap;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-1) var(--space-3);
   }
 
   .editor-toolbar__group--start {
-    flex: 1 1 100%;
+    flex: 1 1 0;
     flex-wrap: nowrap;
     min-width: 0;
   }
 
   .editor-toolbar__title {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
+    text-overflow: ellipsis;
   }
 
-  /* Actions: every one in sight. The row wraps onto a second line rather
-     than hiding actions off the edge (a sideways-scrolling row hid half of them). */
   .editor-toolbar__group--end {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    row-gap: var(--space-1);
-  }
-
-  .editor-toolbar__group--end > * {
     flex-shrink: 0;
+    flex-wrap: nowrap;
   }
 
   /* The Export and More menus open as a panel above the bottom bar, in reach of a thumb. */
@@ -77,27 +74,6 @@
     margin-inline: auto;
     max-height: calc(100dvh - var(--editor-mobile-bar-height) - 96px);
     overflow-y: auto;
-  }
-
-  /* The most-used actions first: gaps to fill, Print, Save, More and Export. */
-  .editor-toolbar__group--end > .editor-toolbar__gaps {
-    order: -5;
-  }
-
-  .editor-toolbar__group--end > .editor-toolbar__print {
-    order: -4;
-  }
-
-  .editor-toolbar__group--end > .editor-toolbar__save {
-    order: -3;
-  }
-
-  .editor-toolbar__group--end > .editor-toolbar__more {
-    order: -2;
-  }
-
-  .editor-toolbar__group--end > .popover {
-    order: -1;
   }
 
   /* Sheets: below the top bar, above the action bar. */
@@ -257,6 +233,98 @@
   .editor-toolbar__back,
   .editor-toolbar__group--end .btn {
     padding-inline: var(--space-2);
+  }
+
+  .editor-toolbar {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+
+  .editor-toolbar__group--end {
+    gap: var(--space-1);
+  }
+
+  .editor-toolbar__divider {
+    display: none;
+  }
+
+  .editor-toolbar .popover__trigger {
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  /* Print is the first choice in the Export menu. */
+  .editor-toolbar__print {
+    display: none;
+  }
+
+  /* Undo and redo show once there is something to undo or redo: the title has the room until then. */
+  .editor-toolbar__undo .btn:disabled {
+    display: none;
+  }
+
+  /* All is well: the icon says it. Problems keep their words, on a line of their own. */
+  .editor-save-status--saving .editor-save-status__text,
+  .editor-save-status--saved .editor-save-status__text,
+  .editor-save-status--unsaved .editor-save-status__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .editor-save-status--unsaved::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  .editor-toolbar:has(.editor-save-status--error, .editor-save-status--conflict, .editor-save-status--offline) {
+    flex-wrap: wrap;
+  }
+
+  .editor-toolbar:has(.editor-save-status--error, .editor-save-status--conflict, .editor-save-status--offline)
+    .editor-toolbar__group--start {
+    display: contents;
+  }
+
+  .editor-save-status--error,
+  .editor-save-status--conflict,
+  .editor-save-status--offline,
+  .editor-save-status--error ~ .btn,
+  .editor-toolbar__conflict {
+    order: 1;
+  }
+
+  .editor-save-status--error,
+  .editor-save-status--conflict,
+  .editor-save-status--offline {
+    flex: 1 1 auto;
+    padding: 0 var(--space-2);
+    white-space: normal;
+  }
+
+  .editor-save-status--error {
+    flex-basis: 50%;
+  }
+
+  .editor-save-status--offline {
+    flex-basis: 100%;
+  }
+
+  /* "3 to fill": above the bottom bar, opposite the zoom button. */
+  .editor-toolbar__group--end .editor-toolbar__gaps {
+    position: fixed;
+    left: var(--space-3);
+    bottom: calc(var(--editor-mobile-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-2));
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-round);
+    box-shadow: var(--shadow-md);
   }
 
   /* The title gets the room: the language is chosen (and shown) in the fields panel. */

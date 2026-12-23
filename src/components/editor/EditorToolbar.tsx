@@ -1,4 +1,6 @@
+import { useRef, type ReactNode, type RefObject } from 'react'
 import { useI18n } from '../../i18n'
+import { COMPACT_LAYOUT_QUERY, useMediaQuery } from '../../hooks/use-media-query'
 import type { SaveStatus } from './useDocumentEditor'
 import { Badge, Button, Popover } from '../ui'
 import { OpenLocalFileButton } from '../documents/OpenLocalFileButton'
@@ -18,6 +20,7 @@ import {
   CheckIcon,
   DownloadIcon,
   EyeIcon,
+  FolderIcon,
   HistoryIcon,
   ClauseIcon,
   PageStyleIcon,
@@ -161,6 +164,8 @@ export function EditorToolbar({
   documentId,
 }: EditorToolbarProps) {
   const { t } = useI18n()
+  const compact = useMediaQuery(COMPACT_LAYOUT_QUERY)
+  const toolsRef = useRef<HTMLSpanElement>(null)
 
   return (
     <header className="editor-toolbar" data-testid="editor-toolbar">
@@ -221,7 +226,8 @@ export function EditorToolbar({
           ) : status === 'offline' ? (
             <CloudOffIcon size={12} />
           ) : null}
-          {status !== 'idle' ? t(STATUS_LABEL_KEY[status] as never) : null}
+          {/* Phones show the icon alone while all is well (the words stay for screen readers). */}
+          {status !== 'idle' ? <span className="editor-save-status__text">{t(STATUS_LABEL_KEY[status] as never)}</span> : null}
         </span>
 
         {status === 'error' ? (
@@ -276,6 +282,8 @@ export function EditorToolbar({
         onAppendToPrompt,
         onInsertImage,
         documentId,
+        compact,
+        toolsRef,
         t,
       })}
     </header>
@@ -320,26 +328,38 @@ function renderToolbarEnd(props: {
   onAppendToPrompt?: (text: string) => void
   onInsertImage?: (imageDataUrl: string, caption?: string) => void
   documentId?: string
+  /** Tablets and phones: one row, with the file, phone, dictation and save actions in the More menu. */
+  compact: boolean
+  toolsRef: RefObject<HTMLSpanElement>
   t: T
 }) {
-  const { t } = props
+  const { t, compact, toolsRef } = props
+  /** The tools stay in the toolbar (hidden) because they own their dialogs; the menu presses them. */
+  const pressTool = (tool: string): void =>
+    toolsRef.current?.querySelector<HTMLElement>(`[data-tool="${tool}"] > button`)?.click()
   return (
     <div className="editor-toolbar__group editor-toolbar__group--end" data-testid="editor-toolbar-end">
       {props.onImportFile ? (
-        <>
-          <OpenLocalFileButton onImportIntoCurrent={props.onImportFile} compact />
-          <TelegramBridgeButton
-            documentId={props.documentId}
-            onImportIntoCurrent={props.onImportFile}
-            onApplyTelegramData={props.onApplyTelegramData}
-            compact
-          />
-          <EditorTelegramVaultDrawer
-            onAppendToCanvas={props.onAppendToCanvas}
-            onAppendToPrompt={props.onAppendToPrompt}
-            onInsertImage={props.onInsertImage}
-          />
-        </>
+        <span className={['editor-toolbar__tools', compact ? 'editor-toolbar__tools--in-menu' : null].filter(Boolean).join(' ')} ref={toolsRef}>
+          <span data-tool="open-file">
+            <OpenLocalFileButton onImportIntoCurrent={props.onImportFile} compact />
+          </span>
+          <span data-tool="phone">
+            <TelegramBridgeButton
+              documentId={props.documentId}
+              onImportIntoCurrent={props.onImportFile}
+              onApplyTelegramData={props.onApplyTelegramData}
+              compact
+            />
+          </span>
+          <span data-tool="telegram-files">
+            <EditorTelegramVaultDrawer
+              onAppendToCanvas={props.onAppendToCanvas}
+              onAppendToPrompt={props.onAppendToPrompt}
+              onInsertImage={props.onInsertImage}
+            />
+          </span>
+        </span>
       ) : null}
       {props.onUndo && props.onRedo ? (
         <span className="editor-toolbar__undo" role="group" aria-label={t('editor.undoGroup')}>
@@ -501,19 +521,64 @@ function renderToolbarEnd(props: {
                 </span>
               </button>
             ) : null}
+            {compact ? (
+              <div className="editor-export-menu__more" data-testid="editor-more-tools">
+                {(
+                  [
+                    props.onDictate
+                      ? { id: 'dictate', icon: <MicIcon size={16} />, label: t('dictation.button'), run: props.onDictate }
+                      : null,
+                    ...(props.onImportFile
+                      ? [
+                          { id: 'open-file', icon: <UploadIcon size={16} />, label: t('documents.openFile'), run: () => pressTool('open-file') },
+                          { id: 'phone', icon: <SmartphoneIcon size={16} />, label: t('documents.connectTelegram'), run: () => pressTool('phone') },
+                          {
+                            id: 'telegram-files',
+                            icon: <FolderIcon size={16} />,
+                            label: t('editor.telegramVault.buttonLabel'),
+                            run: () => pressTool('telegram-files'),
+                          },
+                        ]
+                      : []),
+                    { id: 'save', icon: <CheckIcon size={16} />, label: t('common.save'), run: props.onSave },
+                  ] as ({ id: string; icon: ReactNode; label: string; run: () => void } | null)[]
+                ).map((item) =>
+                  item ? (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="editor-export-menu__item"
+                      onClick={() => {
+                        close()
+                        item.run()
+                      }}
+                      disabled={item.id === 'save' && props.status === 'saving'}
+                      data-testid={`editor-more-${item.id}`}
+                    >
+                      {item.icon}
+                      <span>
+                        <strong>{item.label}</strong>
+                      </span>
+                    </button>
+                  ) : null,
+                )}
+              </div>
+            ) : null}
           </div>
         )}
       </Popover>
       </span>
 
-      <Button
-        variant="secondary"
-        onClick={props.onSave}
-        disabled={props.status === 'saving'}
-        className="editor-toolbar__save"
-      >
-        {t('common.save')}
-      </Button>
+      {compact ? null : (
+        <Button
+          variant="secondary"
+          onClick={props.onSave}
+          disabled={props.status === 'saving'}
+          className="editor-toolbar__save"
+        >
+          {t('common.save')}
+        </Button>
+      )}
 
       <Popover
         label={
@@ -644,7 +709,7 @@ function renderToolbarEnd(props: {
         )}
       </Popover>
 
-      {props.onDictate ? (
+      {props.onDictate && !compact ? (
         <Button
           variant="secondary"
           icon={<MicIcon size={16} />}

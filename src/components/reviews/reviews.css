@@ -272,6 +272,13 @@
   }
 }
 
+@media (max-width: 640px) {
+  /* Phones: the document uses the full width of the screen. */
+  .review-page__document {
+    margin-inline: calc(-1 * var(--space-4));
+  }
+}
+
 .review-page__field {
   display: flex;
   flex-direction: column;

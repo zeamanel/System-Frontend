@@ -431,6 +431,8 @@
   "editor.pageAriaLabel": "Fuula",
   "editor.zoomLabel": "Guddisuu",
   "editor.zoomFit": "Madaali",
+  "editor.zoomIn": "Guddisi",
+  "editor.zoomWholePage": "Fuula guutuu agarsiisi",
   "editor.pagesCount": "Fuulota {count}",
   "category.all": "Ramaddii hunda",
   "category.government_administrative": "Mootummaa fi bulchiinsa",

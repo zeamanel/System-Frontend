@@ -34,6 +34,23 @@
   }
 }
 
+@media (max-width: 960px) {
+  /* Title, then actions, then the notice: each on its own line (the editor's own toolbar is one row). */
+  .shared-view .editor-toolbar {
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  .shared-view .editor-toolbar__group--start,
+  .shared-view .editor-toolbar__group--end {
+    flex: 1 1 100%;
+  }
+
+  .shared-view .editor-toolbar__group--end {
+    flex-wrap: wrap;
+  }
+}
+
 @media print {
   .shared-view {
     display: block !important;

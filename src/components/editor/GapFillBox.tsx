@@ -54,6 +54,19 @@ export function GapFillBox({ gap, count, labels, onFill, onSkip, onClose, sugges
     inputRef.current?.focus({ preventScroll: true })
   }, [gap])
 
+  // Going to a toolbar menu, a panel or the assistant: the box makes way instead of covering it.
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent): void => {
+      if (event.target instanceof Element && event.target.closest('.editor-toolbar .popover, .editor-mobile-bar, .doc-ask-ai')) {
+        onCloseRef.current()
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [])
+
   // Follow the gap while the page scrolls or resizes.
   useLayoutEffect(() => {
     let frame = 0

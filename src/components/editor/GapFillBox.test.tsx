@@ -62,4 +62,21 @@ describe('GapFillBox', () => {
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(onFill).toHaveBeenLastCalledWith('15,000 (fifteen thousand birr)', false)
   })
+
+  it('makes way when a toolbar menu or a panel is opened, not when the page is touched', () => {
+    const onClose = vi.fn()
+    render(
+      <>
+        <GapFillBox gap={pageGap()} count={1} labels={labels} onFill={vi.fn()} onSkip={vi.fn()} onClose={onClose} />
+        <p>The page</p>
+        <nav className="editor-mobile-bar">
+          <button type="button">Format</button>
+        </nav>
+      </>,
+    )
+    fireEvent.pointerDown(screen.getByText('The page'))
+    expect(onClose).not.toHaveBeenCalled()
+    fireEvent.pointerDown(screen.getByText('Format'))
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
 })
