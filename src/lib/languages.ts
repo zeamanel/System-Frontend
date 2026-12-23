@@ -49,10 +49,7 @@ export const LANGUAGES: Record<KnownLanguage, LanguageEntry> = {
     code: 'om',
     nativeName: 'Afaan Oromoo',
     englishName: 'Afaan Oromoo',
-    // Selectable and persisted. A placeholder resource file with English
-    // values exists (src/i18n/om.json); interface strings stay English and
-    // the language selector says so until a real translation lands.
-    uiTranslated: false,
+    uiTranslated: true,
     direction: 'ltr',
   },
   ar: {

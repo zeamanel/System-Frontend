@@ -97,10 +97,10 @@ centralised keys; components consume only those hooks.
 - **Types**: `import type` everywhere types are type-only
   (`verbatimModuleSyntax` is on). Strict mode; no `any` by policy.
 - **i18n**: all user-visible strings go through `t('key')`; key parity
-  between `en.json`, `am.json`, and the `om.json` English placeholder is
+  between `en.json`, `am.json` and `om.json` is
   enforced by `npm run check:i18n`, which runs as part of `npm run build`
-  (a missing key in a locale file is also a type error). Amharic copy is
-  a native-speaker-review TODO.
+  (a missing key in a locale file is also a type error). Amharic and
+  Afaan Oromoo copy is a native-speaker-review TODO.
 - **A11y**: keyboard-operable primitives (focus-visible rings, skip link,
   native `<dialog>`, roving-focus dropdown, `aria-live` toasts). Icon-only
   controls need `aria-label`.

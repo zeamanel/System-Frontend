@@ -3,6 +3,8 @@
 
 .answer {
   display: grid;
+  /* A wide table must not widen the page: the column stays as wide as the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 

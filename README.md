@@ -68,9 +68,9 @@ for the auth flow, error handling and the current backend-gap list.
 
 ## Localization
 
-English (`en`) and Amharic (`am`) ship together; Afaan Oromoo (`om`) is
-selectable with English interface strings and a visible notice in the
-language menu. Keys live in `src/i18n/en.json` (source of truth),
-`src/i18n/am.json`, and `src/i18n/om.json` (English placeholder). Key
-parity across locales is enforced by `npm run check:i18n`, which runs as
+English (`en`), Amharic (`am`) and Afaan Oromoo (`om`) are complete; the
+Amharic and Afaan Oromoo text still needs a native speaker's review. Keys
+live in `src/i18n/en.json` (source of truth), `src/i18n/am.json` and
+`src/i18n/om.json`. `translated.test.ts` fails when a text is left in
+English. Key parity across locales is enforced by `npm run check:i18n`, which runs as
 part of `npm run build`. Switch language from the top bar or Settings.

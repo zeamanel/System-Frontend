@@ -14,6 +14,17 @@ export interface PopoverProps {
   children: (close: () => void) => ReactNode
 }
 
+const SCREEN_MARGIN = 8
+
+/** On a narrow screen a panel anchored to its button can start past the edge: move it back in. */
+function keepOnScreen(panel: HTMLDivElement | null): void {
+  if (!panel) return
+  const { left, right } = panel.getBoundingClientRect()
+  const width = document.documentElement.clientWidth
+  if (left < 0) panel.style.transform = `translateX(${SCREEN_MARGIN - left}px)`
+  else if (right > width) panel.style.transform = `translateX(${width - SCREEN_MARGIN - right}px)`
+}
+
 /**
  * Small popover for rich top-bar panels (region, notifications).
  * Escape and outside-pointer close it; the panel is labelled for
@@ -72,6 +83,7 @@ export function Popover({
       </button>
       {open ? (
         <div
+          ref={keepOnScreen}
           className={[
             'popover__panel',
             `popover__panel--${align}`,
