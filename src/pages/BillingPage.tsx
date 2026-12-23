@@ -17,6 +17,7 @@ import {
 import { Badge, Button, PageHeader, PanelError, PanelLoading } from '../components/ui'
 import { AiCreditsToday } from '../components/usage/AiCreditsToday'
 import { useAiCredits } from '../hooks/use-ai-credits'
+import { useFormatDate } from '../hooks/use-format-date'
 import { queryKeys } from '../lib/query-keys'
 
 /** How long the return page keeps asking for a confirmation (2 s apart). */
@@ -72,7 +73,8 @@ export default function BillingPage() {
   const rewarmChapa = useWarmConnection(CHAPA_CHECKOUT_ORIGIN)
 
   const planName = (name: PlanName): string => name[locale] || name.en
-  const date = (iso: string): string => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : `${locale}-ET`, { year: 'numeric', month: 'long', day: 'numeric' })
+  const formatDate = useFormatDate()
+  const date = (iso: string): string => formatDate(new Date(iso))
 
   // Back from Chapa: ask until the payment is confirmed (or give up quietly).
   useEffect(() => {

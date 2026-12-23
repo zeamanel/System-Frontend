@@ -5,8 +5,8 @@ import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { useTemplateDetail } from '../../hooks/use-templates'
 import { useStartTemplateDocument } from '../../hooks/use-start-template-document'
-import { LANGUAGES, type DocumentLanguage } from '../../lib/languages'
 import { ArrowRightIcon, StarIcon } from '../icons'
+import { templateTags } from './template-tags'
 import {
   Badge,
   Button,
@@ -30,7 +30,7 @@ export function TemplatePreviewDialog({
   favorited = false,
   onToggleFavorite,
 }: TemplatePreviewDialogProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { startTemplateDocument, isStarting } = useStartTemplateDocument()
   const templateQuery = useTemplateDetail(open && templateId ? templateId : '')
   const detail = templateQuery.data
@@ -41,7 +41,7 @@ export function TemplatePreviewDialog({
     await startTemplateDocument(detail)
   }
 
-  const langInfo = detail ? LANGUAGES[detail.language as DocumentLanguage] : undefined
+  const tags = detail ? templateTags(detail, locale, t) : undefined
 
   return (
     <Dialog
@@ -100,15 +100,9 @@ export function TemplatePreviewDialog({
               <Badge variant="neutral">
                 {t(`category.${detail.category}` as MessageKey)}
               </Badge>
-              <Badge variant="neutral">
-                {detail.documentTypeId.toUpperCase()}
-              </Badge>
-              <Badge variant="neutral">
-                {langInfo ? langInfo.nativeName : detail.language.toUpperCase()}
-              </Badge>
-              {detail.region ? (
-                <Badge variant="neutral">{detail.region}</Badge>
-              ) : null}
+              {tags?.documentType ? <Badge variant="neutral">{tags.documentType}</Badge> : null}
+              {tags ? <Badge variant="neutral">{tags.language}</Badge> : null}
+              {tags?.region ? <Badge variant="neutral">{tags.region}</Badge> : null}
               {detail.institution ? (
                 <Badge variant="neutral">{detail.institution}</Badge>
               ) : null}
@@ -117,7 +111,6 @@ export function TemplatePreviewDialog({
                   ? t('templates.statusBeta')
                   : t('templates.statusAvailable')}
               </Badge>
-              <Badge variant="neutral">v{detail.version}</Badge>
             </div>
           </div>
 

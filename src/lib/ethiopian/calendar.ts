@@ -52,6 +52,23 @@ const GREGORIAN_MONTHS_EN = [
   'December',
 ] as const
 
+/** The 13 Ethiopian months in Latin letters, for English text. */
+export const ETHIOPIAN_MONTHS_EN = [
+  'Meskerem',
+  'Tikimt',
+  'Hidar',
+  'Tahsas',
+  'Tir',
+  'Yekatit',
+  'Megabit',
+  'Miyazya',
+  'Ginbot',
+  'Sene',
+  'Hamle',
+  'Nehase',
+  'Pagumen',
+] as const
+
 /** Gregorian months as named in Afaan Oromoo. */
 const GREGORIAN_MONTHS_OM = [
   'Amajjii',

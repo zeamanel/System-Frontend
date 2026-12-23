@@ -44,6 +44,7 @@ import {
   MIN_FONT_SIZE_PT,
   MIN_MARGIN_MM,
 } from './types'
+import { formatDate } from '../datetime'
 import { newId } from './ids'
 import {
   escapePlainText,
@@ -1834,8 +1835,9 @@ function draftL10n(language: string): DraftL10n {
 }
 
 function localizedDate(language: string): string {
+  if (language === 'om') return formatDate(new Date(), 'om')
   // Arabic: Arabic month names with Western digits (as the documents use).
-  const locale = language === 'am' ? 'am-ET' : language === 'om' ? 'om-ET' : language === 'ar' ? 'ar-u-nu-latn' : 'en-US'
+  const locale = language === 'am' ? 'am-ET' : language === 'ar' ? 'ar-u-nu-latn' : 'en-US'
   return new Date().toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 

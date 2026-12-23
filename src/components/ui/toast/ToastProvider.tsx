@@ -1,7 +1,8 @@
 import '../Toast.css'
 
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { I18nContext } from '../../../i18n/context'
 import { AlertIcon, CheckIcon, InfoIcon, XIcon } from '../../icons'
 import {
   ToastContext,
@@ -68,6 +69,7 @@ function ToastCard({
   toast: ToastEntry
   onDismiss: (id: number) => void
 }) {
+  const i18n = useContext(I18nContext)
   return (
     <div className={['toast', `toast--${toast.variant}`].join(' ')} role="status">
       <span className="toast__icon">{VARIANT_ICONS[toast.variant]}</span>
@@ -76,7 +78,7 @@ function ToastCard({
         type="button"
         className="toast__close"
         onClick={() => onDismiss(toast.id)}
-        aria-label="Dismiss notification"
+        aria-label={i18n?.t('common.dismissNotification') ?? 'Dismiss notification'}
       >
         <XIcon size={14} />
       </button>
