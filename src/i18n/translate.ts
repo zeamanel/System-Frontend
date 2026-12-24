@@ -1,6 +1,7 @@
 import en from './en.json'
 import { isLocale, type Locale } from './locales'
 import type { MessageKey, MessageVars } from './types'
+import { withRetry } from '../lib/page-load'
 
 type Dictionary = Record<MessageKey, string>
 
@@ -30,7 +31,7 @@ export function loadLocale(locale: string): Promise<void> {
   if (loaded[resolved]) return Promise.resolve()
   let promise = pending.get(resolved)
   if (!promise) {
-    promise = loaders[resolved as Exclude<Locale, 'en'>]()
+    promise = withRetry(loaders[resolved as Exclude<Locale, 'en'>])
       .then((module) => {
         loaded[resolved] = module.default
         listeners.forEach((listener) => listener())

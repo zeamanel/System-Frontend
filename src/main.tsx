@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { detectInitialLocale, loadLocale } from './i18n'
 import { preloadFirebaseAuth } from './lib/firebase/client'
+import { reloadAfterLoadError, reloadPage } from './lib/page-load'
 import { loadPublicPage } from './public-pages'
 import { recordVisit } from './seo/record-visit'
 import { splitLocale } from './seo/site'
@@ -38,12 +39,16 @@ recordVisit()
 
 // The interface language is fetched before the first render (English is built in). A page already on
 // the screen stays there until its code and texts are here too, instead of giving way to "Loading…".
-void Promise.all([loadLocale(locale), reading ? loadPublicPage(path, locale) : undefined])
-  .catch(() => undefined)
-  .then(() => {
+void Promise.all([loadLocale(locale).catch(() => undefined), reading ? loadPublicPage(path, locale) : undefined]).then(
+  () => {
     createRoot(rootElement).render(
       <StrictMode>
         <App />
       </StrictMode>,
     )
-  })
+  },
+  (error: unknown) => {
+    // The page's code did not arrive: the page written at build time stays readable, and its links work.
+    if (!reloadAfterLoadError(error)) window.addEventListener('online', () => void reloadPage(error), { once: true })
+  },
+)

@@ -3,6 +3,7 @@ import './AppShell.css'
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n'
+import { ErrorBoundary } from '../errors/ErrorBoundary'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import { BottomNav } from './BottomNav'
@@ -60,7 +61,10 @@ export function AppShell() {
           rail={isEditorRoute}
         />
         <main id="main-content" className={['app-shell__main', isEditorRoute ? 'app-shell__main--editor' : null].filter(Boolean).join(' ')} tabIndex={-1}>
-          <Outlet />
+          {/* A page that fails leaves the menu in place, so people can go elsewhere. */}
+          <ErrorBoundary resetKey={location.pathname}>
+            <Outlet />
+          </ErrorBoundary>
           {isEditorRoute ? null : (
             <footer className="app-shell__footer">
               <AiNotice />

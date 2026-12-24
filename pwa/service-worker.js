@@ -17,11 +17,30 @@ const CACHE = PREFIX + BUILD
 const KEEP_VERSIONS = 2
 const NAVIGATION_TIMEOUT_MS = 4000
 
+/**
+ * A build file that is not on the server (an old version's, or a new one still
+ * spreading) is answered with the app's page. That must never be stored as the file.
+ */
+function isRealFile(request, response) {
+  if (!response.ok) return false
+  const isPage = (response.headers.get('content-type') || '').includes('text/html')
+  return !(isPage && new URL(request.url).pathname.startsWith('/assets/'))
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' }))))
+      .then((cache) =>
+        Promise.all(
+          PRECACHE.map(async (url) => {
+            const request = new Request(url, { cache: 'reload' })
+            const response = await fetch(request)
+            if (!isRealFile(request, response)) throw new Error(`not there yet: ${url}`)
+            await cache.put(request, response)
+          }),
+        ),
+      )
       .then(() => self.skipWaiting()),
   )
 })
@@ -74,7 +93,7 @@ async function storedFirst(request) {
   const stored = await caches.match(request, { ignoreVary: true })
   if (stored) return stored
   const response = await fetch(request)
-  if (response.ok && response.type === 'basic') {
+  if (isRealFile(request, response) && response.type === 'basic') {
     const cache = await caches.open(CACHE)
     await cache.put(request, response.clone())
   }

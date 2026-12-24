@@ -2,6 +2,7 @@ import './TelegramBridgeButton.css'
 
 import { Suspense, lazy, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { useInRouterContext, useNavigate } from 'react-router-dom'
+import { ErrorBoundary } from '../errors/ErrorBoundary'
 import { useI18n } from '../../i18n'
 import { useCreateDocument } from '../../hooks/use-documents'
 import {
@@ -348,9 +349,11 @@ function TelegramBridgeButtonInner({
                 {session.deepLink ? (
                   // On a computer: scan with the phone and Telegram opens the bot with this code.
                   <div className="telegram-bridge-qr" data-testid="telegram-bridge-qr">
-                    <Suspense fallback={<div className="telegram-bridge-qr__placeholder" aria-hidden="true" />}>
-                      <QrCode value={session.deepLink} label={t('telegram.qr.label', { bot: `@${session.botUsername}` })} size={152} />
-                    </Suspense>
+                    <ErrorBoundary fallback={<div className="telegram-bridge-qr__placeholder" aria-hidden="true" />}>
+                      <Suspense fallback={<div className="telegram-bridge-qr__placeholder" aria-hidden="true" />}>
+                        <QrCode value={session.deepLink} label={t('telegram.qr.label', { bot: `@${session.botUsername}` })} size={152} />
+                      </Suspense>
+                    </ErrorBoundary>
                     <p className="telegram-bridge-qr__caption">{t('telegram.qr.scanCode')}</p>
                   </div>
                 ) : null}

@@ -1,4 +1,5 @@
 import { createElement, type ComponentType, type FunctionComponent } from 'react'
+import { withRetry } from './page-load'
 
 /**
  * Content downloaded when a page needs it. `load` starts (or joins) the
@@ -18,7 +19,7 @@ export function onDemand<T>(fetchKey: (key: string) => Promise<T>): OnDemand<T> 
 
   const start = (key: string): Entry<T> => {
     const entry: Entry<T> = {
-      promise: fetchKey(key).then(
+      promise: withRetry(() => fetchKey(key)).then(
         (data) => {
           entry.value = { data }
           return data
