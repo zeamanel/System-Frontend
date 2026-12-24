@@ -1,8 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { ANSWERS, ANSWER_SLUGS, answerPath } from '../../content/answers'
+import { loadAnswers } from '../../content/answers/pages'
 import { I18nProvider, loadLocale } from '../../i18n'
 import { LOCALES } from '../../i18n/locales'
 import { PreferencesProvider } from '../../preferences'
@@ -18,6 +19,9 @@ const visitor: SessionContextValue = {
   signIn: () => Promise.reject(new Error()),
   signOut: () => Promise.resolve(),
 }
+
+// The page's texts arrive before it is drawn, as in main.tsx.
+beforeAll(() => Promise.all(LOCALES.map((locale) => loadAnswers(locale))))
 
 function show(page: ReactElement, path: string, locale: 'en' | 'am' | 'om' = 'en') {
   return render(

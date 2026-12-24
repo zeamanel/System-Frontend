@@ -1,12 +1,16 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { loadSamples } from '../content/samples/pages'
 import { I18nProvider, loadLocale } from '../i18n'
 import { PreferencesProvider } from '../preferences'
 import { SessionContext, type SessionContextValue } from '../session/context'
 import HomePage from './HomePage'
 
 const visitor: SessionContextValue = { state: { status: 'anonymous' }, user: null, isAdmin: false, signIn: () => Promise.reject(new Error()), signOut: () => Promise.resolve() }
+
+// The page's texts arrive before it is drawn, as in main.tsx.
+beforeAll(() => Promise.all((['en', 'am', 'om'] as const).map((locale) => loadSamples(locale))))
 
 function show(locale: 'en' | 'am' | 'om', path: string) {
   return render(

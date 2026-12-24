@@ -154,7 +154,8 @@ hr {
 
 /* ---------- Touch devices ----------
    16px form text stops iOS Safari from zooming into a field on focus;
-   small buttons grow to a comfortable tap size. Document text on the A4
+   buttons and fields grow to a comfortable tap size (40px or more; other
+   small controls do the same in their own files). Document text on the A4
    canvas is untouched (it is not a form control). */
 @media (pointer: coarse) {
   input:not([type='checkbox']):not([type='radio']):not([type='range']),
@@ -164,11 +165,11 @@ hr {
   }
 
   .btn--sm {
-    height: 36px;
+    height: 40px;
   }
 
   .btn--md {
-    height: 42px;
+    height: 44px;
   }
 }
 

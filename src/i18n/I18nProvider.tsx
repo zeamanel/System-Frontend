@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LANGUAGES, type LanguageCode } from '../lib/languages'
 import { I18nContext } from './context'
@@ -23,9 +23,10 @@ export function I18nProvider({ children, initialLocale }: { children: ReactNode;
 
   const setLocale = useCallback((next: Locale) => {
     // Switch once the messages are here (no flash of English); offline, switch anyway.
+    // A transition: the page stays while its texts in that language download.
     void loadLocale(next)
       .catch(() => undefined)
-      .then(() => setLocaleState(next))
+      .then(() => startTransition(() => setLocaleState(next)))
     try {
       globalThis.localStorage?.setItem(STORAGE_KEY, next)
       const raw = globalThis.localStorage?.getItem('docuA4.preferences')

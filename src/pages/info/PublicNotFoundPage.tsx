@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { AlertIcon } from '../../components/icons'
 import { EmptyState } from '../../components/ui'
-import { TEMPLATE_PAGES_PATH } from '../../content/templates/catalog'
+import { TEMPLATE_PAGES_PATH } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import { localizedPath } from '../../seo/site'
 import { InfoLayout } from './InfoLayout'

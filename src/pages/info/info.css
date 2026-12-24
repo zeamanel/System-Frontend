@@ -433,7 +433,17 @@
   .info__tabs {
     order: 3;
     flex: 1 0 100%;
-    margin-right: 0;
+    gap: 0;
+    /* The first word lines up with the logo. */
+    margin: 0 calc(-1 * var(--space-2));
+  }
+
+  .info__tab {
+    padding-inline: var(--space-2);
+  }
+
+  .info__tab--wide-only {
+    display: none;
   }
 
   .info__actions {
@@ -467,4 +477,27 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .info__tab {
+    padding-block: 11px;
+  }
+
+  .info-toc summary {
+    padding-block: 10px;
+  }
+
+  .info-toc li a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .info__footer-nav {
+    row-gap: 0;
+  }
+
+  .info__footer-nav a {
+    padding: 10px 0;
+  }
 }

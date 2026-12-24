@@ -114,3 +114,15 @@
   font-weight: 500;
   color: var(--color-text-secondary);
 }
+
+@media (pointer: coarse) {
+  .calc__check {
+    min-height: 40px;
+  }
+
+  .calc-related a,
+  .calc-cards p > a:only-child {
+    display: inline-block;
+    padding: 9px 0;
+  }
+}

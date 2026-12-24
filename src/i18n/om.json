@@ -1151,7 +1151,7 @@
   "settings.occupation": "Hojii keessan",
   "settings.occupationHelp": "Fakkeenyawwan baay’ee isin barbaachisan dursee agarsiisuuf fayyada.",
   "settings.occupationNone": "Hin filatamne",
-  "info.nav.label": "Gargaarsa fi odeeffannoo seeraa",
+  "info.nav.label": "Baafata ijoo",
   "info.nav.about": "Waa’ee keenya",
   "info.nav.faq": "Gaaffilee",
   "info.nav.terms": "Haalawwan Tajaajilaa",
@@ -2206,5 +2206,10 @@
   "publicTemplates.none": "Fakkeenyi “{query}” waliin wal-fakkaatu hin jiru. Jecha biraa yaalaa, yookaan ramaddiiwwan ilaalaa.",
   "publicTemplates.categories": "Ramaddiiwwan",
   "publicTemplates.showAll": "Hunda isaanii {count} agarsiisi",
-  "publicTemplates.found": "Fakkeenyota {count} kan {total}"
+  "publicTemplates.found": "Fakkeenyota {count} kan {total}",
+  "samples.enlarge": "Guddisii ilaali",
+  "samples.dialogTitle": "Agarsiisa galmee",
+  "samples.title": "Galmeen xumurame maal fakkaata",
+  "samples.note": "Kun agarsiisa; maqaa fi lakkoofsonni isaa kan dhugaa miti. Galmeen kee deebii kee irraa qophaa’a.",
+  "home.samples.title": "Waan argattu ilaali"
 }

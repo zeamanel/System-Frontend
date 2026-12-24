@@ -135,3 +135,11 @@
   width: 100%;
 }
 
+@media (pointer: coarse) {
+  .template-card__favorite {
+    top: 2px;
+    right: 2px;
+    width: 40px;
+    height: 40px;
+  }
+}

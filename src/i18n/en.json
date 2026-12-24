@@ -1151,7 +1151,7 @@
   "settings.occupation": "What you do",
   "settings.occupationHelp": "Used to show the templates you are most likely to need first.",
   "settings.occupationNone": "Not set",
-  "info.nav.label": "Help and legal",
+  "info.nav.label": "Main menu",
   "info.nav.about": "About",
   "info.nav.faq": "FAQs",
   "info.nav.terms": "Terms of Service",
@@ -2206,5 +2206,10 @@
   "publicTemplates.none": "No template matches “{query}”. Try another word, or browse the categories.",
   "publicTemplates.categories": "Categories",
   "publicTemplates.showAll": "Show all {count}",
-  "publicTemplates.found": "{count} of {total} templates"
+  "publicTemplates.found": "{count} of {total} templates",
+  "samples.enlarge": "View larger",
+  "samples.dialogTitle": "Sample document",
+  "samples.title": "What the finished document looks like",
+  "samples.note": "A sample with made-up names and numbers. Yours is written from your own answers.",
+  "home.samples.title": "See what you get"
 }

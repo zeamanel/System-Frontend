@@ -64,7 +64,8 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('streamed generation', () => {
+// The steps wait for the real status polling (up to 3 s each), so a test may take longer than the default 5 s.
+describe('streamed generation', { timeout: 15_000 }, () => {
   it('shows each finished paragraph on the locked page, the old text dimmed, then adopts the result in one step', async () => {
     await renderEditor()
     const oldText = pageText()

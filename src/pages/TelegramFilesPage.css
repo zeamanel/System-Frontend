@@ -286,3 +286,14 @@
     display: none;
   }
 }
+
+@media (pointer: coarse) {
+  .telegram-files-page__help-link {
+    min-height: 40px;
+  }
+
+  .telegram-file-card__remove {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}

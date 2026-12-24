@@ -3,13 +3,20 @@ import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import { productionDataSettings } from './build-settings'
+import { ANSWER_TEMPLATES } from './src/content/answers/catalog'
+import { CALCULATORS } from './src/content/calculators/catalog'
+import { HOME_SAMPLES } from './src/content/samples/types'
+import { isTemplateDetail, templateModules } from './template-modules'
 
 const APP_VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
 
+/** Templates that pages other than the template pages link to by name. */
+const LINKED_TEMPLATES = [...HOME_SAMPLES, ...Object.values(ANSWER_TEMPLATES).flat(), ...CALCULATORS.flatMap((calculator) => calculator.related)]
+
 /**
  * Writes /sw.js (from pwa/service-worker.js) with this build's code files to
- * store on install, so the app opens with no connection. Other fonts and images
- * are left out (stored when first used) to keep the first visit light.
+ * store on install, so the app opens with no connection. Other fonts and images,
+ * and the texts of the public template pages, are left out (stored when first used).
  */
 function serviceWorker(): Plugin {
   return {
@@ -17,7 +24,9 @@ function serviceWorker(): Plugin {
     // The app build only (not the build-time page renderer).
     apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     generateBundle(_options, bundle) {
-      const code = Object.keys(bundle).filter((file) => /\.(js|css)$/.test(file) && !file.endsWith('.map'))
+      const code = Object.values(bundle)
+        .filter((file) => /\.(js|css)$/.test(file.fileName) && !(file.type === 'chunk' && file.moduleIds.length > 0 && file.moduleIds.every(isTemplateDetail)))
+        .map((file) => file.fileName)
       // The default Amharic faces (about 270 KB together), so Amharic reads right offline from the start.
       const ethiopic = Object.keys(bundle).filter((file) => /noto-(sans|serif)-ethiopic-ethiopic-\d+-normal-[^/]+\.woff2$/.test(file))
       const precache = ['/index.html', '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', ...[...code, ...ethiopic].map((file) => `/${file}`)]
@@ -38,7 +47,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   }
 
   return {
-    plugins: [react(), serviceWorker()],
+    plugins: [react(), templateModules(LINKED_TEMPLATES), serviceWorker()],
     // Shown on the Settings page, so support can tell which version a user has.
     define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
     build: {

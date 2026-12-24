@@ -7,6 +7,10 @@ import catalog from './catalog.json'
  * from the backend's built-in templates (system-backend: npm run export:catalog);
  * templates made only in the admin Template Factory appear in the app, not here,
  * until the catalogue is exported again.
+ *
+ * All of it, in three languages: for building the pages and for tests. Pages in
+ * the browser use ./names and ./pages, which download only what is shown
+ * (template-modules.ts).
  */
 
 export interface PublicTemplate {
@@ -23,12 +27,10 @@ export interface PublicTemplate {
   pageCount: number | null
 }
 
-export const TEMPLATE_PAGES_PATH = '/document-templates'
-
 export const PUBLIC_TEMPLATES: readonly PublicTemplate[] = catalog.templates as PublicTemplate[]
 export const TEMPLATE_CATEGORIES: readonly string[] = [...catalog.categories].sort((a, b) => a.sortOrder - b.sortOrder).map((c) => c.slug)
 
-export const templatePath = (slug: string): string => `${TEMPLATE_PAGES_PATH}/${slug}`
+export { TEMPLATE_PAGES_PATH, templatePath } from './paths'
 
 export function findPublicTemplate(slug: string | undefined): PublicTemplate | null {
   return PUBLIC_TEMPLATES.find((template) => template.slug === slug) ?? null

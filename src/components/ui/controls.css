@@ -88,3 +88,10 @@
   color: var(--color-text-tertiary);
   pointer-events: none;
 }
+
+@media (pointer: coarse) {
+  .input,
+  .select__control {
+    height: 44px;
+  }
+}

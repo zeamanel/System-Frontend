@@ -14,3 +14,16 @@
   font-weight: var(--weight-semibold);
   letter-spacing: -0.02em;
 }
+
+/* Fingers: the area above and below takes the tap too. */
+@media (pointer: coarse) {
+  .logo {
+    position: relative;
+  }
+
+  .logo::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+}

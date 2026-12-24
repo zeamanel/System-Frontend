@@ -1,0 +1,174 @@
+/* Sample documents on the public pages: an A4 page drawn in units of its own width (1cqw = 2.1mm),
+   so a small page and a large one break their lines in the same places. */
+
+.sample__frame {
+  position: relative;
+}
+
+.sample-sheet {
+  container-type: inline-size;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-doc);
+}
+
+.sample-sheet__page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3cqw;
+  box-sizing: border-box;
+  aspect-ratio: 210 / 297;
+  padding: 7cqw 9cqw;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 1.85cqw; /* 11pt on A4 */
+  line-height: 1.5;
+  text-align: left;
+}
+
+.sample-sheet p,
+.sample-sheet dl,
+.sample-sheet dd {
+  margin: 0;
+}
+
+.sample-sheet__letterhead {
+  padding-bottom: 1.4cqw;
+  border-bottom: max(1px, 0.2cqw) solid currentColor;
+  text-align: center;
+}
+
+.sample-sheet__letterhead p:first-child {
+  font-size: 1.35em;
+  font-weight: var(--weight-semibold);
+}
+
+.sample-sheet__meta {
+  text-align: right;
+}
+
+.sample-sheet__to {
+  font-weight: var(--weight-semibold);
+}
+
+.sample-sheet p.sample-sheet__title {
+  margin: 1cqw 0;
+  font-size: 1.3em;
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.sample-sheet p.sample-sheet__heading {
+  margin-top: 0.7cqw;
+  font-weight: var(--weight-semibold);
+}
+
+.sample-sheet__list {
+  margin: 0;
+  padding-left: 1.6em;
+  list-style: disc;
+}
+
+.sample-sheet__facts > div {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 1em;
+}
+
+.sample-sheet__facts dt {
+  color: var(--color-text-secondary);
+}
+
+.sample-sheet__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sample-sheet__table th,
+.sample-sheet__table td {
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.sample-sheet__table th {
+  background: var(--color-surface-subtle, var(--color-app-bg));
+  font-weight: var(--weight-semibold);
+}
+
+.sample-sheet__table--numeric :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+.sample-sheet__total {
+  font-weight: var(--weight-semibold);
+}
+
+.sample-sheet__signatures {
+  display: flex;
+  gap: 5cqw;
+  margin-top: 6cqw;
+}
+
+.sample-sheet__signature {
+  flex: 0 1 45%;
+  padding-top: 0.6cqw;
+  border-top: 1px solid currentColor;
+}
+
+.sample-sheet__signature p:last-child {
+  color: var(--color-text-secondary);
+}
+
+/* The whole page opens the larger view; the label sits in its corner. */
+.sample__open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-3);
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.sample__open-label {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.sample__open:hover .sample__open-label {
+  border-color: var(--color-text-secondary);
+}
+
+.sample__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+}
+
+/* On a phone the larger view is for reading: text at a normal size, not a small A4 page. */
+@media (max-width: 640px) {
+  .sample__large .sample-sheet__page {
+    gap: var(--space-3);
+    aspect-ratio: auto;
+    padding: var(--space-4);
+    font-size: 0.875rem;
+  }
+
+  .sample__large .sample-sheet__signatures {
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-4);
+    margin-top: var(--space-10);
+  }
+
+  .sample__large .sample-sheet__signature {
+    flex-basis: 100%;
+  }
+}
