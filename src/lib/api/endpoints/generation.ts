@@ -11,7 +11,7 @@ import type { AssistantNotes } from '../../assistant/types'
  */
 
 export interface CreateGenerationApiInput {
-  /** Backend field name for the guided-flow `documentType`. */
+  /** Backend field name for `documentType`. */
   templateId: string
   language: string
   answers: Record<string, string>

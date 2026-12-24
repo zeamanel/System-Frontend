@@ -46,6 +46,17 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Room between a section's name and what is in it. Cards that space their own parts (gap) do without. */
+.card__title + .card__body,
+.card__title-row + .card__body {
+  margin-top: var(--space-3);
+}
+
+:is(.settings-card, .login-card) > .card__title + .card__body,
+:is(.settings-card, .login-card) > .card__title-row + .card__body {
+  margin-top: 0;
+}
+
 .card__body {
   color: var(--color-text-secondary);
   font-size: var(--text-md);

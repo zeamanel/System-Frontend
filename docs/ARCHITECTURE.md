@@ -50,7 +50,7 @@ src/
     templates/          # TemplateCard + icon mapping
     documents/          # DocumentListItem
     create-document/    # CreateDocumentDialog (template picker)
-    guided-flow/        # Guided creation flow stepper, questions, review, polling
+    questions/          # A template question's label and choices (editor side panel)
   pages/                # route-level screens (+ pages.css)
   test/setup.ts         # Vitest setup (jest-dom, cleanup)
 docs/                   # architecture & deployment notes

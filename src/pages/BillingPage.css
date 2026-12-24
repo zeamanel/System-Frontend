@@ -1,12 +1,16 @@
+/* The parts of the page are spaced here, not by margins of their own. */
+.page.billing-page {
+  gap: var(--space-6);
+}
+
 .billing-section-title {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-3);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
 }
 
 .billing-current {
-  margin-bottom: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
@@ -20,7 +24,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
 }
 
 .billing-plan {
@@ -61,13 +64,14 @@
 }
 
 .billing-note {
-  margin: var(--space-2) 0 var(--space-4);
+  /* Belongs to the plans above it. */
+  margin: calc(-1 * var(--space-3)) 0 0;
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
 }
 
 .billing-error {
-  margin: var(--space-2) 0;
+  margin: 0;
   color: var(--color-error);
 }
 
@@ -76,7 +80,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
@@ -131,11 +134,12 @@
 }
 
 .billing-soon {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-md);
   color: var(--color-text);
-  background-color: var(--color-info-bg);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
 

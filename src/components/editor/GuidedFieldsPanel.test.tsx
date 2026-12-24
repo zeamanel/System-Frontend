@@ -6,6 +6,7 @@ import { I18nProvider } from '../../i18n'
 import { ToastProvider } from '../ui'
 import * as telegramApi from '../../lib/api/endpoints/telegram-bridge'
 import * as fieldFillClient from '../../lib/field-fill/client'
+import { saveReusableAnswers } from '../../lib/saved-answers/party-memory'
 import {
   GuidedFieldsPanel,
   ADDITIONAL_INSTRUCTIONS_FIELD_ID,
@@ -167,6 +168,32 @@ describe('GuidedFieldsPanel Independent Scroll Locking & Layout', () => {
     ])
     fireEvent.change(select, { target: { value: 'evaluation_feedback' } })
     expect(props.onAnswerChange).toHaveBeenCalledWith('letter_mode', 'evaluation_feedback')
+  })
+
+  it('offers the legal wording of a date and an amount typed in a field', () => {
+    const { props } = renderPanel({
+      template: {
+        ...mockTemplate,
+        questions: [
+          { id: 'dates', label: 'From which date to which date?', required: true },
+          { id: 'rent', label: 'Monthly rent amount?', required: false },
+        ],
+      },
+      answers: { dates: '16/10/26', rent: '150000' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /16 October 2026/i }))
+    expect(props.onAnswerChange).toHaveBeenCalledWith('dates', '16 October 2026')
+    fireEvent.click(screen.getByRole('button', { name: /ETB 150,000/i }))
+    expect(props.onAnswerChange).toHaveBeenCalledWith('rent', 'ETB 150,000 (One Hundred Fifty Thousand Birr)')
+  })
+
+  it('offers party details used before as one tap', () => {
+    saveReusableAnswers({ 'employer-name': 'Sunshine PLC' })
+    const { props } = renderPanel({
+      template: { ...mockTemplate, questions: [{ id: 'employer-name', label: 'Employer name?', required: true }] },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /recent: sunshine plc/i }))
+    expect(props.onAnswerChange).toHaveBeenCalledWith('employer-name', 'Sunshine PLC')
   })
 
   it('shows a file_upload question as an upload control, not a text box', () => {
