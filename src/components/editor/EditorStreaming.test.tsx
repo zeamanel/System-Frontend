@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../../i18n'
 import { ToastProvider } from '../ui'
 import { getRepositories } from '../../lib/repositories'
+import { rememberGeneration, runningGeneration } from '../../lib/generation/running'
+import { ApiError } from '../../lib/api'
 import type { DocumentDetailRecord } from '../../lib/repositories'
 import type { GenerationRequest } from '../../types/api'
 import { EditorWorkspace } from './EditorWorkspace'
@@ -134,5 +136,48 @@ describe('streamed generation', { timeout: 15_000 }, () => {
     await waitFor(() => expect(screen.queryByTestId('canvas-locked')).not.toBeInTheDocument(), { timeout: 3000 })
     expect(pageText()).not.toContain('Half a draft.')
     expect(pageText()).toBe(oldText)
+  })
+})
+
+describe('coming back to a document the AI is writing', { timeout: 15_000 }, () => {
+  it('remembers the job when the user leaves, and forgets it once the result is on the page', async () => {
+    await renderEditor()
+    await startGeneration()
+    expect(runningGeneration('doc-fixture-1')).toBe('job-stream')
+
+    job = { id: 'job-stream', status: 'completed', documentId: 'doc-fixture-1', content: FINAL }
+    await waitFor(() => expect(pageText()).toContain('New third clause.'), { timeout: 3000 })
+    await waitFor(() => expect(runningGeneration('doc-fixture-1')).toBeNull())
+  })
+
+  it('shows the writing where it is, then the finished text', async () => {
+    rememberGeneration('doc-fixture-1', 'job-stream')
+    job = { id: 'job-stream', status: 'processing', partialContent: blocks('New first clause.') }
+    await renderEditor()
+    expect(screen.getByTestId('canvas-locked')).toBeInTheDocument()
+    await waitFor(() => expect(pageText()).toContain('New first clause.'), { timeout: 3000 })
+
+    job = { id: 'job-stream', status: 'completed', documentId: 'doc-fixture-1', content: FINAL }
+    await waitFor(() => expect(screen.queryByTestId('canvas-locked')).not.toBeInTheDocument(), { timeout: 3000 })
+    expect(pageText()).toContain('New third clause.')
+    expect(runningGeneration('doc-fixture-1')).toBeNull()
+  })
+
+  it('shows the text that was finished while the user was away', async () => {
+    rememberGeneration('doc-fixture-1', 'job-stream')
+    job = { id: 'job-stream', status: 'completed', documentId: 'doc-fixture-1', content: FINAL }
+    await renderEditor()
+    await waitFor(() => expect(pageText()).toContain('New third clause.'), { timeout: 3000 })
+    await waitFor(() => expect(screen.queryByTestId('canvas-locked')).not.toBeInTheDocument())
+    expect(runningGeneration('doc-fixture-1')).toBeNull()
+  })
+
+  it('leaves the document as it was when the writing failed or the job is unknown', async () => {
+    rememberGeneration('doc-fixture-1', 'job-stream')
+    vi.mocked(repos.generation.getRequest).mockRejectedValue(new ApiError(404, 'Not found'))
+    await renderEditor()
+    await waitFor(() => expect(screen.queryByTestId('canvas-locked')).not.toBeInTheDocument(), { timeout: 3000 })
+    expect(pageText()).toContain('RESIDENTIAL LEASE AGREEMENT')
+    await waitFor(() => expect(runningGeneration('doc-fixture-1')).toBeNull())
   })
 })

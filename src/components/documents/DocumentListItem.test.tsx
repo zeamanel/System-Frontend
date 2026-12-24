@@ -1,9 +1,12 @@
-import { describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { I18nProvider } from '../../i18n'
 import { DocumentListItem } from './DocumentListItem'
+import { forgetGeneration, rememberGeneration } from '../../lib/generation/running'
+import { getRepositories } from '../../lib/repositories'
 import type { DocumentRecord } from '../../lib/repositories'
 
 const mockDoc: DocumentRecord = {
@@ -81,5 +84,34 @@ describe('DocumentListItem (UX-01 Duplicate & Delete Actions)', () => {
 
     expect(onDelete).toHaveBeenCalledTimes(1)
     expect(onDelete).toHaveBeenCalledWith(mockDoc.id)
+  })
+})
+
+describe('DocumentListItem while the AI writes', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    window.localStorage.clear()
+  })
+
+  it('says "Generating" until the writing has finished', async () => {
+    const getRequest = vi.spyOn(getRepositories().generation, 'getRequest').mockResolvedValue({ id: 'job-1', status: 'processing' })
+    rememberGeneration(mockDoc.id, 'job-1')
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter>
+          <I18nProvider>
+            <DocumentListItem document={mockDoc} />
+          </I18nProvider>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+    expect(await screen.findByText('Generating')).toBeInTheDocument()
+
+    getRequest.mockResolvedValue({ id: 'job-1', status: 'completed', documentId: mockDoc.id })
+    expect(await screen.findByText('Ready', undefined, { timeout: 3000 })).toBeInTheDocument()
+
+    // Another document's job, or an older one of this document, changes nothing.
+    act(() => forgetGeneration(mockDoc.id, 'job-0'))
+    expect(screen.getByText('Ready')).toBeInTheDocument()
   })
 })

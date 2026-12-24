@@ -1,9 +1,12 @@
 import './DocumentListItem.css'
 
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import type { MessageKey } from '../../i18n'
 import { useI18n } from '../../i18n'
+import { useGenerationJob } from '../../hooks/use-generation'
 import { formatRelativeTime } from '../../lib/datetime'
+import { runningGeneration, subscribeToGenerations } from '../../lib/generation/running'
 import type { DocumentRecord } from '../../lib/repositories'
 import { CopyIcon, DocumentIcon, TrashIcon, UsersIcon } from '../icons'
 import { Badge } from '../ui'
@@ -19,6 +22,17 @@ const STATUS_BADGE: Record<
   error: { variant: 'error', labelKey: 'documents.status.error' },
 }
 
+function StatusBadge({ status }: { status: DocumentRecord['status'] }) {
+  const { t } = useI18n()
+  return <Badge variant={STATUS_BADGE[status].variant}>{t(STATUS_BADGE[status].labelKey)}</Badge>
+}
+
+/** The AI was asked to write this document: "Generating" until it has finished. */
+function GenerationBadge({ requestId, status }: { requestId: string; status: DocumentRecord['status'] }) {
+  const job = useGenerationJob(requestId).data?.status
+  return <StatusBadge status={job === 'pending' || job === 'processing' ? 'generating' : status} />
+}
+
 export interface DocumentListItemProps {
   document: DocumentRecord
   onDuplicate?: (id: string) => void
@@ -32,7 +46,7 @@ export interface DocumentListItemProps {
 /** Clickable document row: navigates to the document (editor route). */
 export function DocumentListItem({ document, onDuplicate, onDelete, onToggleShare, onUse }: DocumentListItemProps) {
   const { t, locale } = useI18n()
-  const status = STATUS_BADGE[document.status]
+  const generation = useSyncExternalStore(subscribeToGenerations, () => runningGeneration(document.id))
   // A colleague's shared document: open and copy only.
   const viewOnly = document.access === 'view'
   const canDelete = onDelete && !viewOnly
@@ -61,7 +75,11 @@ export function DocumentListItem({ document, onDuplicate, onDelete, onToggleShar
         {document.isTemplate ? <Badge variant="neutral">{t('documents.templateBadge')}</Badge> : null}
         {document.shared && !viewOnly ? <Badge variant="info">{t('documents.sharedBadge')}</Badge> : null}
         {viewOnly ? <Badge variant="neutral">{t('documents.viewOnlyBadge')}</Badge> : null}
-        {document.isTemplate ? null : <Badge variant={status.variant}>{t(status.labelKey)}</Badge>}
+        {document.isTemplate ? null : generation ? (
+          <GenerationBadge requestId={generation} status={document.status} />
+        ) : (
+          <StatusBadge status={document.status} />
+        )}
       </Link>
       {(onDuplicate || canDelete || canShare || onUse) && (
         <div className="document-item__actions">

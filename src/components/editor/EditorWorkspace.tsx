@@ -66,6 +66,7 @@ import { insertPlainText } from '../../lib/editor/commands'
 import { probeEthiopicSupport } from '../../lib/editor/fonts'
 import { triggerPrint } from '../../lib/editor/a4'
 import { downloadExport, ExportDownloadError, exportDownloadUrl, exportFileName } from '../../lib/export/download'
+import { forgetGeneration, rememberGeneration, runningGeneration } from '../../lib/generation/running'
 import { saveReusableAnswers } from '../../lib/saved-answers/party-memory'
 import { newId } from '../../lib/editor/ids'
 import type { Block, DocumentModel, ImageBlock, ParagraphSpacing, TextAlign } from '../../lib/editor/types'
@@ -367,7 +368,9 @@ export function EditorWorkspace({
 
   // ---- generation (initial + in-place regeneration) ----
   const createJob = useCreateGenerationRequest()
-  const [genRequestId, setGenRequestId] = useState<string | null>(null)
+  // Left while the AI was writing: pick the job up again (this component is new for each document).
+  const [resumedRequestId] = useState(() => runningGeneration(doc.id))
+  const [genRequestId, setGenRequestId] = useState<string | null>(resumedRequestId)
   // One idempotency key per confirmed regeneration action; minted fresh for
   // the next action once this one is submitted.
   const regenKeyRef = useRef<string | null>(null)
@@ -375,14 +378,19 @@ export function EditorWorkspace({
   const jobData = job.data ?? null
   const generationPending =
     createJob.isPending ||
+    // Asking how a resumed job is doing: locked until known (not while offline).
+    (genRequestId !== null && job.isLoading) ||
     (jobData !== null && jobData.status !== 'completed' && jobData.status !== 'failed')
   // While the AI writes, the page shows the paragraphs finished so far (then, when
   // regenerating, the old text they replace, dimmed). The preview stays up until the
   // finished document is adopted, so the old text never flashes back in between.
-  const [streamAdopted, setStreamAdopted] = useState(true)
+  const [streamAdopted, setStreamAdopted] = useState(resumedRequestId === null)
   const lastStreamRef = useRef<string | undefined>(undefined)
   const streamingNow = jobData !== null && (jobData.status === 'pending' || jobData.status === 'processing')
   if (streamingNow && jobData.partialContent) lastStreamRef.current = jobData.partialContent
+  /** A resumed job was seen writing here (rather than finished while the user was away). */
+  const seenWritingRef = useRef(false)
+  if (streamingNow) seenWritingRef.current = true
   const streamSource = streamingNow
     ? jobData.partialContent
     : jobData?.status === 'completed' && !streamAdopted
@@ -1030,6 +1038,7 @@ export function EditorWorkspace({
           idempotencyKey: (regenKeyRef.current ??= generateKey()),
         })
         regenKeyRef.current = null
+        rememberGeneration(doc.id, response.id)
         lastStreamRef.current = undefined
         setStreamAdopted(false)
         setGenRequestId(response.id)
@@ -1051,6 +1060,12 @@ export function EditorWorkspace({
       if (generationComplete) setStreamAdopted(true)
       return
     }
+    // Finished while the user was away, and this page holds edits not saved yet: keep them.
+    // Saving them says the document has changed, and the user chooses.
+    if (genRequestId === resumedRequestId && !seenWritingRef.current && editor.status !== 'idle' && editor.status !== 'saved') {
+      setStreamAdopted(true)
+      return
+    }
     let cancelled = false
     void (async () => {
       const fresh = await refresh().catch(() => null)
@@ -1069,6 +1084,16 @@ export function EditorWorkspace({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [generationComplete])
+
+  // The result or the failure is on this page now: nothing to pick up next time. A job the server
+  // does not know (another account on this device) is forgotten too.
+  const generationSettled =
+    (generationComplete && streamAdopted) ||
+    jobData?.status === 'failed' ||
+    (job.error instanceof ApiError && job.error.status === 404)
+  useEffect(() => {
+    if (generationSettled && genRequestId) forgetGeneration(doc.id, genRequestId)
+  }, [doc.id, genRequestId, generationSettled])
 
   const [telegramMedia, setTelegramMedia] = useState<{
     url: string

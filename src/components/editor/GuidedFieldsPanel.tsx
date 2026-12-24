@@ -1,5 +1,5 @@
 import './GuidedFieldsPanel.css'
-import { QuestionLabel } from '../guided-flow/QuestionLabel'
+import { QuestionLabel } from '../questions/QuestionLabel'
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useI18n } from '../../i18n'
@@ -19,8 +19,8 @@ import { organizationSuggestionsForField } from '../../lib/organization/autofill
 import type { TemplateDetail, TemplateQuestion } from '../../lib/repositories'
 import type { OutlineEntry } from '../../lib/editor/model'
 import { Badge, Button, Input, Select, Spinner, Textarea } from '../ui'
-import { QuestionSelect } from '../guided-flow/QuestionSelect'
-import { isSelectQuestion } from '../guided-flow/select-question'
+import { QuestionSelect } from '../questions/QuestionSelect'
+import { isSelectQuestion } from '../questions/select-question'
 import { AlertIcon, PaperclipIcon, SparkIcon } from '../icons'
 import { AiNotice } from '../layout/AiNotice'
 import { FieldFileFillDialog } from './FieldFileFillDialog'
