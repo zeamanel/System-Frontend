@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { detectInitialLocale, loadLocale } from './i18n'
 import { preloadFirebaseAuth } from './lib/firebase/client'
+import { loadPublicPage } from './public-pages'
 import { recordVisit } from './seo/record-visit'
+import { splitLocale } from './seo/site'
+import { probablySignedIn } from './session/signed-in-hint'
 import './styles/tokens.css'
 import './styles/fonts.css'
 // Default Amharic faces (OFL): files download only when Ethiopic text needs them.
@@ -18,21 +21,24 @@ if (!rootElement) {
   throw new Error('Root element #root was not found in index.html.')
 }
 
-// Built app only: a service worker keeps the app's files, so it opens with no connection.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined)
-  })
-}
+const locale = detectInitialLocale()
+const { path } = splitLocale(window.location.pathname)
+/** A visitor reading a page written at build time: it is already on the screen. */
+const reading = rootElement.hasChildNodes() && !probablySignedIn()
 
-// Sign-in (Firebase) downloads alongside the page instead of inside the first file.
-preloadFirebaseAuth()
+// Sign-in (Firebase) and the app's frame download alongside the page instead of one after the other.
+// A visitor who is reading does not wait for them; sign-in starts once the page is ready.
+if (!reading) {
+  preloadFirebaseAuth()
+  if (probablySignedIn() || path === '/login') void import('./components/layout/AppFrame').catch(() => undefined)
+}
 
 // Counts this arrival once, with no identifier of any kind (seo/record-visit.ts).
 recordVisit()
 
-// The interface language is fetched before the first render (English is built in).
-void loadLocale(detectInitialLocale())
+// The interface language is fetched before the first render (English is built in). A page already on
+// the screen stays there until its code and texts are here too, instead of giving way to "Loading…".
+void Promise.all([loadLocale(locale), reading ? loadPublicPage(path, locale) : undefined])
   .catch(() => undefined)
   .then(() => {
     createRoot(rootElement).render(

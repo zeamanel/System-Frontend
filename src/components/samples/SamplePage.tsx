@@ -1,7 +1,7 @@
 import './samples.css'
 
 import { useState } from 'react'
-import type { SampleBlock, SampleDocument } from '../../content/samples'
+import type { SampleBlock, SampleDocument } from '../../content/samples/types'
 import { useI18n } from '../../i18n'
 import { Dialog } from '../ui'
 

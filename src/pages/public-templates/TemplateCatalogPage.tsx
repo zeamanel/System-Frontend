@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SearchInput } from '../../components/ui'
 import { env } from '../../config/env'
-import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath, templatesByCategory } from '../../content/templates/catalog'
+import { useTemplateList } from '../../content/templates/pages'
+import { TEMPLATE_PAGES_PATH, templatePath } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { createSearchMatcher } from '../../lib/search/text'
@@ -21,7 +22,7 @@ export default function TemplateCatalogPage() {
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
   const matches = useMemo(() => createSearchMatcher(query), [query])
-  const allGroups = useMemo(() => templatesByCategory(), [])
+  const allGroups = useTemplateList(locale)
   // Titles in every language: an English word finds the template on the Amharic page too.
   const groups = useMemo(
     () =>
@@ -29,14 +30,15 @@ export default function TemplateCatalogPage() {
         ? allGroups
             .map((group) => ({
               ...group,
-              templates: group.templates.filter((template) => matches(...Object.values(template.title), template.description[locale])),
+              templates: group.templates.filter((template) => matches(...Object.values(template.title), template.description)),
             }))
             .filter((group) => group.templates.length > 0)
         : allGroups,
-    [allGroups, matches, locale],
+    [allGroups, matches],
   )
   const found = groups.reduce((sum, group) => sum + group.templates.length, 0)
-  const count = PUBLIC_TEMPLATES.length
+  const templates = allGroups.flatMap((group) => group.templates)
+  const count = templates.length
 
   const jsonLd = [
     {
@@ -45,7 +47,7 @@ export default function TemplateCatalogPage() {
       name: t('publicTemplates.title'),
       inLanguage: locale,
       url: absoluteUrl(localizedPath(TEMPLATE_PAGES_PATH, locale)),
-      hasPart: PUBLIC_TEMPLATES.map((template) => ({
+      hasPart: templates.map((template) => ({
         '@type': 'WebPage',
         name: template.title[locale],
         url: absoluteUrl(localizedPath(templatePath(template.slug), locale)),
@@ -98,7 +100,7 @@ export default function TemplateCatalogPage() {
                   <li key={template.slug}>
                     <Link className="ptpl-card" to={localizedPath(templatePath(template.slug), locale)}>
                       <span className="ptpl-card__title">{template.title[locale]}</span>
-                      <span className="ptpl-card__text">{template.description[locale]}</span>
+                      <span className="ptpl-card__text">{template.description}</span>
                     </Link>
                   </li>
                 ))}

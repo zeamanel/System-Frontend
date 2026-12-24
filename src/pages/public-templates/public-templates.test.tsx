@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { findPublicTemplate, PUBLIC_TEMPLATES, relatedTemplates, templatesByCategory } from '../../content/templates/catalog'
+import { loadSamples } from '../../content/samples/pages'
+import { loadTemplate, loadTemplateList } from '../../content/templates/pages'
 import { I18nProvider, loadLocale } from '../../i18n'
 import { safeNext } from '../../lib/auth/next'
 import { PreferencesProvider } from '../../preferences'
@@ -16,6 +18,11 @@ const session = (signedIn: boolean): SessionContextValue => ({
   signIn: () => Promise.reject(new Error()),
   signOut: () => Promise.resolve(),
 })
+
+// The page's texts arrive before it is drawn, as in main.tsx.
+beforeAll(() =>
+  Promise.all((['en', 'am', 'om'] as const).flatMap((locale) => [loadTemplateList(locale), loadTemplate('loan-agreement', locale), loadSamples(locale)])),
+)
 
 function show(path: string, locale: 'en' | 'am' | 'om' = 'en', signedIn = false) {
   return render(

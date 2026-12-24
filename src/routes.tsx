@@ -1,12 +1,12 @@
 import { Suspense, lazy } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { AppShell } from './components/layout'
-import { OnboardingGate } from './components/onboarding/OnboardingGate'
+import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { LoadingState } from './components/ui'
 import { useI18n } from './i18n'
+import { HOME, PUBLIC_PAGES, type PublicPage } from './public-pages'
 import { RequireSession, useSession } from './session'
 import { UrlLocale } from './seo/UrlLocale'
 
+const AppFrame = lazy(() => import('./components/layout/AppFrame'))
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
 const TemplateDetailPage = lazy(() => import('./pages/TemplateDetailPage'))
@@ -24,34 +24,29 @@ const AdminPage = lazy(() => import('./pages/AdminPage'))
 const SearchPage = lazy(() => import('./pages/SearchPage'))
 const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 const SharePage = lazy(() => import('./pages/SharePage'))
-const VerifyPage = lazy(() => import('./pages/VerifyPage'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
-const AboutPage = lazy(() => import('./pages/info/AboutPage'))
-const FaqPage = lazy(() => import('./pages/info/FaqPage'))
-const TermsPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.TermsPage })))
-const PrivacyPage = lazy(() => import('./pages/info/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const PublicNotFoundPage = lazy(() => import('./pages/info/PublicNotFoundPage'))
-const HomePage = lazy(() => import('./pages/HomePage'))
-const TemplateCatalogPage = lazy(() => import('./pages/public-templates/TemplateCatalogPage'))
-const PublicTemplatePage = lazy(() => import('./pages/public-templates/PublicTemplatePage'))
-const AnswerIndexPage = lazy(() => import('./pages/answers/AnswerIndexPage'))
-const AnswerPage = lazy(() => import('./pages/answers/AnswerPage'))
-const CalculatorIndexPage = lazy(() => import('./pages/calculators/CalculatorIndexPage'))
-const PayrollCalculatorPage = lazy(() => import('./pages/calculators/PayrollCalculatorPage'))
-const WithholdingCalculatorPage = lazy(() => import('./pages/calculators/WithholdingCalculatorPage'))
 
 const PUBLIC_PREFIXES = ['', '/am', '/om'] as const
+
+/** A public page in the language of its address. Its texts start downloading with its code, not after it. */
+function PublicRoute({ page }: { page: PublicPage }) {
+  const { locale } = useI18n()
+  const { slug } = useParams<'slug'>()
+  page.content?.(locale, slug).catch(() => undefined)
+  return (
+    <UrlLocale>
+      <page.Page />
+    </UrlLocale>
+  )
+}
 
 /** /am and /om: the home page for visitors; signed in, the workspace (at /). */
 function LocalizedHome() {
   const { state } = useSession()
   if (state.status === 'authenticated') return <Navigate to="/" replace />
-  return (
-    <UrlLocale>
-      <HomePage />
-    </UrlLocale>
-  )
+  return <PublicRoute page={HOME} />
 }
 
 /** An address that is no page: said plainly to visitors too, instead of asking them to sign in. */
@@ -60,26 +55,10 @@ function UnknownAddress() {
   if (state.status === 'anonymous') return <PublicNotFoundPage />
   return (
     <RequireSession>
-      <AppShell />
+      <AppFrame />
     </RequireSession>
   )
 }
-
-const PUBLIC_ROUTES = [
-  { path: '/verify', Page: VerifyPage },
-  { path: '/verify/:code', Page: VerifyPage },
-  { path: '/about', Page: AboutPage },
-  { path: '/faq', Page: FaqPage },
-  { path: '/terms', Page: TermsPage },
-  { path: '/privacy', Page: PrivacyPage },
-  { path: '/document-templates', Page: TemplateCatalogPage },
-  { path: '/document-templates/:slug', Page: PublicTemplatePage },
-  { path: '/calculators', Page: CalculatorIndexPage },
-  { path: '/calculators/salary-income-tax', Page: PayrollCalculatorPage },
-  { path: '/calculators/withholding-tax', Page: WithholdingCalculatorPage },
-  { path: '/answers', Page: AnswerIndexPage },
-  { path: '/answers/:slug', Page: AnswerPage },
-]
 
 /** Central route table. Pages are lazy-loaded code-split chunks. */
 export function AppRoutes() {
@@ -94,17 +73,7 @@ export function AppRoutes() {
         <Route path="/share/:token" element={<SharePage />} />
         {/* Public pages for search engines: English at /faq, Amharic at /am/faq, Afaan Oromoo at /om/faq. */}
         {PUBLIC_PREFIXES.flatMap((prefix) =>
-          PUBLIC_ROUTES.map(({ path, Page }) => (
-            <Route
-              key={`${prefix}${path}`}
-              path={`${prefix}${path}`}
-              element={
-                <UrlLocale>
-                  <Page />
-                </UrlLocale>
-              }
-            />
-          )),
+          PUBLIC_PAGES.map((page) => <Route key={`${prefix}${page.path}`} path={`${prefix}${page.path}`} element={<PublicRoute page={page} />} />),
         )}
         <Route path="/help" element={<Navigate to="/faq" replace />} />
         {/* The home page in Amharic and Afaan Oromoo; signed in, the workspace is at /. */}
@@ -113,16 +82,8 @@ export function AppRoutes() {
         ))}
         <Route
           element={
-            <RequireSession
-              publicHome={
-                <UrlLocale>
-                  <HomePage />
-                </UrlLocale>
-              }
-            >
-              <OnboardingGate>
-                <AppShell />
-              </OnboardingGate>
+            <RequireSession publicHome={<PublicRoute page={HOME} />}>
+              <AppFrame />
             </RequireSession>
           }
         >

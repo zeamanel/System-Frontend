@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { findPublicTemplate } from '../../content/templates/catalog'
-import { findSample, SAMPLES, SAMPLE_SLUGS } from '../../content/samples'
+import { SAMPLES, SAMPLE_SLUGS } from '../../content/samples'
 import { I18nProvider } from '../../i18n'
 import { LOCALES } from '../../i18n/locales'
 import { SamplePage } from './SamplePage'
@@ -18,7 +18,6 @@ describe('sample documents', () => {
       expect(findPublicTemplate(slug), slug).not.toBeNull()
       for (const locale of LOCALES) expect(shape(locale, slug), `${locale} ${slug}`).toEqual(shape('en', slug))
     }
-    expect(findSample('en', 'leave-request')).toBeNull()
   })
 
   it('has totals that add up', () => {

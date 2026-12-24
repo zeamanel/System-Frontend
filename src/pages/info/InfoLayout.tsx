@@ -12,7 +12,7 @@ import { RegionMenu } from '../../components/layout/RegionMenu'
 import { localizedPath } from '../../seo/site'
 import { ANSWER_PAGES_PATH } from '../../content/answers/catalog'
 import { CALCULATOR_PAGES_PATH } from '../../content/calculators/catalog'
-import { TEMPLATE_PAGES_PATH } from '../../content/templates/catalog'
+import { TEMPLATE_PAGES_PATH } from '../../content/templates/paths'
 import { usePageHead } from '../../seo/use-page-head'
 
 /**

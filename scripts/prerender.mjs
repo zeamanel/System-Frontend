@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssr = join(root, 'dist-ssr')
 
-const { renderPage, prerenderTargets, sitemapXml, robotsTxt, headHtml, isCloudflarePreview } = await import(pathToFileURL(join(ssr, 'entry.js')).href)
+const { renderPage, prerenderTargets, contentSources, sitemapXml, robotsTxt, headHtml, isCloudflarePreview } = await import(pathToFileURL(join(ssr, 'entry.js')).href)
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const manifestPath = join(dist, '.vite', 'manifest.json')
@@ -32,6 +32,25 @@ function stylesFor(source) {
   return [...css]
 }
 
+/** The code files a page needs (its own, the code it imports, and its texts): the browser fetches them together. */
+function scriptsFor(sources) {
+  const seen = new Set()
+  const js = new Set()
+  const visit = (key) => {
+    if (seen.has(key) || !manifest[key]) return
+    seen.add(key)
+    if (manifest[key].file.endsWith('.js')) js.add(`/${manifest[key].file}`)
+    for (const imported of manifest[key].imports ?? []) visit(imported)
+  }
+  for (const source of sources) {
+    if (!manifest[source]) throw new Error(`prerender: ${source} is not in the build`)
+    visit(source)
+  }
+  // The entry is already started by the template.
+  js.delete(`/${manifest['index.html'].file}`)
+  return [...js]
+}
+
 const PAGE_SOURCES = {
   '/': 'src/pages/HomePage.tsx',
   '/document-templates': 'src/pages/public-templates/TemplateCatalogPage.tsx',
@@ -46,12 +65,19 @@ const PAGE_SOURCES = {
   '/calculators/withholding-tax': 'src/pages/calculators/WithholdingCalculatorPage.tsx',
 }
 
+const pageSource = (path) =>
+  PAGE_SOURCES[path] ??
+  (path.startsWith('/document-templates/') ? 'src/pages/public-templates/PublicTemplatePage.tsx' : path.startsWith('/answers/') ? 'src/pages/answers/AnswerPage.tsx' : '')
+
 const withoutHead = template
   .replace(/<title>[\s\S]*?<\/title>\s*/, '')
   .replace(/<meta\s+name="description"[\s\S]*?\/?>\s*/, '')
 
-function page({ lang, head, styles = [], body = '' }) {
-  const links = styles.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`).join('\n    ')
+function page({ lang, head, styles = [], scripts = [], body = '' }) {
+  const links = [
+    ...styles.map((href) => `<link rel="stylesheet" crossorigin href="${href}">`),
+    ...scripts.map((href) => `<link rel="modulepreload" crossorigin href="${href}">`),
+  ].join('\n    ')
   return withoutHead
     .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
     .replace('</head>', `    ${head}\n    ${links}\n  </head>`)
@@ -68,11 +94,11 @@ for (const target of prerenderTargets()) {
   const { html, head } = await renderPage(target.url, target.path, target.locale)
   const file = join(dist, target.file)
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, page({ lang: target.locale, head: headHtml(head), styles: stylesFor(PAGE_SOURCES[target.path] ?? (target.path.startsWith('/document-templates/')
-        ? 'src/pages/public-templates/PublicTemplatePage.tsx'
-        : target.path.startsWith('/answers/')
-          ? 'src/pages/answers/AnswerPage.tsx'
-          : '')), body: html }))
+  const source = pageSource(target.path)
+  writeFileSync(
+    file,
+    page({ lang: target.locale, head: headHtml(head), styles: stylesFor(source), scripts: scriptsFor([source, ...contentSources(target.path, target.locale)]), body: html }),
+  )
   written += 1
 }
 

@@ -3,8 +3,9 @@ import './public-templates.css'
 import { Link, useParams } from 'react-router-dom'
 import { SamplePage } from '../../components/samples/SamplePage'
 import { env } from '../../config/env'
-import { findSample } from '../../content/samples'
-import { findPublicTemplate, relatedTemplates, TEMPLATE_PAGES_PATH, templatePath } from '../../content/templates/catalog'
+import { useSample } from '../../content/samples/pages'
+import { useTemplate } from '../../content/templates/pages'
+import { TEMPLATE_PAGES_PATH, templatePath } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { absoluteUrl, localizedPath } from '../../seo/site'
@@ -24,20 +25,20 @@ export default function PublicTemplatePage() {
   const { slug } = useParams<'slug'>()
   const { state } = useSession()
   const app = env.appName
-  const template = findPublicTemplate(slug)
+  const found = useTemplate(slug, locale)
+  const sample = useSample(slug, locale)
 
-  if (!template) return <MissingTemplate path={templatePath(slug ?? '')} />
+  if (!found) return <MissingTemplate path={templatePath(slug ?? '')} />
 
-  const title = template.title[locale]
+  const { template, related } = found
+  const title = template.title
   const path = templatePath(template.slug)
   const appPath = `/templates/${encodeURIComponent(template.id)}`
   const createTo = state.status === 'authenticated' ? appPath : `/login?next=${encodeURIComponent(appPath)}`
-  const description = `${template.description[locale]} ${t('publicTemplates.descriptionTail', { app })}`.slice(0, MAX_DESCRIPTION)
+  const description = `${template.description} ${t('publicTemplates.descriptionTail', { app })}`.slice(0, MAX_DESCRIPTION)
   const languages = template.supportedLanguages
     .filter((language): language is 'en' | 'am' | 'om' => ['en', 'am', 'om'].includes(language))
     .map((language) => t(`language.${language}` as MessageKey))
-  const related = relatedTemplates(template)
-  const sample = findSample(locale, template.slug)
   const home = localizedPath('/', locale)
   const catalog = localizedPath(TEMPLATE_PAGES_PATH, locale)
 
@@ -66,7 +67,7 @@ export default function PublicTemplatePage() {
         <header className="ptpl__header">
           <p className="ptpl__kicker">{t('publicTemplates.kicker')}</p>
           <h1 className="info-page__title">{title}</h1>
-          <p className="info-page__lead">{template.description[locale]}</p>
+          <p className="info-page__lead">{template.description}</p>
           <div className="ptpl__cta">
             <Link className="btn btn--primary btn--lg" to={createTo}>
               {t('publicTemplates.create')}
@@ -90,7 +91,7 @@ export default function PublicTemplatePage() {
               <ul className="ptpl-questions">
                 {template.questions.map((question, index) => (
                   <li key={index}>
-                    {question.label[locale]}
+                    {question.label}
                     {question.required ? null : <span className="ptpl-questions__optional"> ({t('publicTemplates.optional')})</span>}
                   </li>
                 ))}
@@ -129,8 +130,8 @@ export default function PublicTemplatePage() {
               {related.map((other) => (
                 <li key={other.slug}>
                   <Link className="ptpl-card" to={localizedPath(templatePath(other.slug), locale)}>
-                    <span className="ptpl-card__title">{other.title[locale]}</span>
-                    <span className="ptpl-card__text">{other.description[locale]}</span>
+                    <span className="ptpl-card__title">{other.title}</span>
+                    <span className="ptpl-card__text">{other.description}</span>
                   </Link>
                 </li>
               ))}

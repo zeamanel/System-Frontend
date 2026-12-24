@@ -34,5 +34,8 @@ export const SAMPLE_SLUGS = [
   'proforma-invoice',
 ] as const
 
+/** The ones on the home page. */
+export const HOME_SAMPLES = ['proforma-invoice', 'employment-contract', 'cover-letter-generic'] as const satisfies readonly SampleSlug[]
+
 export type SampleSlug = (typeof SAMPLE_SLUGS)[number]
 export type SampleSet = Record<SampleSlug, SampleDocument>

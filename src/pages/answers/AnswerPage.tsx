@@ -2,8 +2,10 @@ import './answers.css'
 
 import { Link, useParams } from 'react-router-dom'
 import { env } from '../../config/env'
-import { ANSWER_PAGES_PATH, ANSWER_TEMPLATES, answerPath, findAnswer, type AnswerSlug } from '../../content/answers'
-import { findPublicTemplate, templatePath } from '../../content/templates/catalog'
+import { ANSWER_PAGES_PATH, ANSWER_TEMPLATES, answerPath, type AnswerSlug } from '../../content/answers/catalog'
+import { useAnswer } from '../../content/answers/pages'
+import { templateName } from '../../content/templates/names'
+import { templatePath } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import { absoluteUrl, localizedPath } from '../../seo/site'
 import { Blocks } from '../info/Blocks'
@@ -23,7 +25,7 @@ export default function AnswerPage() {
   const { slug } = useParams<'slug'>()
   const context = useInlineContext()
   const app = env.appName
-  const answer = findAnswer(locale, slug)
+  const answer = useAnswer(slug, locale)
 
   if (!answer) {
     return (
@@ -34,7 +36,7 @@ export default function AnswerPage() {
   }
 
   const path = answerPath(slug as AnswerSlug)
-  const templates = ANSWER_TEMPLATES[slug as AnswerSlug].map((name) => findPublicTemplate(name)).filter((template) => template !== null)
+  const templates = ANSWER_TEMPLATES[slug as AnswerSlug].map((name) => ({ slug: name, name: templateName(name, locale) })).filter((template) => template.name !== null)
   const index = localizedPath(ANSWER_PAGES_PATH, locale)
 
   const jsonLd = [
@@ -108,7 +110,7 @@ export default function AnswerPage() {
             <ul className="calc-related">
               {templates.map((template) => (
                 <li key={template.slug}>
-                  <Link to={localizedPath(templatePath(template.slug), locale)}>{template.title[locale]}</Link>
+                  <Link to={localizedPath(templatePath(template.slug), locale)}>{template.name}</Link>
                 </li>
               ))}
             </ul>

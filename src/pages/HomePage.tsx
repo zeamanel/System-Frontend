@@ -3,20 +3,18 @@ import './home.css'
 import { Link } from 'react-router-dom'
 import { SamplePage } from '../components/samples/SamplePage'
 import { env } from '../config/env'
-import { SAMPLES } from '../content/samples'
+import { useSample } from '../content/samples/pages'
+import { HOME_SAMPLES } from '../content/samples/types'
 import { useI18n } from '../i18n'
 import type { MessageKey } from '../i18n'
 import { localizedPath, SITE_URL } from '../seo/site'
-import { findPublicTemplate, PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
+import { POPULAR_TEMPLATES, templateName } from '../content/templates/names'
+import { TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/paths'
 import { InfoLayout } from './info/InfoLayout'
 
 const FEATURES = ['templates', 'ai', 'editor', 'check', 'verify', 'review', 'business', 'telegram'] as const
 const STEPS = ['1', '2', '3'] as const
 const AUDIENCES = ['shops', 'business', 'legal', 'people'] as const
-/** Finished documents shown under the introduction. */
-const SHOWN_SAMPLES = ['proforma-invoice', 'employment-contract', 'cover-letter-generic'] as const
-/** Most used templates linked from the home page. */
-const POPULAR = 12
 
 /** Feature glyphs: simple outlined icons drawn with the text colour. */
 const ICONS: Record<(typeof FEATURES)[number], string> = {
@@ -68,11 +66,8 @@ export default function HomePage() {
             {t('home.samples.title')}
           </h2>
           <ul className="home-samples">
-            {SHOWN_SAMPLES.map((slug) => (
-              <li key={slug}>
-                <SamplePage sample={SAMPLES[locale][slug]} />
-                <Link to={localizedPath(templatePath(slug), locale)}>{findPublicTemplate(slug)?.title[locale]}</Link>
-              </li>
+            {HOME_SAMPLES.map((slug) => (
+              <HomeSample key={slug} slug={slug} />
             ))}
           </ul>
           <p className="home-samples__note">{t('samples.note')}</p>
@@ -100,9 +95,9 @@ export default function HomePage() {
             {t('home.popular.title')}
           </h2>
           <ul className="home-popular">
-            {PUBLIC_TEMPLATES.slice(0, POPULAR).map((template) => (
-              <li key={template.slug}>
-                <Link to={localizedPath(templatePath(template.slug), locale)}>{template.title[locale]}</Link>
+            {POPULAR_TEMPLATES.map((slug) => (
+              <li key={slug}>
+                <Link to={localizedPath(templatePath(slug), locale)}>{templateName(slug, locale)}</Link>
               </li>
             ))}
           </ul>
@@ -148,5 +143,17 @@ export default function HomePage() {
         </section>
       </div>
     </InfoLayout>
+  )
+}
+
+function HomeSample({ slug }: { slug: (typeof HOME_SAMPLES)[number] }) {
+  const { locale } = useI18n()
+  const sample = useSample(slug, locale)
+  if (!sample) return null
+  return (
+    <li>
+      <SamplePage sample={sample} />
+      <Link to={localizedPath(templatePath(slug), locale)}>{templateName(slug, locale)}</Link>
+    </li>
   )
 }

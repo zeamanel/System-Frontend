@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Input } from '../../components/ui'
-import { findPublicTemplate, templatePath } from '../../content/templates/catalog'
+import { templateName } from '../../content/templates/names'
+import { templatePath } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import { birr } from '../../lib/tax/ethiopia'
 import { localizedPath } from '../../seo/site'
@@ -80,7 +81,7 @@ export function ResultRow({
 /** The templates that use this calculation — the reason to come across from a chat answer. */
 export function RelatedTemplates({ slugs }: { slugs: readonly string[] }) {
   const { t, locale } = useI18n()
-  const templates = slugs.map((slug) => findPublicTemplate(slug)).filter((template) => template !== null)
+  const templates = slugs.map((slug) => ({ slug, name: templateName(slug, locale) })).filter((template) => template.name !== null)
   if (templates.length === 0) return null
   return (
     <section className="info-card" aria-labelledby="calc-related">
@@ -89,7 +90,7 @@ export function RelatedTemplates({ slugs }: { slugs: readonly string[] }) {
       <ul className="calc-related">
         {templates.map((template) => (
           <li key={template.slug}>
-            <Link to={localizedPath(templatePath(template.slug), locale)}>{template.title[locale]}</Link>
+            <Link to={localizedPath(templatePath(template.slug), locale)}>{template.name}</Link>
           </li>
         ))}
       </ul>

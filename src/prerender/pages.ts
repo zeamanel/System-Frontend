@@ -1,7 +1,8 @@
 import { LOCALES, type Locale } from '../i18n/locales'
 import { ANSWER_PAGES_PATH, ANSWER_SLUGS, answerPath } from '../content/answers/catalog'
 import { CALCULATOR_PAGES_PATH, CALCULATORS, calculatorPath } from '../content/calculators/catalog'
-import { PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
+import { SAMPLE_SLUGS } from '../content/samples/types'
+import { findPublicTemplate, PUBLIC_TEMPLATES, TEMPLATE_PAGES_PATH, templatePath } from '../content/templates/catalog'
 import { absoluteUrl, localizedPath } from '../seo/site'
 
 /**
@@ -43,6 +44,20 @@ export function prerenderTargets(paths: readonly string[] = PRERENDERED_PATHS): 
       return { url, path, locale, file }
     }),
   )
+}
+
+/** The files with a page's texts, as the build names them: what `content` in public-pages.ts downloads. */
+export function contentSources(path: string, locale: Locale): string[] {
+  const sources = locale === 'en' ? [] : [`src/i18n/${locale}.json`]
+  const samples = `src/content/samples/${locale}.ts`
+  if (path === '/') sources.push(samples)
+  else if (path === TEMPLATE_PAGES_PATH) sources.push(`virtual:templates/list/${locale}`)
+  else if (path.startsWith(`${TEMPLATE_PAGES_PATH}/`)) {
+    const slug = path.slice(TEMPLATE_PAGES_PATH.length + 1)
+    sources.push(`virtual:templates/detail/${findPublicTemplate(slug)?.category}/${locale}`)
+    if ((SAMPLE_SLUGS as readonly string[]).includes(slug)) sources.push(samples)
+  } else if (path === ANSWER_PAGES_PATH || path.startsWith(`${ANSWER_PAGES_PATH}/`)) sources.push(`src/content/answers/${locale}.ts`)
+  return sources
 }
 
 const xml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
