@@ -201,6 +201,8 @@ export interface AppNotification {
   body: string
   createdAt: string
   read: boolean
+  /** The document it is about: opened from the notification. */
+  documentId?: string | null
 }
 
 export type { DocumentKind } from '../editor/document-kind'
@@ -427,7 +429,7 @@ export interface DocumentsRepository {
   /** Rename via the dedicated title endpoint (version-guarded). */
   rename(id: string, title: string, ifMatch?: number): Promise<DocumentDetailRecord>
   /** Clone the document ("<title> (copy)"). */
-  duplicate(id: string): Promise<DocumentDetailRecord>
+  duplicate(id: string, title?: string): Promise<DocumentDetailRecord>
   /** Undo a soft delete. */
   restore(id: string): Promise<DocumentDetailRecord>
   /** Version snapshots, newest first. */

@@ -7,8 +7,10 @@ import { useI18n } from '../../i18n'
 import { useGenerationJob } from '../../hooks/use-generation'
 import { formatRelativeTime } from '../../lib/datetime'
 import { runningGeneration, subscribeToGenerations } from '../../lib/generation/running'
+import { daysLeft, ENDING_SOON_DAYS } from '../../lib/reminders/dates'
 import type { DocumentRecord } from '../../lib/repositories'
 import { CopyIcon, DocumentIcon, TrashIcon, UsersIcon } from '../icons'
+import { useEndsLabel } from '../reminders/use-ends-label'
 import { Badge } from '../ui'
 import type { BadgeVariant } from '../ui'
 
@@ -35,6 +37,8 @@ function GenerationBadge({ requestId, status }: { requestId: string; status: Doc
 
 export interface DocumentListItemProps {
   document: DocumentRecord
+  /** The day it ends, when its owner saved one: shown when it is near. */
+  endsOn?: string
   onDuplicate?: (id: string) => void
   onDelete?: (id: string) => void
   /** Share with the organization / make private (own documents only). */
@@ -44,9 +48,10 @@ export interface DocumentListItemProps {
 }
 
 /** Clickable document row: navigates to the document (editor route). */
-export function DocumentListItem({ document, onDuplicate, onDelete, onToggleShare, onUse }: DocumentListItemProps) {
+export function DocumentListItem({ document, endsOn, onDuplicate, onDelete, onToggleShare, onUse }: DocumentListItemProps) {
   const { t, locale } = useI18n()
   const generation = useSyncExternalStore(subscribeToGenerations, () => runningGeneration(document.id))
+  const endsLabel = useEndsLabel()
   // A colleague's shared document: open and copy only.
   const viewOnly = document.access === 'view'
   const canDelete = onDelete && !viewOnly
@@ -71,6 +76,7 @@ export function DocumentListItem({ document, onDuplicate, onDelete, onToggleShar
             </time>
           </span>
         </span>
+        {endsOn && daysLeft(endsOn) <= ENDING_SOON_DAYS ? <Badge variant={daysLeft(endsOn) < 0 ? 'error' : 'warning'}>{endsLabel(endsOn)}</Badge> : null}
         {document.kind === 'design' ? <Badge variant="neutral">{t('designs.badge')}</Badge> : null}
         {document.isTemplate ? <Badge variant="neutral">{t('documents.templateBadge')}</Badge> : null}
         {document.shared && !viewOnly ? <Badge variant="info">{t('documents.sharedBadge')}</Badge> : null}

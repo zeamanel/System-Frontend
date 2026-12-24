@@ -48,6 +48,8 @@ export default function EditorPage() {
     }
   }, [documentId, duplicate, navigate, toast, t])
 
+  const openDocument = useCallback((id: string): void => navigate(`/documents/${encodeURIComponent(id)}`), [navigate])
+
   const { startTemplateDocument } = useStartTemplateDocument()
   const handleNewCustomer = useCallback(
     async (input: NewCustomerDocumentInput): Promise<void> => {
@@ -138,6 +140,7 @@ export default function EditorPage() {
         onCopy={() => void makeCopy()}
         copying={duplicate.isPending}
         onReopened={refresh}
+        onOpenDocument={openDocument}
       />
     )
   }
@@ -152,7 +155,7 @@ export default function EditorPage() {
       onBack={() => navigate('/documents')}
       refresh={refresh}
       onNewCustomer={handleNewCustomer}
-      onOpenDocument={(id) => navigate(`/documents/${encodeURIComponent(id)}`)}
+      onOpenDocument={openDocument}
     />
   )
 }

@@ -13,6 +13,7 @@ import {
   useFavoriteTemplates,
   useToggleFavoriteTemplate,
 } from '../hooks/use-favorites'
+import { useEndDates } from '../hooks/use-reminders'
 import { useOrganization } from '../hooks/use-organization'
 import { useRecommendedTemplates } from '../hooks/use-templates'
 import { useUsage } from '../hooks/use-usage'
@@ -22,6 +23,7 @@ import { CreateDocumentDialog } from '../components/create-document/CreateDocume
 import { DocumentListItem } from '../components/documents/DocumentListItem'
 import { OpenLocalFileButton } from '../components/documents/OpenLocalFileButton'
 import { TelegramBridgeButton } from '../components/documents/TelegramBridgeButton'
+import { EndingSoonPanel } from '../components/reminders/EndingSoonPanel'
 import { TemplateCard } from '../components/templates/TemplateCard'
 import { templateIcon } from '../components/templates/template-icons'
 import { DocumentIcon } from '../components/icons'
@@ -56,6 +58,7 @@ export default function DashboardPage() {
   const [createOpen, setCreateOpen] = useState(false)
 
   const recentDocuments = useRecentDocuments(5)
+  const endDates = useEndDates()
   const favorites = useFavoriteTemplates()
   const recommended = useRecommendedTemplates()
   const organization = useOrganization()
@@ -82,6 +85,8 @@ export default function DashboardPage() {
           </>
         }
       />
+
+      <EndingSoonPanel />
 
       <div className="dashboard-grid dashboard-grid--top">
         <Panel
@@ -116,7 +121,7 @@ export default function DashboardPage() {
             <ul className="document-list">
               {recentList.map((document) => (
                 <li key={document.id}>
-                  <DocumentListItem document={document} />
+                  <DocumentListItem document={document} endsOn={endDates.get(document.id)} />
                 </li>
               ))}
             </ul>

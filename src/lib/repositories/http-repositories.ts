@@ -715,8 +715,8 @@ class HttpDocumentsRepository implements DocumentsRepository {
     }
   }
 
-  async duplicate(id: string): Promise<DocumentDetailRecord> {
-    const record = await duplicateDocumentEndpoint(id)
+  async duplicate(id: string, title?: string): Promise<DocumentDetailRecord> {
+    const record = await duplicateDocumentEndpoint(id, title)
     return mapDocumentDetail(record)
   }
 
@@ -871,7 +871,7 @@ class HttpNotificationsRepository implements NotificationsRepository {
     // Backend gap (docs/BACKEND-INTEGRATION.md) — the error surfaces in the
     // notifications menu's existing error state; never fabricated.
     return apiClient.get<
-      { id: string; title: string; body: string; createdAt: string; read: boolean }[]
+      AppNotification[]
     >('/notifications', { auth: 'required' })
   }
 

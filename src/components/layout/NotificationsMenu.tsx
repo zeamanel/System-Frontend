@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import { formatRelativeTime } from '../../lib/datetime'
 import { isFixtureDataSource } from '../../lib/repositories'
@@ -36,7 +37,7 @@ export function NotificationsMenu() {
         </>
       }
     >
-      {() => (
+      {(close) => (
         <>
           <div className="notifications-menu__header">
             <span className="notifications-menu__title">
@@ -76,9 +77,17 @@ export function NotificationsMenu() {
                   <span className="notification-item__dot" aria-hidden="true" />
                   <div className="notification-item__content">
                     <span className="notification-item__title-row">
-                      <span className="notification-item__title">
-                        {item.title}
-                      </span>
+                      {item.documentId ? (
+                        <Link
+                          className="notification-item__title notification-item__link"
+                          to={`/documents/${encodeURIComponent(item.documentId)}`}
+                          onClick={close}
+                        >
+                          {item.title}
+                        </Link>
+                      ) : (
+                        <span className="notification-item__title">{item.title}</span>
+                      )}
                       {isFixtureDataSource() ? (
                         <Badge variant="warning">{t('dev.badge')}</Badge>
                       ) : null}

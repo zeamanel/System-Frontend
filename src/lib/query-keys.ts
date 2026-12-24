@@ -19,6 +19,8 @@ export const queryKeys = {
     list: (search?: string) => ['documents', 'list', search ?? null] as const,
     shared: (search?: string) => ['documents', 'shared', search ?? null] as const,
     templates: ['documents', 'templates'] as const,
+    /** Under `documents`: a renamed or deleted document changes this list too. */
+    reminders: ['documents', 'reminders'] as const,
     recent: (limit: number) => ['documents', 'recent', limit] as const,
     detail: (id: string) => ['documents', 'detail', id] as const,
     versions: (id: string) => ['documents', 'versions', id] as const,
@@ -37,6 +39,7 @@ export const queryKeys = {
     all: ['notifications'] as const,
   },
   features: ['features'] as const,
+  telegramLink: ['telegram-link'] as const,
   google: {
     connection: ['google', 'connection'] as const,
   },

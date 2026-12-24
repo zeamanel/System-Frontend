@@ -509,14 +509,14 @@ class FixtureDocumentsRepository implements DocumentsRepository {
     return this.update(id, { title: title.trim() || 'Untitled' })
   }
 
-  async duplicate(id: string): Promise<DocumentDetailRecord> {
+  async duplicate(id: string, title?: string): Promise<DocumentDetailRecord> {
     const source = await this.get(id)
     if (!source) throw new Error(`Document ${id} not found.`)
     const nowIso = new Date().toISOString()
     const copy: CustomDocumentRecord = {
       id: `doc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       // A copy of a template is a new document with the template's name.
-      title: source.isTemplate ? source.title : `${source.title} (copy)`,
+      title: title ?? (source.isTemplate ? source.title : `${source.title} (copy)`),
       templateId: source.templateId ?? '',
       status: source.status,
       language: source.language,
