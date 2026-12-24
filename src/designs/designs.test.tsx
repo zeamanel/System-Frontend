@@ -329,11 +329,8 @@ describe('DesignWorkspace', () => {
     // Until printing, only the page shown is rendered for print (typing stays quick).
     expect(document.querySelectorAll('body > .design-print-portal > .design-page')).toHaveLength(1)
     const print = vi.spyOn(window, 'print').mockImplementation(() => {})
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('design-print'))
-      await new Promise((resolve) => setTimeout(resolve, 100))
-    })
-    expect(print).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByTestId('design-print'))
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1), { timeout: 4000 })
     expect(document.querySelectorAll('body > .design-print-portal > .design-page')).toHaveLength(3)
     const portal = document.querySelector('body > .design-print-portal')!
     expect(portal).toHaveTextContent('Selam Tesfaye')
