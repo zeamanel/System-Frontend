@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { act, render, screen } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { I18nProvider } from '../i18n'
-import { RequireSession, SessionProvider } from './index'
+import { RequireSession, SessionProvider, useSession } from './index'
 import type { SessionUser } from '../lib/repositories'
 
 const adminUser: SessionUser = {
@@ -52,6 +52,44 @@ describe('RequireSession', () => {
     renderWithSession(null)
     expect(screen.getByText('login page')).toBeInTheDocument()
     expect(screen.queryByText('protected content')).not.toBeInTheDocument()
+  })
+})
+
+describe('RequireSession and the page that was asked for', () => {
+  let signOut: () => unknown = () => undefined
+  function Where() {
+    const { pathname, search } = useLocation()
+    signOut = useSession().signOut
+    return <p data-testid="where">{pathname + search}</p>
+  }
+  const open = (address: string, user: SessionUser | null) =>
+    render(
+      <I18nProvider>
+        <SessionProvider initialUser={user} repository={{ getCurrent: async () => user, signOut: async () => undefined } as never}>
+          <MemoryRouter initialEntries={[address]}>
+            <Where />
+            <Routes>
+              <Route path="/login" element={<LoginStub />} />
+              <Route path="*" element={<RequireSession><Protected /></RequireSession>} />
+            </Routes>
+          </MemoryRouter>
+        </SessionProvider>
+      </I18nProvider>,
+    )
+
+  it('a link opened while signed out is kept for after signing in', () => {
+    open('/billing?payment=p1', null)
+    expect(screen.getByTestId('where')).toHaveTextContent(`/login?next=${encodeURIComponent('/billing?payment=p1')}`)
+  })
+
+  it('after signing out, the page is not kept for the next person', async () => {
+    open('/documents/doc-1', adminUser)
+    expect(screen.getByText('protected content')).toBeInTheDocument()
+    await act(async () => {
+      await signOut()
+    })
+    expect(screen.getByText('login page')).toBeInTheDocument()
+    expect(screen.getByTestId('where').textContent).toBe('/login')
   })
 })
 

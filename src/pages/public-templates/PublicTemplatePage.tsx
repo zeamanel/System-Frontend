@@ -8,6 +8,7 @@ import { useTemplate } from '../../content/templates/pages'
 import { TEMPLATE_PAGES_PATH, templatePath } from '../../content/templates/paths'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
+import { loginPath } from '../../lib/auth/next'
 import { absoluteUrl, localizedPath } from '../../seo/site'
 import { usePageHead } from '../../seo/use-page-head'
 import { useSession } from '../../session'
@@ -34,7 +35,7 @@ export default function PublicTemplatePage() {
   const title = template.title
   const path = templatePath(template.slug)
   const appPath = `/templates/${encodeURIComponent(template.id)}`
-  const createTo = state.status === 'authenticated' ? appPath : `/login?next=${encodeURIComponent(appPath)}`
+  const createTo = state.status === 'authenticated' ? appPath : loginPath(appPath)
   const description = `${template.description} ${t('publicTemplates.descriptionTail', { app })}`.slice(0, MAX_DESCRIPTION)
   const languages = template.supportedLanguages
     .filter((language): language is 'en' | 'am' | 'om' => ['en', 'am', 'om'].includes(language))

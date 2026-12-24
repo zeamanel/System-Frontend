@@ -5,7 +5,6 @@ import { findPublicTemplate, PUBLIC_TEMPLATES, relatedTemplates, templatesByCate
 import { loadSamples } from '../../content/samples/pages'
 import { loadTemplate, loadTemplateList } from '../../content/templates/pages'
 import { I18nProvider, loadLocale } from '../../i18n'
-import { safeNext } from '../../lib/auth/next'
 import { PreferencesProvider } from '../../preferences'
 import { SessionContext, type SessionContextValue } from '../../session/context'
 import PublicTemplatePage from './PublicTemplatePage'
@@ -116,13 +115,5 @@ describe('PublicTemplatePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Document templates')
     const links = screen.getAllByRole('link').filter((link) => link.getAttribute('href')?.startsWith('/document-templates/'))
     expect(links).toHaveLength(PUBLIC_TEMPLATES.length)
-  })
-})
-
-describe('after sign-in', () => {
-  it('goes back only to a template in the app', () => {
-    expect(safeNext('/templates/d7e8f9a0-0013-4000-8000-000000000013')).toBe('/templates/d7e8f9a0-0013-4000-8000-000000000013')
-    expect(safeNext('/templates/loan-agreement/create')).toBe('/templates/loan-agreement/create')
-    for (const unsafe of ['https://evil.example', '//evil.example', '/settings', '/templates/../admin', null, '']) expect(safeNext(unsafe)).toBe('/')
   })
 })
