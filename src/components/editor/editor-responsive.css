@@ -201,12 +201,6 @@
     line-height: 16px;
   }
 
-  /* The thread can use the whole sheet height on small screens. */
-  .assistant-thread {
-    max-height: none;
-    flex: 1;
-  }
-
   .editor-side--right .editor-side-tabs {
     display: none;
   }

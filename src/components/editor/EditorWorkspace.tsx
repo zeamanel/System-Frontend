@@ -486,7 +486,7 @@ export function EditorWorkspace({
     documentLanguage: editor.language,
     labels: {
       blockGone: t('assistant.blockGone'),
-      keptEditedBlocks: (count) => t('assistant.keptEdited', { count: String(count) }),
+      keptEditedBlocks: (count) => t(count === 1 ? 'assistant.keptEditedOne' : 'assistant.keptEdited', { count: String(count) }),
       requestFailed: t('assistant.requestFailed'),
       answerMessage: (question, answer) => t('assistant.answerMessage', { question, answer }),
       side: {
@@ -2167,7 +2167,7 @@ export function EditorWorkspace({
           </button>
         </div>
         {rightTab === 'assistant' ? (
-          <div role="tabpanel" id="editor-tabpanel-assistant" aria-labelledby="editor-tab-assistant" className="editor-side-tabpanel">
+          <div role="tabpanel" id="editor-tabpanel-assistant" aria-labelledby="editor-tab-assistant" className="editor-side-tabpanel editor-side-tabpanel--assistant">
             <AssistantPanel
               assistant={assistant}
               selectedText={selectedText}
@@ -2370,7 +2370,11 @@ export function EditorWorkspace({
       >
         {printCheck ? (
           <div data-testid="print-check-dialog">
-            <p>{t('check.print.body', { errors: String(printCheck.issues.filter(isPrintProblem).length) })}</p>
+            <p>
+              {t(printCheck.issues.filter(isPrintProblem).length === 1 ? 'check.print.bodyOne' : 'check.print.body', {
+                errors: String(printCheck.issues.filter(isPrintProblem).length),
+              })}
+            </p>
             <ul className="print-check__list">
               {printCheck.issues
                 .filter(isPrintProblem)

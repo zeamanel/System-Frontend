@@ -11,7 +11,7 @@ import type {
   AssistantQuestion,
   AssistantScope,
 } from '../../lib/assistant/types'
-import { MicIcon } from '../icons'
+import { ChevronDownIcon, MicIcon } from '../icons'
 import { Button } from '../ui'
 import type { SaveStatus } from './useDocumentEditor'
 import type { AssistantController } from './useAssistant'
@@ -47,6 +47,14 @@ export interface AssistantPanelProps {
 
 /** Contracts and agreements: they get "add a termination / dispute clause" actions. */
 const CONTRACT_TYPE = /contract|agreement|lease|rental|sale|service|employment|loan|partnership/i
+
+/** Actions behind "More": the everyday ones stay in view, the conversation gets the room. */
+const MORE_ACTIONS = [
+  { id: 'shorten', contractsOnly: false },
+  { id: 'simplify', contractsOnly: false },
+  { id: 'termination', contractsOnly: true },
+  { id: 'dispute', contractsOnly: true },
+] as const
 
 /** Today's AI allowance: what is left, in a word and a thin bar. */
 function AllowanceMeter({ used, limit }: { used: number; limit: number }) {
@@ -102,6 +110,7 @@ export function AssistantPanel({
 }: AssistantPanelProps) {
   const { t } = useI18n()
   const [draft, setDraft] = useState('')
+  const [moreActions, setMoreActions] = useState(false)
   const listRef = useRef<HTMLOListElement | null>(null)
   const inputRef = useRef<HTMLTextAreaElement | null>(null)
 
@@ -146,7 +155,13 @@ export function AssistantPanel({
           {t('assistant.title')}
         </h2>
         {assistant.messages.length > 0 ? (
-          <button type="button" className="assistant-panel__link" onClick={assistant.clearThread}>
+          <button
+            type="button"
+            className="assistant-panel__link"
+            onClick={assistant.clearThread}
+            aria-label={t('assistant.clearLabel')}
+            title={t('assistant.clearLabel')}
+          >
             {t('assistant.clear')}
           </button>
         ) : null}
@@ -191,19 +206,11 @@ export function AssistantPanel({
         >
           {t('assistant.quick.review')}
         </button>
-        <button
-          type="button"
-          className="assistant-chip"
+        <QuickChip label={t('assistant.quick.missing')} disabled={assistant.sending} onSelect={() => submit(t('assistant.quick.missingPrompt'))} />
+        <QuickChip
+          label={t('assistant.quick.improve')}
           disabled={assistant.sending}
-          onClick={() => submit(t('assistant.quick.missingPrompt'))}
-        >
-          {t('assistant.quick.missing')}
-        </button>
-        <button
-          type="button"
-          className="assistant-chip"
-          disabled={assistant.sending}
-          onClick={() =>
+          onSelect={() =>
             submit(
               t(
                 scope === 'block'
@@ -214,80 +221,37 @@ export function AssistantPanel({
               ),
             )
           }
-          data-testid="assistant-improve"
-        >
-          {t('assistant.quick.improve')}
-        </button>
+          testId="assistant-improve"
+        />
         <button
           type="button"
-          className="assistant-chip"
-          disabled={assistant.sending}
-          onClick={() => submit(t('assistant.quick.shortenPrompt'))}
-          data-testid="assistant-shorten"
+          className="assistant-chip assistant-chip--more"
+          aria-expanded={moreActions}
+          onClick={() => setMoreActions((open) => !open)}
+          data-testid="assistant-more"
         >
-          {t('assistant.quick.shorten')}
+          {t('assistant.quick.more')}
+          <ChevronDownIcon size={12} />
         </button>
-        <button
-          type="button"
-          className="assistant-chip"
-          disabled={assistant.sending}
-          onClick={() => submit(t('assistant.quick.simplifyPrompt'))}
-          data-testid="assistant-simplify"
-        >
-          {t('assistant.quick.simplify')}
-        </button>
-        {documentType && CONTRACT_TYPE.test(documentType) ? (
-          <>
-            <button
-              type="button"
-              className="assistant-chip"
-              disabled={assistant.sending}
-              onClick={() => submit(t('assistant.quick.terminationPrompt'))}
-              data-testid="assistant-termination"
-            >
-              {t('assistant.quick.termination')}
-            </button>
-            <button
-              type="button"
-              className="assistant-chip"
-              disabled={assistant.sending}
-              onClick={() => submit(t('assistant.quick.disputePrompt'))}
-              data-testid="assistant-dispute"
-            >
-              {t('assistant.quick.dispute')}
-            </button>
-          </>
-        ) : null}
+        {moreActions
+          ? MORE_ACTIONS.filter((action) => !action.contractsOnly || (documentType && CONTRACT_TYPE.test(documentType))).map((action) => (
+              <QuickChip
+                key={action.id}
+                label={t(`assistant.quick.${action.id}`)}
+                disabled={assistant.sending}
+                onSelect={() => {
+                  setMoreActions(false)
+                  submit(t(`assistant.quick.${action.id}Prompt`))
+                }}
+                testId={`assistant-${action.id}`}
+              />
+            ))
+          : null}
       </div>
 
       {bilingual ? <SideColumnSection assistant={assistant} /> : null}
 
       <form className="assistant-composer" onSubmit={handleSubmit}>
-        <div className="assistant-scope" role="radiogroup" aria-label={t('assistant.scope.label')} data-testid="assistant-scope">
-          <span className="assistant-scope__label">{t('assistant.scope.label')}</span>
-          <ScopeOption
-            label={t('assistant.scope.document')}
-            checked={scope === 'document'}
-            onSelect={() => onScopeChange('document')}
-            testId="assistant-scope-document"
-          />
-          <ScopeOption
-            label={pageNumber !== null ? t('assistant.scope.page', { page: String(pageNumber) }) : t('assistant.scope.pageNone')}
-            checked={scope === 'page'}
-            disabled={pageNumber === null}
-            title={pageNumber === null ? t('assistant.scope.needCursor') : undefined}
-            onSelect={() => onScopeChange('page')}
-            testId="assistant-scope-page"
-          />
-          <ScopeOption
-            label={t('assistant.scope.block')}
-            checked={scope === 'block'}
-            disabled={!selectedText}
-            title={!selectedText ? t('assistant.scope.needCursor') : undefined}
-            onSelect={() => onScopeChange('block')}
-            testId="assistant-scope-block"
-          />
-        </div>
         {/* A new key when what the assistant works on changes: the line flashes, so the link
             between a click on the page and the panel is visible. */}
         <p
@@ -315,6 +279,30 @@ export function AssistantPanel({
             </button>
           ) : null}
         </p>
+        <div className="assistant-scope" role="radiogroup" aria-label={t('assistant.scope.label')} data-testid="assistant-scope">
+          <ScopeOption
+            label={t('assistant.scope.document')}
+            checked={scope === 'document'}
+            onSelect={() => onScopeChange('document')}
+            testId="assistant-scope-document"
+          />
+          <ScopeOption
+            label={pageNumber !== null ? t('assistant.scope.page', { page: String(pageNumber) }) : t('assistant.scope.pageNone')}
+            checked={scope === 'page'}
+            disabled={pageNumber === null}
+            title={pageNumber === null ? t('assistant.scope.needCursor') : undefined}
+            onSelect={() => onScopeChange('page')}
+            testId="assistant-scope-page"
+          />
+          <ScopeOption
+            label={t('assistant.scope.block')}
+            checked={scope === 'block'}
+            disabled={!selectedText}
+            title={!selectedText ? t('assistant.scope.needCursor') : undefined}
+            onSelect={() => onScopeChange('block')}
+            testId="assistant-scope-block"
+          />
+        </div>
         <textarea
           ref={inputRef}
           className="assistant-composer__input"
@@ -359,6 +347,24 @@ export function AssistantPanel({
   )
 }
 
+function QuickChip({
+  label,
+  disabled,
+  onSelect,
+  testId,
+}: {
+  label: string
+  disabled: boolean
+  onSelect: () => void
+  testId?: string
+}) {
+  return (
+    <button type="button" className="assistant-chip" disabled={disabled} onClick={onSelect} data-testid={testId}>
+      {label}
+    </button>
+  )
+}
+
 function ScopeOption({
   label,
   checked,
@@ -390,6 +396,11 @@ function ScopeOption({
       {label}
     </button>
   )
+}
+
+/** A long line to fill in ("________________") reads as a short one in the narrow panel. */
+function shortBlanks(text: string): string {
+  return text.replace(/_{7,}/g, '______')
 }
 
 function truncate(text: string, max: number): string {
@@ -517,7 +528,7 @@ function MessageView({ message, assistant, saveStatus, lastSavedAt, questionLabe
         <div className="assistant-msg__sync" data-testid="assistant-field-sync">
           <p className="assistant-msg__text">
             {message.status === 'applied'
-              ? t('assistant.fieldSync', {
+              ? t(message.places === 1 ? 'assistant.fieldSyncOne' : 'assistant.fieldSync', {
                   from: truncate(message.from, 40),
                   to: truncate(message.to, 40),
                   count: String(message.places),
@@ -625,7 +636,12 @@ function MessageView({ message, assistant, saveStatus, lastSavedAt, questionLabe
               onAcceptAll={() => {
                 const pending = message.proposals.filter((proposal) => proposal.status === 'pending').length
                 const applied = assistant.acceptAllProposals(message.id)
-                if (applied < pending) assistant.postNotice(t('assistant.proposal.leftPending', { count: String(pending - applied) }))
+                const left = pending - applied
+                if (left > 0) {
+                  assistant.postNotice(
+                    t(left === 1 ? 'assistant.proposal.leftPendingOne' : 'assistant.proposal.leftPending', { count: String(left) }),
+                  )
+                }
               }}
               onRejectAll={() => assistant.rejectAllProposals(message.id)}
             />
@@ -739,14 +755,20 @@ function OfflineView({ info, onShowBlock }: { info: AssistantOfflineInfo; onShow
       {info.placeholders.length > 0 ? (
         <>
           <p className="assistant-msg__text">
-            {t('assistant.offline.placeholders', { count: String(info.placeholders.length) })}
+            {t(info.placeholders.length === 1 ? 'assistant.offline.placeholdersOne' : 'assistant.offline.placeholders', {
+              count: String(info.placeholders.length),
+            })}
           </p>
           <ul className="assistant-notes__list">
             {info.placeholders.map((hit, index) => (
               <li key={`${hit.blockId}-${index}`}>
-                <button type="button" className="assistant-panel__link" onClick={() => onShowBlock(hit.blockId)}>
-                  {hit.context}
-                  <strong>{hit.text}</strong>
+                <button
+                  type="button"
+                  className="assistant-panel__link assistant-panel__link--wrap"
+                  onClick={() => onShowBlock(hit.blockId)}
+                >
+                  {shortBlanks(hit.context)}
+                  <strong>{shortBlanks(hit.text)}</strong>
                 </button>
               </li>
             ))}

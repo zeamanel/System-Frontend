@@ -95,7 +95,7 @@ describe('Assistant panel', () => {
   })
 
   it('says honestly that the AI is unavailable offline and shows the local check instead', async () => {
-    const { doc, template } = await createRentalDocument('Deposit: ______ Birr.')
+    const { doc, template } = await createRentalDocument('Deposit: ______________________ Birr.')
     renderWorkspace(doc, template)
     fireEvent.click(await screen.findByTestId('editor-tab-assistant'))
 
@@ -105,9 +105,12 @@ describe('Assistant panel', () => {
     const offline = await screen.findByTestId('assistant-offline')
     expect(offline).toHaveTextContent(/not available in demo mode/i)
     expect(offline).toHaveTextContent(/nothing was changed/i)
+    // One place: said in the singular, and its long line is shortened.
+    expect(offline).toHaveTextContent('1 place in the document still needs information:')
     expect(offline).toHaveTextContent('______')
+    expect(offline).not.toHaveTextContent('_______')
     // Nothing on the page changed.
-    expect(screen.getAllByText(/Deposit: ______ Birr\./).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Deposit: _+ Birr\./).length).toBeGreaterThan(0)
   })
 
   it('"Check for problems" runs the document check, without the AI', async () => {
@@ -295,7 +298,12 @@ describe('Assistant panel', () => {
       proposals: [{ kind: 'replace', blockId, newText: 'Tenant pays rent.', reason: 'Shorter.' }],
       fieldUpdates: [],
     } satisfies AssistantReply)
+    // The less common actions are behind More.
+    expect(screen.queryByTestId('assistant-shorten')).toBeNull()
+    fireEvent.click(screen.getByTestId('assistant-more'))
+    expect(screen.getByTestId('assistant-more')).toHaveAttribute('aria-expanded', 'true')
     fireEvent.click(screen.getByTestId('assistant-shorten'))
+    expect(screen.getByTestId('assistant-more')).toHaveAttribute('aria-expanded', 'false')
     const proposal = await screen.findByTestId('assistant-proposal')
     expect(askAssistantMock.mock.calls.at(-1)?.[0].message).toContain('shorter')
     fireEvent.click(within(proposal).getByTestId('assistant-proposal-accept'))
@@ -322,6 +330,7 @@ describe('Assistant panel', () => {
     renderWorkspace(doc, template)
     fireEvent.click(await screen.findByTestId('editor-tab-assistant'))
     expect(await screen.findByTestId('assistant-allowance')).toHaveTextContent('AI today: 20% left')
+    fireEvent.click(screen.getByTestId('assistant-more'))
     expect(screen.getByTestId('assistant-termination')).toBeInTheDocument()
     expect(screen.getByTestId('assistant-dispute')).toBeInTheDocument()
 
@@ -517,7 +526,7 @@ describe('Assistant panel', () => {
     fireEvent.click(screen.getByTestId('assistant-accept-all'))
     await waitFor(() => expect(document.querySelector(`[data-block-id="${ids[0]}"]`)).toHaveTextContent('First clause, rewritten.'))
     expect(document.querySelector(`[data-block-id="${ids[1]}"]`)).toHaveTextContent('Second clause, edited by me.')
-    expect(screen.getByTestId('assistant-thread')).toHaveTextContent('1 change(s) were not applied')
+    expect(screen.getByTestId('assistant-thread')).toHaveTextContent('1 change was not applied')
 
     const second = screen.getAllByTestId('assistant-proposal')[1]
     expect(within(second).getByTestId('assistant-proposal-accept')).toHaveTextContent(/apply anyway/i)

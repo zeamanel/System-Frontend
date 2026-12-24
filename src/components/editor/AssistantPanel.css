@@ -42,6 +42,14 @@
   line-height: 18px;
 }
 
+/* The conversation takes the height that is left; the message box stays at the bottom. */
+.editor-side-tabpanel--assistant {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 .assistant-panel {
   display: flex;
   flex-direction: column;
@@ -110,6 +118,11 @@
   text-align: start;
 }
 
+.assistant-panel__link--wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .assistant-thread {
   display: flex;
   flex-direction: column;
@@ -119,8 +132,8 @@
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
+  flex: 1;
   min-height: 120px;
-  max-height: 55vh;
 }
 
 .assistant-thread__empty {
@@ -328,6 +341,20 @@
   cursor: pointer;
 }
 
+.assistant-chip--more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.assistant-chip--more svg {
+  transition: transform 0.15s ease;
+}
+
+.assistant-chip--more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
 .assistant-chip:hover:not(:disabled) {
   background-color: var(--color-action-ghost-hover);
 }
@@ -395,11 +422,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
-}
-
-.assistant-scope__label {
-  font-size: var(--text-xs);
-  color: var(--color-text-tertiary);
 }
 
 .assistant-scope__option {
