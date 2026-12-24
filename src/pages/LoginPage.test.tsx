@@ -26,14 +26,15 @@ function makeRepository(overrides: Partial<SessionRepository> = {}): SessionRepo
   }
 }
 
-function renderLoginPage(repository: SessionRepository) {
+function renderLoginPage(repository: SessionRepository, address = '/login') {
   return render(
     <I18nProvider>
       <SessionProvider repository={repository}>
-        <MemoryRouter initialEntries={['/login']}>
+        <MemoryRouter initialEntries={[address]}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/" element={<p>Dashboard Home</p>} />
+            <Route path="/documents/doc-1" element={<p>The shared document</p>} />
           </Routes>
         </MemoryRouter>
       </SessionProvider>
@@ -42,6 +43,12 @@ function renderLoginPage(repository: SessionRepository) {
 }
 
 describe('LoginPage', () => {
+  it('opens the page that was asked for once signed in', async () => {
+    renderLoginPage(makeRepository(), `/login?next=${encodeURIComponent('/documents/doc-1')}`)
+    await userEvent.setup().click(await screen.findByRole('button', { name: /google/i }))
+    expect(await screen.findByText('The shared document')).toBeInTheDocument()
+  })
+
   it('renders Google sign-in button and triggers signInWithGoogle on click', async () => {
     const repository = makeRepository()
     const user = userEvent.setup()

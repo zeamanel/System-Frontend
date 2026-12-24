@@ -25,7 +25,7 @@ type Mode = 'signin' | 'signup' | 'reset'
 export default function LoginPage() {
   const { t } = useI18n()
   const navigate = useNavigate()
-  // After sign-in, back to the template chosen on a public template page (an app address only).
+  // After sign-in, to the page that was asked for (an app address only).
   const [params] = useSearchParams()
   const next = safeNext(params.get('next'))
   const { state, signIn, signUp, resetPassword, signInWithGoogle } = useSession()
