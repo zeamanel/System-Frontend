@@ -136,10 +136,11 @@ export function renameDocument(
   )
 }
 
-export function duplicateDocument(id: string): Promise<DocumentApiRecord> {
+/** `title`: a name for the copy; without one it says that it is a copy. */
+export function duplicateDocument(id: string, title?: string): Promise<DocumentApiRecord> {
   return apiClient.post<DocumentApiRecord>(
     `/documents/${encodeURIComponent(id)}/duplicate`,
-    undefined,
+    title ? { title } : undefined,
     { auth: 'required' },
   )
 }

@@ -81,6 +81,11 @@ import { InsertImageDialog } from './InsertImageDialog'
 import { useGoogleConnection } from '../../hooks/use-google'
 import { GoogleError, saveToDrive } from '../../lib/google/client'
 import { googleErrorKey } from '../google/messages'
+import { EndDateBar } from '../reminders/EndDateBar'
+import { EndDateDialog } from '../reminders/EndDateDialog'
+import { useDocumentReminder } from '../../hooks/use-reminders'
+import { useFormatDate } from '../../hooks/use-format-date'
+import { toLocalDate } from '../../lib/reminders/dates'
 import { MakeFinalDialog } from '../final/MakeFinalDialog'
 import { FinalError, finalizeDocument } from '../../lib/finals/client'
 import { bookPictureDataUrl } from '../../lib/media/ai-picture'
@@ -1594,6 +1599,12 @@ export function EditorWorkspace({
     [doc.id, editor, refresh, t, toast],
   )
 
+  // ---- When the document ends, and a reminder before it ----
+  const canEnd = !doc.isTemplate && doc.access !== 'view'
+  const [endDateOpen, setEndDateOpen] = useState(false)
+  const endsOn = useDocumentReminder(doc.id)?.endsOn
+  const formatDate = useFormatDate()
+
   // ---- Save to my Google Drive: the saved document, as PDF, into the SenedDesk folder ----
   const google = useGoogleConnection().data
   const [drivePending, setDrivePending] = useState(false)
@@ -1878,6 +1889,8 @@ export function EditorWorkspace({
         onSendToTelegram={() => void handleSendToTelegram()}
         onSaveToDrive={google.allowed && doc.access !== 'view' && doc.kind !== 'design' ? () => void handleSaveToDrive() : undefined}
         onMakeFinal={doc.isTemplate || doc.access === 'view' || doc.kind === 'design' ? undefined : () => setFinalOpen(true)}
+        onEndDate={canEnd ? () => setEndDateOpen(true) : undefined}
+        endDate={endsOn ? formatDate(toLocalDate(endsOn)) : undefined}
         onSendForReview={doc.isTemplate || doc.access === 'view' || doc.kind === 'design' ? undefined : () => setReviewOpen(true)}
         onDictate={pageLocked || previewMode || doc.access === 'view' ? undefined : handleDictate}
         dictating={dictation.state.phase !== 'idle' && dictationFor === 'page'}
@@ -1921,6 +1934,14 @@ export function EditorWorkspace({
             {t('editor.templateBannerStart')}
           </Button>
         </div>
+      ) : canEnd && onOpenDocument ? (
+        <EndDateBar
+          document={{ id: doc.id, title: editor.title }}
+          onChangeDate={() => setEndDateOpen(true)}
+          onOpenDocument={onOpenDocument}
+          beforeRenew={() => editor.saveAll()}
+          className="editor-recovered"
+        />
       ) : null}
 
       <aside className="editor-side editor-side--left" aria-hidden={!leftOpen}>
@@ -2019,6 +2040,7 @@ export function EditorWorkspace({
           onInsertGenerated={isBook && doc.access !== 'view' ? handleInsertGenerated : undefined}
         />
       ) : null}
+      {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
       {finalOpen ? <MakeFinalDialog open onClose={() => setFinalOpen(false)} onConfirm={handleMakeFinal} /> : null}
       {telegramImagesOpen ? (
         <EditorTelegramVaultDrawer

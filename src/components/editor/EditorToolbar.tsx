@@ -29,6 +29,7 @@ import {
   PrinterIcon,
   EditIcon,
   CopyIcon,
+  BellIcon,
   ShieldIcon,
   SmartphoneIcon,
   UploadIcon,
@@ -73,6 +74,10 @@ export interface EditorToolbarProps {
   onSaveToDrive?: () => void
   /** Makes the document final (absent: no menu item). */
   onMakeFinal?: () => void
+  /** When the document ends, to be reminded before it (absent: no menu item). */
+  onEndDate?: () => void
+  /** The day it ends, when one is saved. */
+  endDate?: string
   /** Sends a read-only copy to the other party to comment and approve (absent: no menu item). */
   onSendForReview?: () => void
   /** Dictate at the caret (absent: no button). */
@@ -141,6 +146,8 @@ export function EditorToolbar({
   onSendToTelegram,
   onSaveToDrive,
   onMakeFinal,
+  onEndDate,
+  endDate,
   onSendForReview,
   onDictate,
   dictating,
@@ -267,6 +274,8 @@ export function EditorToolbar({
         onSendToTelegram,
         onSaveToDrive,
         onMakeFinal,
+        onEndDate,
+        endDate,
         onSendForReview,
         onDictate,
         dictating,
@@ -313,6 +322,8 @@ function renderToolbarEnd(props: {
   onSendToTelegram?: () => void
   onSaveToDrive?: () => void
   onMakeFinal?: () => void
+  onEndDate?: () => void
+  endDate?: string
   onSendForReview?: () => void
   onDictate?: () => void
   dictating?: boolean
@@ -660,6 +671,15 @@ function renderToolbarEnd(props: {
                 <span>
                   <strong>{t('final.menu')}</strong>
                   <small>{t('final.menuHint')}</small>
+                </span>
+              </button>
+            ) : null}
+            {props.onEndDate ? (
+              <button type="button" className="editor-export-menu__item" onClick={props.onEndDate} data-testid="editor-end-date">
+                <BellIcon size={16} />
+                <span>
+                  <strong>{t('reminder.menu')}</strong>
+                  <small>{props.endDate ? t('reminder.menuEnds', { date: props.endDate }) : t('reminder.menuHint')}</small>
                 </span>
               </button>
             ) : null}

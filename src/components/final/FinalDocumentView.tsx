@@ -8,9 +8,11 @@ import type { DocumentFinal } from '../../lib/finals/client'
 import { reopenDocument } from '../../lib/finals/client'
 import type { DocumentDetailRecord } from '../../lib/repositories'
 import { useCreateExportRequest } from '../../hooks/use-documents'
+import { EndDateBar } from '../reminders/EndDateBar'
+import { EndDateDialog } from '../reminders/EndDateDialog'
 import { SharedDocumentView } from '../editor/SharedDocumentView'
 import { Badge, Button, useToast } from '../ui'
-import { CopyIcon, DownloadIcon, PrinterIcon } from '../icons'
+import { BellIcon, CopyIcon, DownloadIcon, PrinterIcon } from '../icons'
 
 export interface FinalDocumentViewProps {
   document: DocumentDetailRecord & { final: DocumentFinal }
@@ -19,6 +21,8 @@ export interface FinalDocumentViewProps {
   copying: boolean
   /** The document was reopened: load it again (it opens in the editor). */
   onReopened: () => void | Promise<unknown>
+  /** Opens another document: the copy made to renew this one. */
+  onOpenDocument: (documentId: string) => void
 }
 
 /**
@@ -26,11 +30,12 @@ export interface FinalDocumentViewProps {
  * code. Print and downloads come from the server's PDF and Word file, so
  * every copy carries the code and its QR. Reopening unlocks it.
  */
-export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onReopened }: FinalDocumentViewProps) {
+export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onReopened, onOpenDocument }: FinalDocumentViewProps) {
   const { t, locale } = useI18n()
   const toast = useToast()
   const exportRequest = useCreateExportRequest()
   const [reopening, setReopening] = useState(false)
+  const [endDateOpen, setEndDateOpen] = useState(false)
   const final = doc.final
 
   const fileUrl = async (format: 'pdf' | 'docx'): Promise<string> => {
@@ -92,6 +97,9 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
           <Button variant="secondary" size="sm" icon={<DownloadIcon size={16} />} onClick={() => void download('docx')} disabled={exportRequest.isPending} data-testid="final-docx">
             {t('final.downloadWord')}
           </Button>
+          <Button variant="ghost" size="sm" icon={<BellIcon size={16} />} onClick={() => setEndDateOpen(true)} data-testid="final-end-date">
+            {t('reminder.title')}
+          </Button>
           <Button variant="ghost" size="sm" icon={<CopyIcon size={16} />} onClick={onCopy} loading={copying} data-testid="final-copy">
             {t('final.copy')}
           </Button>
@@ -101,6 +109,7 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
         </>
       }
       notice={
+        <>
         <p className="final-view__notice" data-testid="final-notice">
           <span>
             {t('final.notice', {
@@ -112,6 +121,9 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
             {t('final.openVerify')}
           </a>
         </p>
+        <EndDateBar document={doc} onChangeDate={() => setEndDateOpen(true)} onOpenDocument={onOpenDocument} />
+        {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
+        </>
       }
     />
   )

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useI18n } from '../../i18n'
+import { queryKeys } from '../../lib/query-keys'
 import { createTelegramLinkCode, getTelegramLink, telegramLinkAvailable, unlinkTelegram, type TelegramLinkCode } from '../../lib/telegram-link/client'
 import { ApiError } from '../../lib/api'
 import { Button, Card, CardBody, CardTitle, useToast } from '../ui'
 
-const LINK_KEY = ['telegram-link'] as const
 
 /**
  * Settings → Telegram: link the person's own Telegram chat (optional). The
@@ -19,7 +19,7 @@ export function TelegramLinkCard() {
   const queryClient = useQueryClient()
   const [code, setCode] = useState<TelegramLinkCode | null>(null)
   const status = useQuery({
-    queryKey: LINK_KEY,
+    queryKey: queryKeys.telegramLink,
     queryFn: ({ signal }) => getTelegramLink(signal),
     enabled: telegramLinkAvailable(),
     refetchInterval: code ? 3000 : false,
@@ -43,7 +43,7 @@ export function TelegramLinkCard() {
   const remove = useMutation({
     mutationFn: unlinkTelegram,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: LINK_KEY })
+      void queryClient.invalidateQueries({ queryKey: queryKeys.telegramLink })
       toast.push(t('telegramLink.unlinkedToast'), { variant: 'success' })
     },
   })

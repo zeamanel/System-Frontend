@@ -65,7 +65,7 @@ beforeEach(() => vi.clearAllMocks())
 
 describe('A final document', () => {
   it('opens read only, with its code, a link to its verification page, and the server PDF and Word file', async () => {
-    render(wrap(<FinalDocumentView document={doc()} onBack={vi.fn()} onCopy={vi.fn()} copying={false} onReopened={vi.fn()} />))
+    render(wrap(<FinalDocumentView document={doc()} onBack={vi.fn()} onCopy={vi.fn()} copying={false} onOpenDocument={vi.fn()} onReopened={vi.fn()} />))
     expect(screen.getByText('Final')).toBeInTheDocument()
     expect(screen.getByTestId('final-notice')).toHaveTextContent('Verification code 7Q2K-9XTR-M4PA')
     expect(screen.getByRole('link', { name: 'Open the verification page' })).toHaveAttribute('href', FINAL.url)
@@ -86,7 +86,7 @@ describe('A final document', () => {
     vi.mocked(reopenDocument).mockResolvedValue()
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     const onReopened = vi.fn()
-    render(wrap(<FinalDocumentView document={doc()} onBack={vi.fn()} onCopy={vi.fn()} copying={false} onReopened={onReopened} />))
+    render(wrap(<FinalDocumentView document={doc()} onBack={vi.fn()} onCopy={vi.fn()} copying={false} onOpenDocument={vi.fn()} onReopened={onReopened} />))
     fireEvent.click(screen.getByTestId('final-reopen'))
     await waitFor(() => expect(onReopened).toHaveBeenCalled())
     expect(reopenDocument).toHaveBeenCalledWith('doc-1')

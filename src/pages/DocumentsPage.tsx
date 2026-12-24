@@ -12,6 +12,7 @@ import {
   useSetDocumentSharing,
   useSharedDocuments,
 } from '../hooks/use-documents'
+import { useEndDates } from '../hooks/use-reminders'
 import { useOrganization } from '../hooks/use-organization'
 import type { DocumentRecord } from '../lib/repositories'
 import { DocumentListItem } from '../components/documents/DocumentListItem'
@@ -48,6 +49,7 @@ export default function DocumentsPage() {
   const templates = useMyTemplates(showTemplates)
   const documents = showTemplates ? templates : showShared ? shared : mine
   const duplicateMutation = useDuplicateDocument()
+  const endDates = useEndDates()
   const deleteMutation = useDeleteDocument()
   const sharingMutation = useSetDocumentSharing()
   const needle = debouncedSearch.trim().toLowerCase()
@@ -173,6 +175,7 @@ export default function DocumentsPage() {
             <li key={document.id}>
               <DocumentListItem
                 document={document}
+                endsOn={endDates.get(document.id)}
                 // A template is used, not copied: "Use" starts a new document from it.
                 onDuplicate={showTemplates ? undefined : handleDuplicate}
                 onUse={showTemplates ? handleDuplicate : undefined}

@@ -55,6 +55,13 @@ export function documentTimestamps(ageHours: number): { createdAt: string; updat
 
 export const NOTIFICATION_FIXTURES: Omit<AppNotification, 'read'>[] = [
   {
+    id: 'notification-fixture-4',
+    title: '“Rental agreement — Bole, Addis Ababa” ends in 7 days',
+    body: 'Development fixture — open the document to renew it.',
+    createdAt: hoursAgo(0.1),
+    documentId: 'doc-fixture-1',
+  },
+  {
     id: 'notification-fixture-1',
     title: 'Welcome to SenedDesk',
     body: 'Development fixture — this is where service notifications will appear.',
