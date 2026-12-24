@@ -1,3 +1,4 @@
+import './pages.css'
 import './BillingPage.css'
 
 import { useCallback, useEffect, useRef, useState } from 'react'

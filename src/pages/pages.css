@@ -553,6 +553,16 @@
 
 /* ---------- Organization form ---------- */
 
+/* One form in many cards: its parts sit closer than the sections of other pages. */
+.page.org-page {
+  gap: var(--space-6);
+}
+
+.org-page > .org-note,
+.org-page > .org-invited {
+  margin: 0;
+}
+
 .org-form {
   display: flex;
   flex-direction: column;
@@ -782,11 +792,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   align-items: end;
   gap: var(--space-3);
-}
-
-.org-logo,
-.org-members {
-  margin-top: var(--space-4);
 }
 
 .org-members__list {
