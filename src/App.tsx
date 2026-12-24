@@ -1,5 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router-dom'
+import { ErrorBoundary } from './components/errors/ErrorBoundary'
 import { I18nProvider } from './i18n'
 import { PreferencesProvider } from './preferences'
 import { SessionCacheGuard } from './session/SessionCacheGuard'
@@ -13,20 +14,22 @@ const queryClient = createQueryClient()
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <SessionCacheGuard />
-        <PreferencesProvider>
-          <I18nProvider>
-            <ToastProvider>
-              <SessionExpiredNotifier />
-              <BrowserRouter>
-                <AppRoutes />
-              </BrowserRouter>
-            </ToastProvider>
-          </I18nProvider>
-        </PreferencesProvider>
-      </SessionProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <SessionProvider>
+          <SessionCacheGuard />
+          <PreferencesProvider>
+            <I18nProvider>
+              <ToastProvider>
+                <SessionExpiredNotifier />
+                <BrowserRouter>
+                  <AppRoutes />
+                </BrowserRouter>
+              </ToastProvider>
+            </I18nProvider>
+          </PreferencesProvider>
+        </SessionProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   )
 }

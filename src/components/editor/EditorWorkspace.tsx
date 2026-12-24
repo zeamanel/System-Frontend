@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ErrorBoundary } from '../errors/ErrorBoundary'
 import { useI18n, tForLocale } from '../../i18n'
 import type { MessageKey, MessageVars } from '../../i18n'
 import { useCreateExportRequest, useDuplicateDocument, useSaveAsTemplate } from '../../hooks/use-documents'
@@ -2260,9 +2261,12 @@ export function EditorWorkspace({
         <p className="editor-dialog__text">{t('editor.sendTelegramBody')}</p>
         {telegramLink ? (
           <div className="editor-telegram-send" data-testid="send-telegram-dialog">
-            <Suspense fallback={null}>
-              <TelegramQrCode value={telegramLink} label={t('editor.sendTelegramQr')} />
-            </Suspense>
+            {/* Without the code, the button below still opens Telegram. */}
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={null}>
+                <TelegramQrCode value={telegramLink} label={t('editor.sendTelegramQr')} />
+              </Suspense>
+            </ErrorBoundary>
             <a className="btn btn--primary btn--md" href={telegramLink} target="_blank" rel="noopener noreferrer" data-testid="send-telegram-open">
               {t('editor.sendTelegramOpen')}
             </a>

@@ -2,7 +2,7 @@
 // the text is in the page itself, for search engines and share previews, and
 // the app takes over when it loads. Also writes app.html (the app shell, not
 // to be listed), sitemap.xml and robots.txt.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -86,7 +86,25 @@ function page({ lang, head, styles = [], scripts = [], body = '' }) {
 
 // The app behind sign-in and private links (reviews, shares, verification results): never listed.
 // (index.html becomes the home page below.)
-const shell = page({ lang: 'en', head: '<title>SenedDesk</title>\n    <meta name="robots" content="noindex">' })
+// It is empty until the code runs: if the code never arrives, the note below appears
+// after a while (styles only: the site allows no scripts written in the page).
+const SLOW_NOTE = `<div id="slow-note">
+      <style>
+        #slow-note { display: none; position: fixed; inset: 20vh 0 auto; max-width: 480px; margin: 0 auto; padding: 0 16px; font: 16px/1.6 system-ui, sans-serif; text-align: center; color: #18181b; }
+        #slow-note p { margin: 0 0 16px; }
+        #slow-note a { display: inline-block; padding: 10px 20px; border-radius: 8px; background: #18181b; color: #fff; text-decoration: none; }
+        #root:empty + #slow-note { display: block; animation: slow-note 0s 12s both; }
+        @keyframes slow-note { from { visibility: hidden; } to { visibility: visible; } }
+      </style>
+      <p>SenedDesk is taking long to open. Check your internet connection, then reload the page.</p>
+      <p lang="am">SenedDesk ለመክፈት ጊዜ እየወሰደ ነው። የኢንተርኔት ግንኙነትዎን ያረጋግጡ፣ ከዚያ ገጹን እንደገና ይጫኑት።</p>
+      <p lang="om">SenedDesk banamuuf yeroo dheeraa fudhachaa jira. Walqunnamtii interneetii keessan mirkaneessaa, achiis fuula kana irra deebi'aa fe'aa.</p>
+      <p><a href="">Reload · እንደገና ጫን · Irra deebi'ii fe'i</a></p>
+    </div>`
+const shell = page({ lang: 'en', head: '<title>SenedDesk</title>\n    <meta name="robots" content="noindex">' }).replace(
+  '<div id="root"></div>',
+  `<div id="root"></div>\n    ${SLOW_NOTE}`,
+)
 writeFileSync(join(dist, 'app.html'), shell)
 
 let written = 0
@@ -105,6 +123,11 @@ for (const target of prerenderTargets()) {
 const preview = isCloudflarePreview(process.env)
 writeFileSync(join(dist, 'robots.txt'), robotsTxt({ preview }))
 if (!preview) writeFileSync(join(dist, 'sitemap.xml'), sitemapXml())
+
+// The service worker installs only when every file it lists is there: a wrong list would end offline use.
+const listed = JSON.parse(/PRECACHE = (\[[^\]]*\])/.exec(readFileSync(join(dist, 'sw.js'), 'utf8'))[1])
+const absent = listed.filter((url) => !existsSync(join(dist, url)))
+if (absent.length > 0) throw new Error(`prerender: sw.js lists files that are not in the build: ${absent.join(', ')}`)
 
 // Build-only files: not served.
 rmSync(join(dist, '.vite'), { recursive: true, force: true })

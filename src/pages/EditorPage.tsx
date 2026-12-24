@@ -2,6 +2,7 @@ import './pages.css'
 
 import { Suspense, lazy, useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { withRetry } from '../lib/page-load'
 import { useI18n, useLocaleReady } from '../i18n'
 import { useDocument, useDuplicateDocument } from '../hooks/use-documents'
 import { useTemplateDetail } from '../hooks/use-templates'
@@ -12,7 +13,7 @@ import { EditorWorkspace, type NewCustomerDocumentInput } from '../components/ed
 import { useStartTemplateDocument } from '../hooks/use-start-template-document'
 import { documentKindOf } from '../lib/editor/document-kind'
 
-const DesignWorkspace = lazy(() => import('../designs/DesignWorkspace'))
+const DesignWorkspace = lazy(() => withRetry(() => import('../designs/DesignWorkspace')))
 
 /**
  * Document editor route: loads the document (and its template schema for the

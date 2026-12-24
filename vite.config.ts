@@ -21,6 +21,8 @@ const LINKED_TEMPLATES = [...HOME_SAMPLES, ...Object.values(ANSWER_TEMPLATES).fl
 function serviceWorker(): Plugin {
   return {
     name: 'seneddesk-service-worker',
+    // After Vite has dropped the code files that only held styles: a listed file that is not there stops the install.
+    enforce: 'post',
     // The app build only (not the build-time page renderer).
     apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     generateBundle(_options, bundle) {
