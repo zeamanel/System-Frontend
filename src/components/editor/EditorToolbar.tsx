@@ -764,6 +764,8 @@ function renderToolbarEnd(props: {
         icon={<PrinterIcon size={16} />}
         onClick={props.onPrint}
         className="editor-toolbar__print"
+        title={`${t('common.print')} (Ctrl+P)`}
+        aria-keyshortcuts="Control+P Meta+P"
       >
         {t('common.print')}
       </Button>

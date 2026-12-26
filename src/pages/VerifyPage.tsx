@@ -122,7 +122,12 @@ export default function VerifyPage() {
               {result.verification.issuedBy ? (
                 <>
                   <dt>{t('verify.issuedBy')}</dt>
-                  <dd dir="auto">{result.verification.issuedBy}</dd>
+                  <dd dir="auto">
+                    {result.verification.issuedBy}
+                    <small className="verify-page__issuer-note" data-testid="verify-issuer-note">
+                      {t('verify.issuerNote')}
+                    </small>
+                  </dd>
                 </>
               ) : null}
               <dt>{t('verify.finalizedAt')}</dt>

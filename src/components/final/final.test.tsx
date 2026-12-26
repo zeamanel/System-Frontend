@@ -92,6 +92,21 @@ describe('A final document', () => {
     expect(reopenDocument).toHaveBeenCalledWith('doc-1')
     expect(await screen.findByText('The document is open for editing again.')).toBeInTheDocument()
   })
+
+  it('gives a colleague the sealed copy, and nothing only the owner may do', async () => {
+    const theirs = { ...doc(), access: 'view' as const, shared: true, ownerName: 'Selam Tesfaye' }
+    render(wrap(<FinalDocumentView document={theirs} onBack={vi.fn()} onCopy={vi.fn()} copying={false} onOpenDocument={vi.fn()} onReopened={vi.fn()} />))
+    expect(screen.getByTestId('final-notice')).toHaveTextContent('Verification code 7Q2K-9XTR-M4PA')
+    expect(screen.getByText('Shared by Selam Tesfaye. Only they can open it for editing again.')).toBeInTheDocument()
+    expect(screen.queryByTestId('final-reopen')).toBeNull()
+    expect(screen.queryByTestId('final-end-date')).toBeNull()
+
+    // Ctrl+P prints the sealed PDF, not the screen.
+    const tab = { location: { href: '' }, close: vi.fn() }
+    vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window)
+    fireEvent.keyDown(document, { key: 'p', code: 'KeyP', ctrlKey: true })
+    await waitFor(() => expect(tab.location.href).toMatch(/disposition=inline$/))
+  })
 })
 
 describe('The verification page', () => {
@@ -130,6 +145,7 @@ describe('The verification page', () => {
     expect(status).toHaveAttribute('data-status', 'final')
     expect(status).toHaveTextContent('This is a final document issued with SenedDesk.')
     expect(screen.getByText('Addis Transport PLC')).toBeInTheDocument()
+    expect(screen.getByTestId('verify-issuer-note')).toHaveTextContent('SenedDesk has not checked who they are')
     expect(screen.getByText(FINAL.fingerprint)).toBeInTheDocument()
     expect(screen.getByTestId('verify-text')).toHaveTextContent('Abebe Kebede worked here as a driver.')
     expect(verifyDocument).toHaveBeenCalledWith(FINAL.code)

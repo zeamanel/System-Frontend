@@ -1,5 +1,6 @@
 import { env } from '../../config/env'
 import { apiClient, ApiError } from '../api'
+import type { DocumentCheckIssue } from '../document-check/check'
 
 /**
  * Final documents: the owner makes a document final (locked, with a public
@@ -31,23 +32,51 @@ export function readFinal(raw: unknown): DocumentFinal | null {
   }
 }
 
-export type FinalFailure = 'demo' | 'already-final' | 'empty' | 'failed'
+export type FinalFailure = 'demo' | 'already-final' | 'empty' | 'problems' | 'failed'
 
 export class FinalError extends Error {
   readonly reason: FinalFailure
-  constructor(reason: FinalFailure) {
+  /** With `problems`: what would be sealed into the document. */
+  readonly issues: DocumentCheckIssue[]
+  constructor(reason: FinalFailure, issues: DocumentCheckIssue[] = []) {
     super(`Final document: ${reason}`)
     this.name = 'FinalError'
     this.reason = reason
+    this.issues = issues
   }
 }
 
 const online = (): boolean => env.dataSource === 'http'
 
-export async function finalizeDocument(documentId: string, showText: boolean): Promise<DocumentFinal> {
+/** The problems in a DOCUMENT_HAS_PROBLEMS answer. */
+function readIssues(details: unknown): DocumentCheckIssue[] {
+  const list = (details as { issues?: unknown } | null | undefined)?.issues
+  if (!Array.isArray(list)) return []
+  return list.flatMap((raw: unknown, index) => {
+    const value = (raw ?? {}) as Partial<DocumentCheckIssue>
+    if (typeof value.code !== 'string' || typeof value.message !== 'string') return []
+    return [
+      {
+        id: typeof value.id === 'string' ? value.id : `${value.code}:${index}`,
+        severity: 'error' as const,
+        code: value.code,
+        message: value.message,
+        ...(typeof value.blockId === 'string' ? { blockId: value.blockId } : {}),
+        params: value.params && typeof value.params === 'object' ? value.params : {},
+      },
+    ]
+  })
+}
+
+/**
+ * Makes the document final as it is saved. A document with a gap, a wrong
+ * amount in words or an impossible date is refused with `problems`, until the
+ * owner has seen them and accepts.
+ */
+export async function finalizeDocument(documentId: string, showText: boolean, acceptProblems = false): Promise<DocumentFinal> {
   if (!online()) throw new FinalError('demo')
   try {
-    const final = readFinal(await apiClient.post(`/documents/${encodeURIComponent(documentId)}/finalize`, { showText }, { auth: 'required' }))
+    const final = readFinal(await apiClient.post(`/documents/${encodeURIComponent(documentId)}/finalize`, { showText, ...(acceptProblems ? { acceptProblems } : {}) }, { auth: 'required' }))
     if (!final) throw new FinalError('failed')
     return final
   } catch (error) {
@@ -55,6 +84,7 @@ export async function finalizeDocument(documentId: string, showText: boolean): P
     if (error instanceof ApiError && error.status === 409) {
       throw new FinalError(/empty/i.test(error.message) ? 'empty' : 'already-final')
     }
+    if (error instanceof ApiError && error.code === 'DOCUMENT_HAS_PROBLEMS') throw new FinalError('problems', readIssues(error.details))
     throw new FinalError('failed')
   }
 }

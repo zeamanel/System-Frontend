@@ -88,6 +88,8 @@ import { useFormatDate } from '../../hooks/use-format-date'
 import { toLocalDate } from '../../lib/reminders/dates'
 import { MakeFinalDialog } from '../final/MakeFinalDialog'
 import { FinalError, finalizeDocument } from '../../lib/finals/client'
+import { isPersonalDocument } from '../../lib/finals/privacy'
+import { dialogOpen, isShortcut, shortcutLetter } from '../../lib/keyboard'
 import { bookPictureDataUrl } from '../../lib/media/ai-picture'
 import { EditorTelegramVaultDrawer } from './EditorTelegramVaultDrawer'
 import type { SavedImageKind } from '../../lib/saved-images/types'
@@ -124,7 +126,7 @@ import { useDocumentEditor, type FieldSyncEvent } from './useDocumentEditor'
 import { AssistantPanel } from './AssistantPanel'
 import { useAssistant } from './useAssistant'
 import { useIssueText } from './check-issue-text'
-import { isPrintProblem, type DocumentCheckResult } from '../../lib/document-check/check'
+import { isPrintProblem, type DocumentCheckIssue, type DocumentCheckResult } from '../../lib/document-check/check'
 import { consumePendingNotes } from '../../lib/assistant/pending-notes'
 import { blockPlainText, pageIndexOf } from '../../lib/assistant/context'
 import { buildStreamPreview, keepUnchanged, parseStreamBlocks } from '../../lib/editor/stream-preview'
@@ -686,7 +688,7 @@ export function EditorWorkspace({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return
-      const key = event.key.toLowerCase()
+      const key = shortcutLetter(event)
       const isUndo = key === 'z' && !event.shiftKey
       const isRedo = (key === 'z' && event.shiftKey) || (key === 'y' && !event.metaKey)
       if (!isUndo && !isRedo) return
@@ -1531,6 +1533,23 @@ export function EditorWorkspace({
     triggerPrint()
   }, [editor, lookContext, runCheck, template])
 
+  // Ctrl/Cmd+P prints as the Print button does (with its check), and Ctrl/Cmd+S saves now;
+  // the browser's own would print the screen unchecked and save the web page.
+  const pageKeysRef = useRef({ print: handlePrint, save: editor.save })
+  pageKeysRef.current = { print: handlePrint, save: editor.save }
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      const print = isShortcut(event, 'p')
+      if (!print && !isShortcut(event, 's')) return
+      event.preventDefault()
+      if (event.repeat || dialogOpen()) return
+      if (print) void pageKeysRef.current.print()
+      else void pageKeysRef.current.save()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   const reviewPrintProblems = useCallback((): void => {
     if (printCheck) postCheck(printCheck)
     setPrintCheck(null)
@@ -1588,15 +1607,24 @@ export function EditorWorkspace({
   // ---- Make final: locked, with a verification code on every copy (the page then reloads as final) ----
   const [finalOpen, setFinalOpen] = useState(false)
   const handleMakeFinal = useCallback(
-    async (showText: boolean): Promise<void> => {
+    async (showText: boolean, acceptProblems: boolean): Promise<void> => {
       // Only the saved text is made final: save the latest edits first.
       if (!(await editor.flush())) throw new FinalError('failed')
-      const final = await finalizeDocument(doc.id, showText)
+      const final = await finalizeDocument(doc.id, showText, acceptProblems)
       setFinalOpen(false)
       toast.push(t('final.done', { code: final.code }), { variant: 'success' })
       await refresh()
     },
     [doc.id, editor, refresh, t, toast],
+  )
+
+  const reviewFinalProblems = useCallback(
+    (issues: DocumentCheckIssue[]): void => {
+      setFinalOpen(false)
+      postCheck({ ok: false, summary: { errors: issues.length, warnings: 0 }, issues })
+      openAssistant()
+    },
+    [openAssistant, postCheck],
   )
 
   // ---- When the document ends, and a reminder before it ----
@@ -2041,7 +2069,15 @@ export function EditorWorkspace({
         />
       ) : null}
       {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
-      {finalOpen ? <MakeFinalDialog open onClose={() => setFinalOpen(false)} onConfirm={handleMakeFinal} /> : null}
+      {finalOpen ? (
+        <MakeFinalDialog
+          open
+          onClose={() => setFinalOpen(false)}
+          onConfirm={handleMakeFinal}
+          onReview={reviewFinalProblems}
+          personal={isPersonalDocument(template?.documentTypeId, template?.category)}
+        />
+      ) : null}
       {telegramImagesOpen ? (
         <EditorTelegramVaultDrawer
           isOpen

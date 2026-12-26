@@ -1,6 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getRepositories } from '../lib/repositories'
-import type { CreateDocumentPayload, UpdateDocumentPayload } from '../lib/repositories'
+import type { CreateDocumentPayload, DocumentRecord, UpdateDocumentPayload } from '../lib/repositories'
+import { DOCUMENTS_PAGE_SIZE } from '../lib/repositories/types'
 import { queryKeys } from '../lib/query-keys'
 import type { ExportFormat } from '../types/api'
 
@@ -20,6 +22,43 @@ export function useSharedDocuments(search?: string, enabled = true) {
     placeholderData: (previous) => previous,
     enabled,
   })
+}
+
+/**
+ * The documents after the first page, for people with more than one page of
+ * them. Nothing is read until the user asks for them.
+ */
+export function useOlderDocuments(scope: 'mine' | 'shared', search: string | undefined, firstPage: DocumentRecord[] | undefined) {
+  const [asked, setAsked] = useState<string | null>(null)
+  const list = `${scope}:${search ?? ''}`
+  const full = (firstPage?.length ?? 0) >= DOCUMENTS_PAGE_SIZE
+  const older = useInfiniteQuery({
+    queryKey: queryKeys.documents.older(scope, search),
+    queryFn: ({ pageParam }) => {
+      const { documents } = getRepositories()
+      return scope === 'shared' ? documents.listShared({ search, offset: pageParam }) : documents.list({ search, offset: pageParam })
+    },
+    initialPageParam: DOCUMENTS_PAGE_SIZE,
+    getNextPageParam: (last: DocumentRecord[], _pages, offset: number) => (last.length >= DOCUMENTS_PAGE_SIZE ? offset + DOCUMENTS_PAGE_SIZE : undefined),
+    enabled: full && asked === list,
+  })
+  const open = full && asked === list
+  // A document edited meanwhile moves to the first page: it is listed once, there.
+  const seen = new Set((firstPage ?? []).map((document) => document.id))
+  const items = open
+    ? (older.data?.pages.flat() ?? []).filter((document) => !seen.has(document.id) && Boolean(seen.add(document.id)))
+    : []
+  return {
+    items,
+    hasMore: full && (!open || !older.data || older.hasNextPage),
+    loading: open && older.isFetching && !(older.data && !older.isFetchingNextPage),
+    failed: open && older.isError,
+    showMore: () => {
+      if (!open) setAsked(list)
+      else if (!older.data) void older.refetch()
+      else void older.fetchNextPage()
+    },
+  }
 }
 
 /** The user's own templates (and those shared with their organization). */

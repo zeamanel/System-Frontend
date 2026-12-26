@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { toGeezNumeral } from './ethiopian/numerals'
 import { formatDate, formatRelativeTime } from './datetime'
 
 const day = new Date(2026, 11, 23, 12)
@@ -15,6 +16,19 @@ describe('dates in each interface language', () => {
     expect(formatDate(day, 'om')).toBe('Muddee 23, 2026')
     expect(formatDate(day, 'en')).toBe('December 23, 2026')
   })
+})
+
+describe("Ge'ez numerals", () => {
+  it('writes the day and year of a date in them when chosen in Settings', () => {
+    expect(formatDate(day, 'en', { ...ethiopian, numberFormat: 'ethi' })).toBe('Tahsas ፲፬, ፳፻፲፱ E.C.')
+    expect(formatDate(day, 'en', { numberFormat: 'ethi' })).toBe('December ፳፫, ፳፻፳፮')
+    expect(formatDate(day, 'en', { ...ethiopian, numberFormat: 'latn' })).toBe('Tahsas 14, 2019 E.C.')
+  })
+
+  it.each([
+    [1, '፩'], [10, '፲'], [30, '፴'], [99, '፺፱'], [100, '፻'], [101, '፻፩'], [200, '፪፻'], [1000, '፲፻'], [1999, '፲፱፻፺፱'], [2000, '፳፻'],
+    [0, '0'], [10000, '10000'], [1.5, '1.5'],
+  ])('%s', (value, text) => expect(toGeezNumeral(value)).toBe(text))
 })
 
 describe('relative time in Afaan Oromoo', () => {

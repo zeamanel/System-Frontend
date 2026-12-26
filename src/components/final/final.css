@@ -149,3 +149,19 @@
   color: var(--color-text);
   text-decoration: underline;
 }
+
+.final-dialog__problems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning, #b25e09);
+  border-radius: var(--radius-md, 8px);
+}
+
+.verify-page__issuer-note {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}

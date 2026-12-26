@@ -415,8 +415,17 @@ export interface TemplatesRepository {
   get(id: string, locale: Locale): Promise<TemplateDetail | null>
 }
 
+/** Documents read at a time; `offset` reads the ones after those already shown. */
+export const DOCUMENTS_PAGE_SIZE = 200
+
+export interface DocumentListOptions {
+  search?: string
+  offset?: number
+}
+
 export interface DocumentsRepository {
-  list(options?: { search?: string }): Promise<DocumentRecord[]>
+  /** The newest documents first, at most DOCUMENTS_PAGE_SIZE. */
+  list(options?: DocumentListOptions): Promise<DocumentRecord[]>
   recent(limit: number): Promise<DocumentRecord[]>
   get(id: string): Promise<DocumentDetailRecord | null>
   create(payload: CreateDocumentPayload): Promise<DocumentRecord>
@@ -440,7 +449,7 @@ export interface DocumentsRepository {
   restoreVersion(id: string, version: number): Promise<DocumentDetailRecord>
   delete(id: string): Promise<void>
   /** Documents shared with the user's organization (their own included). */
-  listShared(options?: { search?: string }): Promise<DocumentRecord[]>
+  listShared(options?: DocumentListOptions): Promise<DocumentRecord[]>
   /** Owner only: share with the organization, or make private again. */
   setSharing(id: string, shared: boolean): Promise<DocumentDetailRecord>
   /** The user's own templates, and those colleagues shared with their organization. */

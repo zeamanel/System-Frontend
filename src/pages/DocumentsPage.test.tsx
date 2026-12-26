@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
 import { ToastProvider } from '../components/ui'
 import { getRepositories } from '../lib/repositories'
+import type { DocumentRecord } from '../lib/repositories'
 import DocumentsPage from './DocumentsPage'
 
 function renderPage() {
@@ -107,5 +108,50 @@ describe('DocumentsPage: my templates', () => {
     renderPage()
     fireEvent.click(await screen.findByTestId('documents-tab-templates'))
     expect(await screen.findByText('No templates yet')).toBeInTheDocument()
+  })
+})
+
+describe('More documents than one page', () => {
+  afterEach(() => vi.restoreAllMocks())
+  const record = (n: number): DocumentRecord => ({
+    id: `d${n}`, title: `Letter ${n}`, templateId: null, templateTitle: null, status: 'draft', language: 'en',
+    createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', access: 'owner',
+  })
+
+  it('shows the older ones when asked, each once, until there are no more', async () => {
+    const all = Array.from({ length: 201 }, (_, n) => record(n))
+    // The last of the first page moved up while the second was read: it comes again.
+    const list = vi
+      .spyOn(getRepositories().documents, 'list')
+      .mockImplementation(async (options) => (options?.offset ? all.slice(options.offset - 1) : all.slice(0, 200)))
+    renderPage()
+    const more = await screen.findByTestId('documents-older')
+    expect(list.mock.calls.every(([options]) => !options?.offset)).toBe(true)
+    fireEvent.click(more)
+    expect(await screen.findByText('Letter 200')).toBeInTheDocument()
+    expect(screen.getAllByText('Letter 199')).toHaveLength(1)
+    expect(list).toHaveBeenLastCalledWith({ search: undefined, offset: 200 })
+    await waitFor(() => expect(screen.queryByTestId('documents-older')).toBeNull())
+  })
+
+  it('says so when they cannot be loaded, and offers to try again', async () => {
+    const all = Array.from({ length: 201 }, (_, n) => record(n))
+    let fail = true
+    vi.spyOn(getRepositories().documents, 'list').mockImplementation(async (options) => {
+      if (options?.offset && fail) throw new Error('offline')
+      return options?.offset ? all.slice(options.offset) : all.slice(0, 200)
+    })
+    renderPage()
+    fireEvent.click(await screen.findByTestId('documents-older'))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Older documents could not be loaded')
+    fail = false
+    fireEvent.click(screen.getByTestId('documents-older'))
+    expect(await screen.findByText('Letter 200')).toBeInTheDocument()
+  })
+
+  it('has no such button for a short list', async () => {
+    renderPage()
+    await screen.findByTestId('share-doc-doc-fixture-1')
+    expect(screen.queryByTestId('documents-older')).toBeNull()
   })
 })

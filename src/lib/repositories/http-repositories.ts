@@ -38,7 +38,7 @@ import {
 } from '../api/auth-store'
 import { DocumentConflictError, ExportUnavailableError } from './errors'
 import { matchesCategory, toSummary, toDetail } from './fixtures/template-filtering'
-import { createSearchMatcher } from '../search/text'
+import { createSearchMatcher, matchesSearch } from '../search/text'
 
 /** Built-in templates, used only when the backend lacks one; loaded on first use (keeps them out of the startup bundle). */
 type FallbackTemplates = TemplateFixture[] | (() => Promise<TemplateFixture[]>)
@@ -70,6 +70,7 @@ import type {
   SessionUser,
   TemplateCategory,
   TemplateDetail,
+  DocumentListOptions,
   UsageInfo,
   TemplateFixture,
   TemplateListOptions,
@@ -83,6 +84,7 @@ import type {
   MediaRecord,
   MediaRepository,
 } from './types'
+import { DOCUMENTS_PAGE_SIZE } from './types'
 import { matchesDocumentKind } from '../templates/document-type'
 import type {
   ExportRequest,
@@ -611,20 +613,23 @@ class HttpDocumentsRepository implements DocumentsRepository {
     return kept
   }
 
-  async list(options?: { search?: string }): Promise<DocumentRecord[]> {
+  async list(options?: DocumentListOptions): Promise<DocumentRecord[]> {
     const search = options?.search?.trim()
+    // A later page is only read online: what is kept for offline work is the newest page.
+    if (options?.offset) {
+      return (await fetchDocumentsEndpoint({ ...(search ? { search } : {}), limit: DOCUMENTS_PAGE_SIZE, offset: options.offset })).map(mapDocument)
+    }
     if (!search) {
       // Backend returns a bare array (totals via X-Total-Count when needed).
-      return withOfflineCopy('documents:list', async () => (await fetchDocumentsEndpoint({ limit: 200 })).map(mapDocument))
+      return withOfflineCopy('documents:list', async () => (await fetchDocumentsEndpoint({ limit: DOCUMENTS_PAGE_SIZE })).map(mapDocument))
     }
     try {
-      const records = await fetchDocumentsEndpoint({ search, limit: 200 })
+      const records = await fetchDocumentsEndpoint({ search, limit: DOCUMENTS_PAGE_SIZE })
       reportNetworkSuccess()
       return records.map(mapDocument)
     } catch (error) {
       // Offline: search the kept list by title.
-      const needle = search.toLowerCase()
-      return (await this.keptList(error)).filter((document) => document.title.toLowerCase().includes(needle))
+      return (await this.keptList(error)).filter((document) => matchesSearch(search, document.title))
     }
   }
 
@@ -749,10 +754,17 @@ class HttpDocumentsRepository implements DocumentsRepository {
     void forgetDocument(id).catch(() => undefined)
   }
 
-  async listShared(options?: { search?: string }): Promise<DocumentRecord[]> {
+  async listShared(options?: DocumentListOptions): Promise<DocumentRecord[]> {
     // An older backend ignores `scope` and returns the caller's own documents
     // without a `shared` flag: only records marked shared count.
-    const records = await nullOnNotFound(() => fetchDocumentsEndpoint({ search: options?.search, limit: 200, scope: 'shared' }))
+    const records = await nullOnNotFound(() => 
+      fetchDocumentsEndpoint({
+        search: options?.search,
+        limit: DOCUMENTS_PAGE_SIZE,
+        ...(options?.offset ? { offset: options.offset } : {}),
+        scope: 'shared',
+      }),
+    )
     return (records ?? []).filter((record) => record.shared === true).map(mapDocument)
   }
 

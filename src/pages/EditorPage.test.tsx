@@ -188,4 +188,19 @@ describe('EditorPage', () => {
     expect(stored?.content).toContain('Original wording.')
     expect((await docs.versions(created.id)).map((v) => v.version)).toEqual([3, 2, 1])
   })
+
+  it("opens a colleague's final document with its verification code, not as a plain shared copy", async () => {
+    const documents = getRepositories().documents
+    const realGet = documents.get.bind(documents)
+    vi.spyOn(documents, 'get').mockImplementation(async (id) => {
+      const doc = await realGet(id)
+      return doc && {
+        ...doc, shared: true, access: 'view', ownerName: 'Selam Tesfaye',
+        final: { code: '7Q2K-9XTR-M4PA', url: 'https://app.example/verify/7Q2K-9XTR-M4PA', version: 1, finalizedAt: '2026-11-28T09:00:00.000Z', showText: true, fingerprint: 'F' },
+      }
+    })
+    renderEditor('/documents/doc-fixture-1')
+    expect(await screen.findByTestId('final-notice')).toHaveTextContent('7Q2K-9XTR-M4PA')
+    expect(screen.queryByTestId('final-reopen')).toBeNull()
+  })
 })
