@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
-import { formatDate, formatRelativeTime } from '../../lib/datetime'
+import { useFormatDate } from '../../hooks/use-format-date'
+import { formatRelativeTime } from '../../lib/datetime'
 import { collectionLabel, fieldLabel } from '../../lib/data/labels'
 import type { ActivityItem, ForgetResult } from '../../lib/data/types'
 import { useDataActivity, useForgetRecord, useRecordActivity } from '../../hooks/use-data'
@@ -128,7 +129,8 @@ export function ForgetDialog({
   record: { id: string; name: string }
   onForgotten: () => void
 }) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
+  const formatDate = useFormatDate()
   const toast = useToast()
   const forget = useForgetRecord()
   const [typed, setTyped] = useState('')
@@ -163,7 +165,7 @@ export function ForgetDialog({
                     {doc.mine ? <Link to={`/documents/${encodeURIComponent(doc.id)}`}>{doc.title}</Link> : doc.title}
                     <small>
                       {' · '}
-                      {doc.mine ? t('privacy.yourDocument') : doc.owner} · {formatDate(new Date(doc.updatedAt), locale)}
+                      {doc.mine ? t('privacy.yourDocument') : doc.owner} · {formatDate(new Date(doc.updatedAt))}
                     </small>
                   </li>
                 ))}

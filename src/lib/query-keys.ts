@@ -18,6 +18,8 @@ export const queryKeys = {
     all: ['documents'] as const,
     list: (search?: string) => ['documents', 'list', search ?? null] as const,
     shared: (search?: string) => ['documents', 'shared', search ?? null] as const,
+    /** The documents after the first page of `list` or `shared`. */
+    older: (scope: 'mine' | 'shared', search?: string) => ['documents', 'older', scope, search ?? null] as const,
     templates: ['documents', 'templates'] as const,
     /** Under `documents`: a renamed or deleted document changes this list too. */
     reminders: ['documents', 'reminders'] as const,

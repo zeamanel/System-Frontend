@@ -7,6 +7,7 @@ import { env } from '../../config/env'
 import { INFO_PAGES, INFO_PATHS } from '../../content/info/inline'
 import { useI18n } from '../../i18n'
 import { useSession } from '../../session'
+import { InstallButton } from '../../components/install/InstallButton'
 import { Logo } from '../../components/layout/Logo'
 import { RegionMenu } from '../../components/layout/RegionMenu'
 import { localizedPath } from '../../seo/site'
@@ -105,6 +106,7 @@ export function InfoLayout({
             </Link>
           ))}
           <Link to={localizedPath('/verify', locale)}>{t('verify.title')}</Link>
+          <InstallButton className="info__footer-install">{t('install.button', { app: env.appName })}</InstallButton>
         </nav>
         <p>
           © {new Date().getFullYear()} {env.appName}

@@ -98,6 +98,16 @@
   text-decoration: none;
 }
 
+.info__footer-install {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.info__footer-install:hover,
 .info__footer-nav a:hover {
   color: var(--color-text);
   text-decoration: underline;
@@ -497,6 +507,7 @@
     row-gap: 0;
   }
 
+  .info__footer-install,
   .info__footer-nav a {
     padding: 10px 0;
   }

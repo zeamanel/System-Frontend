@@ -3,7 +3,8 @@ import './reviews.css'
 import { useState } from 'react'
 import { useI18n, type MessageKey } from '../../i18n'
 import { useCreateReview, useDocumentReviews, useRevokeReview } from '../../hooks/use-reviews'
-import { formatDate, formatRelativeTime } from '../../lib/datetime'
+import { useFormatDate } from '../../hooks/use-format-date'
+import { formatRelativeTime } from '../../lib/datetime'
 import { reviewUrl } from '../../lib/reviews/client'
 import type { DocumentReview, ReviewStatus } from '../../lib/reviews/types'
 import { Badge, Button, Dialog, Input, Select, useToast } from '../ui'
@@ -32,6 +33,7 @@ export interface SendForReviewDialogProps {
  */
 export function SendForReviewDialog({ open, onClose, documentId, beforeCreate, onWorkOn }: SendForReviewDialogProps) {
   const { t, locale } = useI18n()
+  const formatDate = useFormatDate()
   const toast = useToast()
   const reviews = useDocumentReviews(documentId, open)
   const create = useCreateReview(documentId)
@@ -166,7 +168,7 @@ export function SendForReviewDialog({ open, onClose, documentId, beforeCreate, o
                         review.lastViewedAt
                           ? t('reviews.opened', { time: formatRelativeTime(review.lastViewedAt, locale) })
                           : t('reviews.notOpened'),
-                        live ? t('reviews.expires', { date: formatDate(new Date(review.expiresAt), locale) }) : null,
+                        live ? t('reviews.expires', { date: formatDate(new Date(review.expiresAt)) }) : null,
                       ]
                         .filter(Boolean)
                         .join(' · ')}

@@ -9,12 +9,14 @@ import {
   useDocumentsList,
   useDuplicateDocument,
   useMyTemplates,
+  useOlderDocuments,
   useSetDocumentSharing,
   useSharedDocuments,
 } from '../hooks/use-documents'
 import { useEndDates } from '../hooks/use-reminders'
 import { useOrganization } from '../hooks/use-organization'
 import type { DocumentRecord } from '../lib/repositories'
+import { matchesSearch } from '../lib/search/text'
 import { DocumentListItem } from '../components/documents/DocumentListItem'
 import { OpenLocalFileButton } from '../components/documents/OpenLocalFileButton'
 import { TelegramBridgeButton } from '../components/documents/TelegramBridgeButton'
@@ -52,9 +54,11 @@ export default function DocumentsPage() {
   const endDates = useEndDates()
   const deleteMutation = useDeleteDocument()
   const sharingMutation = useSetDocumentSharing()
-  const needle = debouncedSearch.trim().toLowerCase()
+  const older = useOlderDocuments(showShared ? 'shared' : 'mine', debouncedSearch.trim() || undefined, showTemplates ? undefined : documents.data)
   // Templates are few: the search filters them here.
-  const items = (documents.data ?? []).filter((document) => !showTemplates || !needle || document.title.toLowerCase().includes(needle))
+  const items = showTemplates
+    ? (templates.data ?? []).filter((document) => matchesSearch(debouncedSearch, document.title))
+    : [...(documents.data ?? []), ...older.items]
   const tabs: Tab[] = hasOrganization ? ['mine', 'templates', 'shared'] : ['mine', 'templates']
 
   const handleToggleShare = async (document: DocumentRecord) => {
@@ -170,21 +174,31 @@ export default function DocumentsPage() {
           />
         )
       ) : (
-        <ul className="document-list document-list--panel">
-          {items.map((document) => (
-            <li key={document.id}>
-              <DocumentListItem
-                document={document}
-                endsOn={endDates.get(document.id)}
-                // A template is used, not copied: "Use" starts a new document from it.
-                onDuplicate={showTemplates ? undefined : handleDuplicate}
-                onUse={showTemplates ? handleDuplicate : undefined}
-                onDelete={handleDelete}
-                onToggleShare={hasOrganization ? handleToggleShare : undefined}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="document-list document-list--panel">
+            {items.map((document) => (
+              <li key={document.id}>
+                <DocumentListItem
+                  document={document}
+                  endsOn={endDates.get(document.id)}
+                  // A template is used, not copied: "Use" starts a new document from it.
+                  onDuplicate={showTemplates ? undefined : handleDuplicate}
+                  onUse={showTemplates ? handleDuplicate : undefined}
+                  onDelete={handleDelete}
+                  onToggleShare={hasOrganization ? handleToggleShare : undefined}
+                />
+              </li>
+            ))}
+          </ul>
+          {older.hasMore ? (
+            <div className="document-list__more">
+              {older.failed ? <p role="alert">{t('documents.olderFailed')}</p> : null}
+              <Button variant="secondary" loading={older.loading} onClick={older.showMore} data-testid="documents-older">
+                {t('documents.showOlder')}
+              </Button>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   )

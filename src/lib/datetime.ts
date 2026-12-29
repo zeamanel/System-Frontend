@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/locales'
 import { ETHIOPIAN_MONTHS_AM, ETHIOPIAN_MONTHS_EN, gregorianMonthName, gregorianToEthiopian } from './ethiopian/calendar'
+import { toGeezNumeral } from './ethiopian/numerals'
 import { resolveLocaleTag, type LanguageCode } from './languages'
 import type { FormattingPreferences } from '../types/api'
 
@@ -22,12 +23,18 @@ export function intlLocale(
  * Localized long date, e.g. "February 14, 2026", "ታኅሣሥ 14 ቀን 2019 ዓ.ም.".
  * Ethiopian dates and Afaan Oromoo are written here: browsers end an Ethiopian
  * date with "AM", and have no Afaan Oromoo at all (they answer in English).
+ * With Ge'ez numerals chosen in Settings, the day and year are written in them.
  */
 export function formatDate(
   date: Date,
   locale: Locale,
   formatting?: Partial<FormattingPreferences>,
 ): string {
+  const text = longDate(date, locale, formatting)
+  return formatting?.numberFormat === 'ethi' ? text.replace(/\d+/g, (digits) => toGeezNumeral(Number(digits))) : text
+}
+
+function longDate(date: Date, locale: Locale, formatting?: Partial<FormattingPreferences>): string {
   const day = { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() }
   if (Number.isFinite(day.year)) {
     if (formatting?.dateFormat === 'ethiopian') {

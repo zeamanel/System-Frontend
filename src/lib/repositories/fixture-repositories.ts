@@ -24,6 +24,7 @@ import type {
   AppNotification,
   CreateDocumentPayload,
   DocumentDetailRecord,
+  DocumentListOptions,
   DocumentRecord,
   DocumentVersionContent,
   DocumentVersionSnapshot,
@@ -49,6 +50,7 @@ import type {
   MediaRecord,
   MediaRepository,
 } from './types'
+import { matchesSearch } from '../search/text'
 import type {
   ExportRequest,
   ExportRequestInput,
@@ -266,7 +268,7 @@ class FixtureDocumentsRepository implements DocumentsRepository {
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
   }
 
-  async listShared(options?: { search?: string }): Promise<DocumentRecord[]> {
+  async listShared(options?: DocumentListOptions): Promise<DocumentRecord[]> {
     return (await this.list(options)).filter((doc) => doc.shared)
   }
 
@@ -305,17 +307,12 @@ class FixtureDocumentsRepository implements DocumentsRepository {
     return { ...source, id: template.id, title: template.title, version: 1, createdAt: nowIso, updatedAt: nowIso, answers: {}, isTemplate: true, shared: false }
   }
 
-  async list(options?: { search?: string }): Promise<DocumentRecord[]> {
+  async list(options?: DocumentListOptions): Promise<DocumentRecord[]> {
     const locale = readCurrentLocale()
-    const needle = options?.search?.trim().toLowerCase()
     // Templates are listed apart (listTemplates), as on the backend.
-    const all = (await this.all(locale)).filter((doc) => !doc.isTemplate)
-    if (!needle) return all
-    return all.filter(
-      (doc) =>
-        doc.title.toLowerCase().includes(needle) ||
-        (doc.templateTitle ?? '').toLowerCase().includes(needle),
-    )
+    return (await this.all(locale))
+      .filter((doc) => !doc.isTemplate && matchesSearch(options?.search ?? '', doc.title, doc.templateTitle))
+      .slice(options?.offset ?? 0)
   }
 
   async recent(limit: number): Promise<DocumentRecord[]> {

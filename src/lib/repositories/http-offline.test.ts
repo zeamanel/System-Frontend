@@ -79,13 +79,20 @@ describe('offline copies', () => {
 
   it('lists and searches the documents last seen online', async () => {
     const repos = createHttpRepositories()
-    fetchMock.mockResolvedValueOnce(json([record(), record({ id: 'd2', title: 'Receipt for Dawit', updatedAt: '2026-11-12T09:00:00.000Z' })]))
+    fetchMock.mockResolvedValueOnce(json([record(), record({ id: 'd2', title: 'Receipt for Dawit — የሥራ ደብዳቤ', updatedAt: '2026-11-12T09:00:00.000Z' })]))
     await repos.documents.list()
+    await settle()
+    // Reading older documents does not replace what is kept.
+    fetchMock.mockResolvedValueOnce(json([record({ id: 'd900' })]))
+    expect((await repos.documents.list({ offset: 200 })).map((d) => d.id)).toEqual(['d900'])
+    expect(String(fetchMock.mock.lastCall?.[0])).toMatch(/limit=200&offset=200$/)
     await settle()
 
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
     expect((await repos.documents.list()).map((d) => d.id)).toEqual(['d1', 'd2'])
     expect((await repos.documents.list({ search: 'receipt' })).map((d) => d.id)).toEqual(['d2'])
+    expect((await repos.documents.list({ search: 'የስራ ደብዳቤዎች' })).map((d) => d.id)).toEqual(['d2'])
+    await expect(repos.documents.list({ offset: 200 })).rejects.toThrow()
     expect((await repos.documents.recent(1)).map((d) => d.id)).toEqual(['d2'])
   })
 

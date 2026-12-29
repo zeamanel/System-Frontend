@@ -1,8 +1,9 @@
 import './final.css'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n'
-import { formatDate } from '../../lib/datetime'
+import { useFormatDate } from '../../hooks/use-format-date'
+import { dialogOpen, isShortcut } from '../../lib/keyboard'
 import { downloadExport, exportDownloadUrl, exportFileName } from '../../lib/export/download'
 import type { DocumentFinal } from '../../lib/finals/client'
 import { reopenDocument } from '../../lib/finals/client'
@@ -26,12 +27,15 @@ export interface FinalDocumentViewProps {
 }
 
 /**
- * The owner's final document: the pages, read only, with its verification
- * code. Print and downloads come from the server's PDF and Word file, so
- * every copy carries the code and its QR. Reopening unlocks it.
+ * A final document, the owner's or one a colleague shared: the pages, read
+ * only, with its verification code. Print and downloads come from the server's PDF and Word file, so
+ * every copy carries the code and its QR. Only the owner reopens it or sets
+ * when it ends.
  */
 export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onReopened, onOpenDocument }: FinalDocumentViewProps) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
+  const formatDate = useFormatDate()
+  const isOwner = doc.access !== 'view'
   const toast = useToast()
   const exportRequest = useCreateExportRequest()
   const [reopening, setReopening] = useState(false)
@@ -65,6 +69,21 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
     }
   }
 
+  // Ctrl/Cmd+P prints the sealed PDF: the browser's own print has no code or QR.
+  const printRef = useRef(print)
+  printRef.current = print
+  const busyRef = useRef(exportRequest.isPending)
+  busyRef.current = exportRequest.isPending
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (!isShortcut(event, 'p')) return
+      event.preventDefault()
+      if (!event.repeat && !busyRef.current && !dialogOpen()) void printRef.current()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   const reopen = async () => {
     if (!window.confirm(t('final.reopenConfirm'))) return
     setReopening(true)
@@ -97,15 +116,19 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
           <Button variant="secondary" size="sm" icon={<DownloadIcon size={16} />} onClick={() => void download('docx')} disabled={exportRequest.isPending} data-testid="final-docx">
             {t('final.downloadWord')}
           </Button>
-          <Button variant="ghost" size="sm" icon={<BellIcon size={16} />} onClick={() => setEndDateOpen(true)} data-testid="final-end-date">
-            {t('reminder.title')}
-          </Button>
+          {isOwner ? (
+            <Button variant="ghost" size="sm" icon={<BellIcon size={16} />} onClick={() => setEndDateOpen(true)} data-testid="final-end-date">
+              {t('reminder.title')}
+            </Button>
+          ) : null}
           <Button variant="ghost" size="sm" icon={<CopyIcon size={16} />} onClick={onCopy} loading={copying} data-testid="final-copy">
             {t('final.copy')}
           </Button>
-          <Button variant="primary" size="sm" onClick={() => void reopen()} loading={reopening} data-testid="final-reopen">
-            {t('final.reopen')}
-          </Button>
+          {isOwner ? (
+            <Button variant="primary" size="sm" onClick={() => void reopen()} loading={reopening} data-testid="final-reopen">
+              {t('final.reopen')}
+            </Button>
+          ) : null}
         </>
       }
       notice={
@@ -113,7 +136,7 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
         <p className="final-view__notice" data-testid="final-notice">
           <span>
             {t('final.notice', {
-              date: final.finalizedAt ? formatDate(new Date(final.finalizedAt), locale) : '',
+              date: final.finalizedAt ? formatDate(new Date(final.finalizedAt)) : '',
               code: final.code,
             })}
           </span>
@@ -121,7 +144,8 @@ export function FinalDocumentView({ document: doc, onBack, onCopy, copying, onRe
             {t('final.openVerify')}
           </a>
         </p>
-        <EndDateBar document={doc} onChangeDate={() => setEndDateOpen(true)} onOpenDocument={onOpenDocument} />
+        {isOwner ? null : <p className="final-view__notice">{t('final.sharedBy', { name: doc.ownerName || t('documents.colleague') })}</p>}
+        {isOwner ? <EndDateBar document={doc} onChangeDate={() => setEndDateOpen(true)} onOpenDocument={onOpenDocument} /> : null}
         {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
         </>
       }

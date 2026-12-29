@@ -10,6 +10,7 @@ import {
   createImage,
   serializeModel,
 } from '../../lib/editor/model'
+import { printableImageDataUrl } from '../../lib/editor/image'
 import {
   createTelegramBridgeSession,
   getTelegramBridgeSessionStatus,
@@ -174,7 +175,7 @@ function TelegramBridgeButtonInner({
           if (!initialContent && completedStatus.imageDataUrl) {
             const emptyDoc = createEmptyDocument(locale)
             emptyDoc.blocks = [
-              createImage(completedStatus.imageDataUrl, completedStatus.filename || 'Telegram image'),
+              createImage((await printableImageDataUrl(completedStatus.imageDataUrl)) ?? completedStatus.imageDataUrl, completedStatus.filename || 'Telegram image'),
             ]
             initialContent = serializeModel(emptyDoc)
           }

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { detectInitialLocale, loadLocale } from './i18n'
 import { preloadFirebaseAuth } from './lib/firebase/client'
+import { listenForInstall } from './lib/install/install'
 import { reloadAfterLoadError, reloadPage } from './lib/page-load'
 import { loadPublicPage } from './public-pages'
 import { recordVisit } from './seo/record-visit'
@@ -33,6 +34,9 @@ if (!reading) {
   preloadFirebaseAuth()
   if (probablySignedIn() || path === '/login') void import('./components/layout/AppFrame').catch(() => undefined)
 }
+
+// The browser offers its install prompt once, and early: kept for the "Install" button.
+listenForInstall()
 
 // Counts this arrival once, with no identifier of any kind (seo/record-visit.ts).
 recordVisit()

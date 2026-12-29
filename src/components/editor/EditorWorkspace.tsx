@@ -59,10 +59,11 @@ import {
   withBlocks,
 } from '../../lib/editor/model'
 import { execInlineCommand, type InlineCommand } from '../../lib/editor/commands'
-import { compressImageDataUrl, printableImageDataUrl } from '../../lib/editor/image'
+import { printableImageDataUrl } from '../../lib/editor/image'
+import { pictureProblem } from '../../lib/editor/pictures'
 import { cropToPhotoBox } from '../../lib/media/photo'
 import { suggestsPhotoBox } from '../../lib/editor/photo-box'
-import { escapePlainText, inlineHtmlToText, isSafeUrl } from '../../lib/editor/sanitize'
+import { escapePlainText, inlineHtmlToText } from '../../lib/editor/sanitize'
 import { insertPlainText } from '../../lib/editor/commands'
 import { probeEthiopicSupport } from '../../lib/editor/fonts'
 import { triggerPrint } from '../../lib/editor/a4'
@@ -88,6 +89,8 @@ import { useFormatDate } from '../../hooks/use-format-date'
 import { toLocalDate } from '../../lib/reminders/dates'
 import { MakeFinalDialog } from '../final/MakeFinalDialog'
 import { FinalError, finalizeDocument } from '../../lib/finals/client'
+import { isPersonalDocument } from '../../lib/finals/privacy'
+import { dialogOpen, isShortcut, shortcutLetter } from '../../lib/keyboard'
 import { bookPictureDataUrl } from '../../lib/media/ai-picture'
 import { EditorTelegramVaultDrawer } from './EditorTelegramVaultDrawer'
 import type { SavedImageKind } from '../../lib/saved-images/types'
@@ -124,7 +127,7 @@ import { useDocumentEditor, type FieldSyncEvent } from './useDocumentEditor'
 import { AssistantPanel } from './AssistantPanel'
 import { useAssistant } from './useAssistant'
 import { useIssueText } from './check-issue-text'
-import { isPrintProblem, type DocumentCheckResult } from '../../lib/document-check/check'
+import { isPrintProblem, type DocumentCheckIssue, type DocumentCheckResult } from '../../lib/document-check/check'
 import { consumePendingNotes } from '../../lib/assistant/pending-notes'
 import { blockPlainText, pageIndexOf } from '../../lib/assistant/context'
 import { buildStreamPreview, keepUnchanged, parseStreamBlocks } from '../../lib/editor/stream-preview'
@@ -156,7 +159,8 @@ const PRINT_CHECK_TIMEOUT_MS = 4000
 /** Problems listed in the print dialog; the rest are counted. */
 const PRINT_CHECK_LISTED = 5
 
-const MAX_IMAGE_BYTES = 2 * 1024 * 1024
+/** A picture is made smaller before it goes in, so a phone's photos are welcome as they are. */
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024
 /** How a saved image goes onto the page: a logo centred, a stamp or signature at the start like on paper. */
 const SAVED_IMAGE_LOOK: Record<SavedImageKind, Pick<ImageBlock, 'widthPct' | 'align'>> = {
   logo: { widthPct: 30, align: 'center' },
@@ -686,7 +690,7 @@ export function EditorWorkspace({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return
-      const key = event.key.toLowerCase()
+      const key = shortcutLetter(event)
       const isUndo = key === 'z' && !event.shiftKey
       const isRedo = (key === 'z' && event.shiftKey) || (key === 'y' && !event.metaKey)
       if (!isUndo && !isRedo) return
@@ -974,6 +978,31 @@ export function EditorWorkspace({
     [activeRef, editor, updateModel],
   )
 
+  /**
+   * Every picture goes through here on its way in: PNG or JPEG only (a GIF or
+   * WebP is redrawn as PNG: the PDF and the Word file carry nothing else),
+   * made smaller, and turned away with a reason when it could not be saved
+   * with the document. Nothing may show on the page and be gone tomorrow.
+   */
+  const modelNowRef = useRef(model)
+  modelNowRef.current = model
+  const preparePicture = useCallback(async (dataUrl: string): Promise<{ src: string } | { problem: MessageKey }> => {
+    const src = await printableImageDataUrl(dataUrl)
+    const problem = src ? pictureProblem(modelNowRef.current, src) : 'unusable'
+    if (problem === 'full') return { problem: 'editor.imagesFull' }
+    return src && !problem ? { src } : { problem: 'editor.imageNotPrintable' }
+  }, [])
+  /** The same, telling the user when it cannot go in (null). */
+  const pictureOrToast = useCallback(
+    async (dataUrl: string): Promise<string | null> => {
+      const picture = await preparePicture(dataUrl)
+      if ('src' in picture) return picture.src
+      toast.push(t(picture.problem), { variant: 'error' })
+      return null
+    },
+    [preparePicture, t, toast],
+  )
+
   const handleInsertImage = useCallback(
     (file: File): void => {
       setImageError(null)
@@ -984,22 +1013,17 @@ export function EditorWorkspace({
       const reader = new FileReader()
       reader.onload = async () => {
         const dataUrl = typeof reader.result === 'string' ? reader.result : ''
-        if (!isSafeUrl(dataUrl)) {
-          setImageError(t('editor.imageTooLarge'))
+        const picture = await preparePicture(dataUrl)
+        if ('problem' in picture) {
+          setImageError(t(picture.problem))
           return
         }
-        // PNG or JPEG only (a GIF or WebP is redrawn as PNG): the PDF and the Word file carry nothing else.
-        const printable = await printableImageDataUrl(dataUrl)
-        if (!printable) {
-          setImageError(t('editor.imageNotPrintable'))
-          return
-        }
-        insertAfterActive(() => createImage(printable, file.name.replace(/\.[^.]+$/, '')))
+        insertAfterActive(() => createImage(picture.src, file.name.replace(/\.[^.]+$/, '')))
       }
       reader.onerror = () => setImageError(t('editor.imageTooLarge'))
       reader.readAsDataURL(file)
     },
-    [insertAfterActive, t],
+    [insertAfterActive, preparePicture, t],
   )
 
   // A picture in the side cell: PNG or JPEG only (those are the ones the PDF and Word file can carry).
@@ -1016,19 +1040,16 @@ export function EditorWorkspace({
       const reader = new FileReader()
       reader.onload = async () => {
         const dataUrl = typeof reader.result === 'string' ? reader.result : ''
-        if (!isSafeUrl(dataUrl)) {
-          toast.push(t('editor.side.imageInvalid'), { variant: 'error' })
-          return
-        }
-        const compressed = await compressImageDataUrl(dataUrl)
+        const src = await pictureOrToast(dataUrl)
+        if (!src) return
         updateModel((current) =>
-          setSideImage(current, blockId, { src: compressed, alt: file.name.replace(/\.[^.]+$/, '') }),
+          setSideImage(current, blockId, { src, alt: file.name.replace(/\.[^.]+$/, '') }),
         )
       }
       reader.onerror = () => toast.push(t('editor.side.imageInvalid'), { variant: 'error' })
       reader.readAsDataURL(file)
     },
-    [t, toast, updateModel],
+    [pictureOrToast, t, toast, updateModel],
   )
 
   const handleGenerate = useCallback(
@@ -1108,13 +1129,15 @@ export function EditorWorkspace({
     caption?: string
   } | null>(null)
 
-  const handleInsertTelegramImage = useCallback(() => {
+  const handleInsertTelegramImage = useCallback(async (): Promise<void> => {
     if (!telegramMedia?.url) return
-    const imgBlock = createImage(telegramMedia.url, telegramMedia.caption || 'Telegram Attachment')
+    const src = await pictureOrToast(telegramMedia.url)
+    if (!src) return
+    const imgBlock = createImage(src, telegramMedia.caption || 'Telegram Attachment')
     updateModel((current) =>
       insertBlocksAfter(current, activeRef?.blockId ?? null, [imgBlock]),
     )
-  }, [activeRef?.blockId, telegramMedia, updateModel])
+  }, [activeRef?.blockId, pictureOrToast, telegramMedia, updateModel])
 
   const handleImportFile = useCallback((serializedContent: string, newTitle: string) => {
     const parsed = deserializeModel(serializedContent, editor.language)
@@ -1139,8 +1162,9 @@ export function EditorWorkspace({
           caption: data.filename ?? 'Telegram Attachment',
         })
         if (data.imageKind === 'media_photo') {
-          const imgBlock = createImage(data.imageDataUrl, data.filename || 'Photo')
-          updateModel((current) => insertBlocksAfter(current, null, [imgBlock]))
+          void pictureOrToast(data.imageDataUrl).then((src) => {
+            if (src) updateModel((current) => insertBlocksAfter(current, null, [createImage(src, data.filename || 'Photo')]))
+          })
         }
       }
       if (data.profile) {
@@ -1198,7 +1222,7 @@ export function EditorWorkspace({
         }
       }
     },
-    [editor, template, handleImportFile, updateModel],
+    [editor, template, handleImportFile, pictureOrToast, updateModel],
   )
 
   const handleAppendToCanvas = useCallback(
@@ -1354,23 +1378,23 @@ export function EditorWorkspace({
       const box = block && (block.type === 'heading' || block.type === 'paragraph') ? block.photoBox : undefined
       const size = box?.size ?? '3x4'
       cropToPhotoBox(file, size)
-        .then((src) => updateModel((current) => setPhotoBox(current, blockId, { size, src, alt: file.name.replace(/\.[^.]+$/, '') })))
+        .then(async (cropped) => {
+          const src = await pictureOrToast(cropped)
+          if (src) updateModel((current) => setPhotoBox(current, blockId, { size, src, alt: file.name.replace(/\.[^.]+$/, '') }))
+        })
         .catch(() => toast.push(t('editor.photoBox.failed'), { variant: 'error' }))
     },
-    [editor.model, toast, t, updateModel],
+    [editor.model, pictureOrToast, toast, t, updateModel],
   )
 
   // A signature on a party's line, or a stamp over it.
   const placeOnSignatureLine = useCallback(
     async (target: { blockId: string; partyId: string }, slot: 'signature' | 'stamp', dataUrl: string, alt: string): Promise<void> => {
-      const printable = await printableImageDataUrl(dataUrl)
-      if (!printable) {
-        toast.push(t('editor.imageNotPrintable'), { variant: 'error' })
-        return
-      }
+      const printable = await pictureOrToast(dataUrl)
+      if (!printable) return
       updateModel((current) => setPartyMark(current, target.blockId, target.partyId, slot, { src: printable, alt }))
     },
-    [toast, t, updateModel],
+    [pictureOrToast, updateModel],
   )
 
   const handleSignatureLineFile = useCallback(
@@ -1382,10 +1406,6 @@ export function EditorWorkspace({
       const reader = new FileReader()
       reader.onload = () => {
         const dataUrl = typeof reader.result === 'string' ? reader.result : ''
-        if (!isSafeUrl(dataUrl)) {
-          toast.push(t('editor.imageTooLarge'), { variant: 'error' })
-          return
-        }
         void placeOnSignatureLine(target, slot, dataUrl, file.name.replace(/\.[^.]+$/, ''))
       }
       reader.onerror = () => toast.push(t('editor.imageTooLarge'), { variant: 'error' })
@@ -1397,39 +1417,40 @@ export function EditorWorkspace({
   // A saved logo, stamp or signature: sized and placed for what it is (still adjustable in the Format panel).
   const handleInsertSavedImage = useCallback(
     async (dataUrl: string, name: string, kind: SavedImageKind): Promise<void> => {
-      const printable = await printableImageDataUrl(dataUrl)
-      if (!printable) {
-        toast.push(t('editor.imageNotPrintable'), { variant: 'error' })
-        return
-      }
+      const printable = await pictureOrToast(dataUrl)
+      if (!printable) return
       insertAfterActive(() => ({ ...createImage(printable, name), ...SAVED_IMAGE_LOOK[kind] }))
     },
-    [insertAfterActive, toast, t],
+    [insertAfterActive, pictureOrToast],
   )
 
   // A picture the AI drew for a book: full text width, kept at print size (throws so the panel can say it failed).
   const handleInsertGenerated = useCallback(
     async (dataUrl: string, name: string): Promise<void> => {
+      // Already sized for print by the line above: only checked here, not made smaller again.
       const picture = await bookPictureDataUrl(dataUrl)
+      const problem = pictureProblem(modelNowRef.current, picture)
+      if (problem === 'full') {
+        toast.push(t('editor.imagesFull'), { variant: 'error' })
+        return
+      }
+      if (problem) throw new Error('The picture cannot be saved with the document')
       insertAfterActive(() => ({ ...createImage(picture, name), widthPct: 100, align: 'center' }))
     },
-    [insertAfterActive],
+    [insertAfterActive, t, toast],
   )
   const isBook = Boolean(template?.documentTypeId.startsWith('book_'))
 
   const handleInsertVaultImage = useCallback(
     async (imageDataUrl: string, caption?: string) => {
       if (!imageDataUrl) return
-      const printable = await printableImageDataUrl(imageDataUrl)
-      if (!printable) {
-        toast.push(t('editor.imageNotPrintable'), { variant: 'error' })
-        return
-      }
+      const printable = await pictureOrToast(imageDataUrl)
+      if (!printable) return
       const imgBlock = createImage(printable, caption || 'Telegram Image')
       updateModel((current) => insertBlocksAfter(current, null, [imgBlock]))
       toast.push(t('editor.telegramVault.insertImage') + ' ✓')
     },
-    [updateModel, toast, t],
+    [pictureOrToast, updateModel, toast, t],
   )
 
   // ---- branding on demand (letterhead, own header, a print shop's footer line, a customer's letterhead) ----
@@ -1531,6 +1552,23 @@ export function EditorWorkspace({
     triggerPrint()
   }, [editor, lookContext, runCheck, template])
 
+  // Ctrl/Cmd+P prints as the Print button does (with its check), and Ctrl/Cmd+S saves now;
+  // the browser's own would print the screen unchecked and save the web page.
+  const pageKeysRef = useRef({ print: handlePrint, save: editor.save })
+  pageKeysRef.current = { print: handlePrint, save: editor.save }
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      const print = isShortcut(event, 'p')
+      if (!print && !isShortcut(event, 's')) return
+      event.preventDefault()
+      if (event.repeat || dialogOpen()) return
+      if (print) void pageKeysRef.current.print()
+      else void pageKeysRef.current.save()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   const reviewPrintProblems = useCallback((): void => {
     if (printCheck) postCheck(printCheck)
     setPrintCheck(null)
@@ -1588,15 +1626,24 @@ export function EditorWorkspace({
   // ---- Make final: locked, with a verification code on every copy (the page then reloads as final) ----
   const [finalOpen, setFinalOpen] = useState(false)
   const handleMakeFinal = useCallback(
-    async (showText: boolean): Promise<void> => {
+    async (showText: boolean, acceptProblems: boolean): Promise<void> => {
       // Only the saved text is made final: save the latest edits first.
       if (!(await editor.flush())) throw new FinalError('failed')
-      const final = await finalizeDocument(doc.id, showText)
+      const final = await finalizeDocument(doc.id, showText, acceptProblems)
       setFinalOpen(false)
       toast.push(t('final.done', { code: final.code }), { variant: 'success' })
       await refresh()
     },
     [doc.id, editor, refresh, t, toast],
+  )
+
+  const reviewFinalProblems = useCallback(
+    (issues: DocumentCheckIssue[]): void => {
+      setFinalOpen(false)
+      postCheck({ ok: false, summary: { errors: issues.length, warnings: 0 }, issues })
+      openAssistant()
+    },
+    [openAssistant, postCheck],
   )
 
   // ---- When the document ends, and a reminder before it ----
@@ -1997,7 +2044,7 @@ export function EditorWorkspace({
             <Button
               variant="secondary"
               size="sm"
-              onClick={handleInsertTelegramImage}
+              onClick={() => void handleInsertTelegramImage()}
               data-testid="insert-telegram-image-button"
             >
               {t('editor.insertTelegramImage')}
@@ -2041,7 +2088,15 @@ export function EditorWorkspace({
         />
       ) : null}
       {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
-      {finalOpen ? <MakeFinalDialog open onClose={() => setFinalOpen(false)} onConfirm={handleMakeFinal} /> : null}
+      {finalOpen ? (
+        <MakeFinalDialog
+          open
+          onClose={() => setFinalOpen(false)}
+          onConfirm={handleMakeFinal}
+          onReview={reviewFinalProblems}
+          personal={isPersonalDocument(template?.documentTypeId, template?.category)}
+        />
+      ) : null}
       {telegramImagesOpen ? (
         <EditorTelegramVaultDrawer
           isOpen

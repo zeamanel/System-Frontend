@@ -118,19 +118,8 @@ export default function EditorPage() {
     )
   }
 
-  if (readOnly) {
-    return (
-      <SharedDocumentView
-        key={doc.id}
-        document={doc}
-        onBack={() => navigate('/documents')}
-        onCopy={readOnly.onCopy}
-        copying={readOnly.copying}
-      />
-    )
-  }
-
-  // A final document opens locked, with its verification code; reopening loads it again into the editor.
+  // A final document opens locked, with its verification code (also for a colleague it is shared with:
+  // their copies carry the code too); its owner reopening it loads it again into the editor.
   if (doc.final) {
     return (
       <FinalDocumentView
@@ -141,6 +130,18 @@ export default function EditorPage() {
         copying={duplicate.isPending}
         onReopened={refresh}
         onOpenDocument={openDocument}
+      />
+    )
+  }
+
+  if (readOnly) {
+    return (
+      <SharedDocumentView
+        key={doc.id}
+        document={doc}
+        onBack={() => navigate('/documents')}
+        onCopy={readOnly.onCopy}
+        copying={readOnly.copying}
       />
     )
   }

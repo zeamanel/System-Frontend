@@ -2,12 +2,15 @@ import './Sidebar.css'
 
 import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
+import { env } from '../../config/env'
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { isFixtureDataSource } from '../../lib/repositories'
 import { useSession } from '../../session'
+import { InstallButton } from '../install/InstallButton'
 import {
   DocumentIcon,
+  DownloadIcon,
   HomeIcon,
   SettingsIcon,
   ShieldIcon,
@@ -141,6 +144,13 @@ export function Sidebar({ mobileOpen = false, onNavigate, onClose, rail = false 
           </ul>
         </div>
       ))}
+
+      <div className="sidebar__group sidebar__install">
+        <InstallButton className="sidebar__link sidebar__link--button" label={t('install.button', { app: env.appName })}>
+          <DownloadIcon size={17} className="sidebar__icon" />
+          <span>{t('install.button', { app: env.appName })}</span>
+        </InstallButton>
+      </div>
 
       {isFixtureDataSource() ? (
         <div className="sidebar__footer">

@@ -237,6 +237,7 @@ export default function SettingsPage() {
             <Select
               id="settings-number-format"
               label={t('settings.numberFormat')}
+              hint={t('settings.numberFormatHelp')}
               value={formatting.numberFormat}
               onChange={(event) =>
                 void setFormatting({

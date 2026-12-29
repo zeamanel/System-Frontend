@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { RequestDialog } from './RequestDialog'
 import { builtInDef, checkValue, isDataCollection, MAX_EXTRA_FIELDS, type CatalogField } from '../../lib/data/catalog'
 import type { ConsentDetail, ConsentStatus, ExtraField, RecordInput } from '../../lib/data/types'
-import { formatDate } from '../../lib/datetime'
+import { useFormatDate } from '../../hooks/use-format-date'
 import { ForgetDialog, RecordActivityDialog } from './PrivacyTools'
 import { downloadPersonData } from '../../lib/data/download'
 import { Button, Dialog, Input, PanelError, PanelLoading, Select, Textarea, useToast } from '../ui'
@@ -47,7 +47,8 @@ const ERROR_KEYS = {
  * only for those allowed, and optional extra fields.
  */
 export function RecordDialog({ open, onClose, collection, recordId, canSeeSensitive, canEdit = true, canAdminister = false }: RecordDialogProps) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
+  const formatDate = useFormatDate()
   const toast = useToast()
   const record = useRecord(open ? recordId : null)
   const save = useSaveRecord()
@@ -332,7 +333,7 @@ export function RecordDialog({ open, onClose, collection, recordId, canSeeSensit
             {loaded?.consentDetail && loaded.consentDetail.via !== 'staff' ? (
               <p className="record-form__note" data-testid="record-consent-shared">
                 {t(loaded.consentDetail.via === 'telegram' ? 'privacy.consentSharedTelegram' : 'privacy.consentSharedWeb', {
-                  date: formatDate(new Date(loaded.consentDetail.at), locale),
+                  date: formatDate(new Date(loaded.consentDetail.at)),
                 })}
               </p>
             ) : null}
