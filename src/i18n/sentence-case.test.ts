@@ -25,7 +25,8 @@ describe('English labels', () => {
       if (value.length > 60) continue
       // A comma-separated list of names (weekday abbreviations), not a sentence.
       if (key === 'datePicker.weekdays') continue
-      for (const part of value.split(/[.!?:]\s+|\(|\s[—–-]\s|\//)) {
+      // “Add to Home Screen”: another program's button, quoted as it is written there.
+      for (const part of value.replace(/“[^”]*”/g, '').split(/[.!?:]\s+|\(|\s[—–-]\s|\//)) {
         const words = part.match(/[A-Za-z][A-Za-z']*/g) ?? []
         for (const word of words.slice(1)) {
           if (/^[A-Z][a-z]/.test(word) && !NAMES.has(word)) offenders.push(`${key}: ${value}`)

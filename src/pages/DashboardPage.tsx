@@ -23,6 +23,7 @@ import { CreateDocumentDialog } from '../components/create-document/CreateDocume
 import { DocumentListItem } from '../components/documents/DocumentListItem'
 import { OpenLocalFileButton } from '../components/documents/OpenLocalFileButton'
 import { TelegramBridgeButton } from '../components/documents/TelegramBridgeButton'
+import { InstallCard } from '../components/install/InstallCard'
 import { EndingSoonPanel } from '../components/reminders/EndingSoonPanel'
 import { TemplateCard } from '../components/templates/TemplateCard'
 import { templateIcon } from '../components/templates/template-icons'
@@ -87,6 +88,8 @@ export default function DashboardPage() {
       />
 
       <EndingSoonPanel />
+
+      <InstallCard />
 
       <div className="dashboard-grid dashboard-grid--top">
         <Panel
