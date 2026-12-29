@@ -66,6 +66,8 @@ export interface EditorToolbarProps {
   onReloadLatest: () => void
   onOverwrite: () => void
   onPrint: () => void
+  /** The finish bar has the main button: Print steps back. */
+  quietPrint?: boolean
   /** Keeps a copy of the document as one of the user's templates (absent: no menu item). */
   onSaveAsTemplate?: () => void
   /** Sends the PDF to the user's Telegram (absent: no menu item). */
@@ -142,6 +144,7 @@ export function EditorToolbar({
   onReloadLatest,
   onOverwrite,
   onPrint,
+  quietPrint,
   onSaveAsTemplate,
   onSendToTelegram,
   onSaveToDrive,
@@ -270,6 +273,7 @@ export function EditorToolbar({
         onOpenClauses,
         onMakeCopies,
         onPrint,
+        quietPrint,
         onSaveAsTemplate,
         onSendToTelegram,
         onSaveToDrive,
@@ -318,6 +322,8 @@ function renderToolbarEnd(props: {
   onOpenClauses?: () => void
   onMakeCopies?: () => void
   onPrint: () => void
+  /** The finish bar has the main button: Print steps back. */
+  quietPrint?: boolean
   onSaveAsTemplate?: () => void
   onSendToTelegram?: () => void
   onSaveToDrive?: () => void
@@ -760,7 +766,7 @@ function renderToolbarEnd(props: {
       ) : null}
 
       <Button
-        variant="primary"
+        variant={props.quietPrint ? 'secondary' : 'primary'}
         icon={<PrinterIcon size={16} />}
         onClick={props.onPrint}
         className="editor-toolbar__print"

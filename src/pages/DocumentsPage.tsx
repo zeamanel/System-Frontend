@@ -10,6 +10,7 @@ import {
   useDuplicateDocument,
   useMyTemplates,
   useOlderDocuments,
+  useRestoreDocument,
   useSetDocumentSharing,
   useSharedDocuments,
 } from '../hooks/use-documents'
@@ -53,6 +54,7 @@ export default function DocumentsPage() {
   const duplicateMutation = useDuplicateDocument()
   const endDates = useEndDates()
   const deleteMutation = useDeleteDocument()
+  const restoreMutation = useRestoreDocument()
   const sharingMutation = useSetDocumentSharing()
   const older = useOlderDocuments(showShared ? 'shared' : 'mine', debouncedSearch.trim() || undefined, showTemplates ? undefined : documents.data)
   // Templates are few: the search filters them here.
@@ -81,13 +83,23 @@ export default function DocumentsPage() {
     }
   }
 
+  const handleRestore = async (id: string, title: string) => {
+    try {
+      await restoreMutation.mutateAsync(id)
+      toast.push(t('documents.restored', { title }), { variant: 'success' })
+    } catch {
+      toast.push(t('documents.restoreFailed'), { variant: 'error', action: { label: t('editor.undo'), onClick: () => void handleRestore(id, title) } })
+    }
+  }
+
   const handleDelete = async (id: string) => {
-    if (window.confirm(t('documents.confirmDelete') || 'Delete this document?')) {
-      try {
-        await deleteMutation.mutateAsync(id)
-      } catch {
-        // Ignored
-      }
+    if (!window.confirm(t('documents.confirmDelete'))) return
+    const title = items.find((document) => document.id === id)?.title ?? ''
+    try {
+      await deleteMutation.mutateAsync(id)
+      toast.push(t('documents.deleted', { title }), { action: { label: t('editor.undo'), onClick: () => void handleRestore(id, title) } })
+    } catch {
+      toast.push(t('documents.deleteFailed'), { variant: 'error' })
     }
   }
 

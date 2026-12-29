@@ -461,7 +461,7 @@ describe('Inline Telegram ID Mapping & Repeatable Co-Party Slots', () => {
   it('renders a compact single-line header without hint and an edge "Fill from ID" dropdown inside the input container', async () => {
     renderPanel()
 
-    // Header has title and refresh button, but no subtitle hint
+    // Header has the title but no subtitle hint; refreshing the scanned IDs is with the other ways to fill
     const header = screen.getByTestId('guided-fields-header')
     expect(header).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /document fields/i })).toBeInTheDocument()
@@ -611,9 +611,8 @@ describe('Inline Telegram ID Mapping & Repeatable Co-Party Slots', () => {
           </I18nProvider>
         </QueryClientProvider>,
       );
-      await user.click(
-        screen.getByRole('button', { name: /saved customers/i }),
-      );
+      await user.click(screen.getByTestId('fill-for-me'))
+      await user.click(screen.getByRole('button', { name: /show saved customers/i }))
       const row = await screen.findByTestId('customer-row');
       expect(row).toHaveTextContent('Dawit Haile');
       await user.selectOptions(
@@ -648,9 +647,8 @@ describe('Inline Telegram ID Mapping & Repeatable Co-Party Slots', () => {
         ),
       );
       const { user } = renderPanel({ template: saleTemplate });
-      await user.click(
-        screen.getByRole('button', { name: /saved customers/i }),
-      );
+      await user.click(screen.getByTestId('fill-for-me'))
+      await user.click(screen.getByRole('button', { name: /show saved customers/i }))
       expect(await screen.findAllByTestId('customer-row')).toHaveLength(2);
 
       await user.type(screen.getByTestId('customer-search'), 'sara');
@@ -703,9 +701,8 @@ describe('Inline Telegram ID Mapping & Repeatable Co-Party Slots', () => {
         onAnswerChange,
         answers: { additional_instructions: 'Make it formal.' },
       });
-      await user.click(
-        screen.getByRole('button', { name: /saved customers/i }),
-      );
+      await user.click(screen.getByTestId('fill-for-me'))
+      await user.click(screen.getByRole('button', { name: /show saved customers/i }))
       await user.click(
         await screen.findByRole('button', { name: 'Add to instructions' }),
       );

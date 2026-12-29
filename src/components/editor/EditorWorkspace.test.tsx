@@ -246,7 +246,7 @@ describe('EditorWorkspace', () => {
     renderWorkspace(doc, template)
     await screen.findByTestId('editor-title-input')
 
-    fireEvent.click(screen.getByRole('button', { name: /print/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }))
     // Print waits one tick so pending field edits render first.
     await waitFor(() => expect(printSpy).toHaveBeenCalled())
   })
@@ -263,7 +263,7 @@ describe('EditorWorkspace', () => {
     renderWorkspace(doc, template)
     await screen.findByTestId('editor-title-input')
 
-    fireEvent.click(screen.getByRole('button', { name: /print/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }))
     const dialog = await screen.findByTestId('print-check-dialog')
     expect(dialog.textContent).toMatch(/\[Tenant name\]/)
     expect(printSpy).not.toHaveBeenCalled()
@@ -273,7 +273,7 @@ describe('EditorWorkspace', () => {
     expect(result.textContent).toMatch(/fix before printing/i)
     expect(printSpy).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole('button', { name: /print/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }))
     fireEvent.click(await screen.findByTestId('print-check-anyway'))
     await waitFor(() => expect(printSpy).toHaveBeenCalledTimes(1))
   })
@@ -292,7 +292,7 @@ describe('EditorWorkspace', () => {
     renderWorkspace(doc, template)
     await screen.findByTestId('editor-title-input')
 
-    fireEvent.click(screen.getByRole('button', { name: /print/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }))
     // Only a warning, but a picture that prints blurry is a problem on paper: the print dialog stops for it.
     const dialog = await screen.findByTestId('print-check-dialog')
     expect(dialog.textContent).toMatch(/"Shop logo" is 400 pixels wide/)
@@ -328,7 +328,7 @@ describe('EditorWorkspace', () => {
     expect(document.querySelector('.doc-paper__header-text, .doc-paper__header')?.textContent ?? '').not.toContain('Bole Consulting PLC')
 
     // Printing a letter without it asks first.
-    fireEvent.click(screen.getByRole('button', { name: /print/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }))
     expect(await screen.findByTestId('letterhead-ask')).toHaveTextContent('not on the')
     expect(printSpy).not.toHaveBeenCalled()
     fireEvent.click(screen.getByTestId('letterhead-ask-add'))

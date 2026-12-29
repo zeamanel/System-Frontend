@@ -163,3 +163,14 @@ export function useDeleteDocument() {
     },
   })
 }
+
+/** Undo a delete: the server keeps deleted documents. */
+export function useRestoreDocument() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (documentId: string) => getRepositories().documents.restore(documentId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.documents.all })
+    },
+  })
+}

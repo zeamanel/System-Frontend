@@ -112,21 +112,79 @@
   border-color: rgba(220, 38, 38, 0.3);
 }
 
-.guided-fields-panel__refresh-btn {
-  background: transparent;
+/* One place for every way to fill the fields from what is already saved. */
+.fill-for-me {
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  padding: 2px 6px;
-  font-size: var(--font-size-xs);
-  transition: all 0.15s ease-in-out;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
 }
 
-.guided-fields-panel__refresh-btn:hover {
-  background: var(--color-surface-hover);
+.fill-for-me__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: none;
   color: var(--color-text);
-  border-color: var(--color-border);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.fill-for-me__toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.fill-for-me__toggle > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fill-for-me__toggle small {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.fill-for-me__ways {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.fill-for-me__ways[hidden] {
+  display: none;
+}
+
+.fill-for-me__ways > section {
+  width: 100%;
+  margin: 0;
+}
+
+.guided-fields-panel__action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.guided-fields-panel__missing {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.guided-fields-panel__missing--asked {
+  color: var(--color-error);
+  font-weight: var(--weight-semibold);
 }
 
 .guided-fields-panel__field-header-row {
@@ -470,14 +528,36 @@
     margin: 0 var(--space-3) var(--space-3);
   }
 
-  .guided-fields-panel__footer > .btn,
+  .guided-fields-panel__footer > .guided-fields-panel__action,
   .guided-fields-panel__footer > .editor-panel__confirm {
     position: sticky;
     bottom: var(--space-3);
     z-index: 1;
     width: auto;
     min-height: 44px;
+    background-color: var(--color-surface);
     box-shadow: 0 0 0 var(--space-3) var(--color-surface), 0 -14px 14px rgb(13 13 16 / 0.05);
+  }
+
+  /* The sheet's own bar already says "Document fields". */
+  .guided-fields-panel__header .editor-panel__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .guided-fields-panel__action > .btn,
+  .guided-fields-panel__reset-btn,
+  .guided-fields-panel__header-add-btn {
+    min-height: 44px;
+  }
+
+  .guided-fields-panel__reset-btn,
+  .guided-fields-panel__header-add-btn {
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
   }
 }
 

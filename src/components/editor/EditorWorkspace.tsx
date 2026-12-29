@@ -119,7 +119,11 @@ import { queryKeys } from '../../lib/query-keys'
 import { BilingualFillPanel } from './BilingualFillPanel'
 import { EditorToolbar } from './EditorToolbar'
 import { FormatPanel, type FormatPanelCallbacks } from './FormatPanel'
-import { GuidedFieldsPanel, SectionsOutline } from './GuidedFieldsPanel'
+import { GuidedFieldsPanel, SectionsOutline, type GuidedFieldsHandle } from './GuidedFieldsPanel'
+import { FinishBar } from './FinishBar'
+import { FinishDialog } from './FinishDialog'
+import { finishStep, missingAnswers } from '../../lib/editor/finish-path'
+import { flushSync } from 'react-dom'
 import type { BlockLabels } from './blocks/BlockView'
 import { findEditable, focusEditable, type EditableRef } from './caret'
 import type { EditorApi } from './editor-api'
@@ -1069,6 +1073,8 @@ export function EditorWorkspace({
         lastStreamRef.current = undefined
         setStreamAdopted(false)
         setGenRequestId(response.id)
+        // On a phone the fields cover the page: step aside, so the draft is seen being written.
+        if (compact) closePanels()
       } catch (error) {
         // A refusal before the job starts (a file kept 24 hours that is gone, too few AI
         // credits left for a big file...) says why; other failures show in the job status.
@@ -1077,7 +1083,7 @@ export function EditorWorkspace({
         }
       }
     },
-    [createJob, doc.id, doc.templateId, editor.language, editor.title, template?.id, toast],
+    [closePanels, compact, createJob, doc.id, doc.templateId, editor.language, editor.title, template?.id, toast],
   )
 
   // Adopt regenerated content when the in-place job completes.
@@ -1100,7 +1106,8 @@ export function EditorWorkspace({
       if (fresh) {
         // Undo brings back the text from before the regeneration.
         editor.adoptSnapshot(fresh, { keepLook: true, undoable: true })
-        toast.push(t('editor.regenerated'))
+        // `hasContent` is the page before this text: empty means it is the first draft.
+        toast.push(t(hasContent ? 'editor.regenerated' : 'path.draftReady'))
         showGenerationNotes()
         offerBlockTip()
       }
@@ -1519,6 +1526,35 @@ export function EditorWorkspace({
   const issueText = useIssueText()
   const { runCheck, postCheck } = assistant
 
+  // ---- the last step: check, then print or share ----
+  const [finishOpen, setFinishOpen] = useState(false)
+  /** The last check from there, and the exact text it was made on: an edit makes it out of date. */
+  const [finishCheck, setFinishCheck] = useState<{ model: DocumentModel; result: DocumentCheckResult } | null>(null)
+  const [finishChecking, setFinishChecking] = useState(false)
+  const modelRef = useRef(model)
+  modelRef.current = model
+  const finishCheckRef = useRef(finishCheck)
+  finishCheckRef.current = finishCheck
+  const finishChecked = finishCheck?.model === model && !finishCheck.result.issues.some(isPrintProblem)
+
+  const openFinish = useCallback(async (): Promise<void> => {
+    setFinishOpen(true)
+    if (finishCheckRef.current?.model === modelRef.current) return
+    setFinishCheck(null)
+    setFinishChecking(true)
+    // As before printing: the answers typed last are put into the text first.
+    editor.flushFieldSync()
+    void editor.flush()
+    await new Promise((resolve) => window.setTimeout(resolve, 50))
+    const checkedModel = modelRef.current
+    const result = await Promise.race([
+      runCheck({ post: false, purpose: 'print' }).catch(() => null),
+      new Promise<null>((resolve) => window.setTimeout(() => resolve(null), PRINT_CHECK_TIMEOUT_MS)),
+    ])
+    setFinishCheck(result ? { model: checkedModel, result } : null)
+    setFinishChecking(false)
+  }, [editor, runCheck])
+
   const handlePrint = useCallback(async (options?: { skipLetterhead?: boolean }): Promise<void> => {
     if (
       !options?.skipLetterhead &&
@@ -1535,6 +1571,11 @@ export function EditorWorkspace({
     editor.flushFieldSync()
     void editor.flush()
     await new Promise((resolve) => window.setTimeout(resolve, 50))
+    // The last step has just shown what the check found in this very text: do not ask twice.
+    if (finishCheckRef.current?.model === modelRef.current) {
+      triggerPrint()
+      return
+    }
     let result: DocumentCheckResult | null = null
     try {
       // A slow or failed check never blocks printing.
@@ -1575,6 +1616,12 @@ export function EditorWorkspace({
     openAssistant()
   }, [openAssistant, postCheck, printCheck])
 
+  const reviewFinishProblems = useCallback((): void => {
+    if (finishCheck) postCheck(finishCheck.result)
+    setFinishOpen(false)
+    openAssistant()
+  }, [finishCheck, openAssistant, postCheck])
+
   const printAnyway = useCallback((): void => {
     setPrintCheck(null)
     // Let the dialog close before the browser snapshots the page.
@@ -1607,19 +1654,21 @@ export function EditorWorkspace({
 
   // ---- Send to my Telegram: a one-time link to the bot, shown with a QR code for a phone ----
   const [telegramLink, setTelegramLink] = useState<string | null>(null)
-  const handleSendToTelegram = useCallback(async (): Promise<void> => {
+  const handleSendToTelegram = useCallback(async (): Promise<boolean> => {
     setExportError(null)
     // The bot sends the saved document: save the latest edits first.
     if (!(await editor.flush())) {
       setExportError(t('editor.exportNeedsSave'))
-      return
+      return false
     }
     try {
       const result = await exportMutation.mutateAsync({ documentId: doc.id, format: 'pdf', delivery: 'telegram' })
       if (!result.deepLink) throw new Error('missing link')
       setTelegramLink(result.deepLink)
+      return true
     } catch (error) {
       setExportError(error instanceof ExportUnavailableError ? t('editor.sendTelegramUnavailable') : t('editor.exportFailed'))
+      return false
     }
   }, [doc.id, editor, exportMutation, t])
 
@@ -1883,6 +1932,24 @@ export function EditorWorkspace({
   const gapsEnabled = !previewMode && !pageLocked
   const gaps = useGaps(workspaceRef, gapsEnabled)
   const gapCount = useMemo(() => (gapsEnabled ? countGaps(model) : 0), [gapsEnabled, model])
+
+  // ---- the way to paper: one next step ----
+  const showsPath = !doc.isTemplate && doc.access !== 'view' && doc.kind !== 'design'
+  const fieldsRef = useRef<GuidedFieldsHandle>(null)
+  const missing = missingAnswers(template?.questions ?? [], editor.answers).length
+  const pathStep = finishStep({ hasContent, missing, checked: finishChecked })
+  const handleNextStep = (): void => {
+    if (pathStep === 'check' && gapCount > 0) gaps.next()
+    else if (pathStep === 'check' || pathStep === 'print') void openFinish()
+    else if (!fieldsRef.current?.generate()) {
+      // Shown before the field is focused, within the same tap: a phone then brings up its keyboard.
+      flushSync(() => {
+        setLeftOpen(true)
+        if (compact) setRightOpen(false)
+      })
+      fieldsRef.current?.showFirstProblem()
+    }
+  }
   const handleFillGap = useCallback(
     (value: string, all: boolean): void => {
       const gap = gaps.active
@@ -1904,6 +1971,7 @@ export function EditorWorkspace({
     'editor-workspace',
     leftOpen ? 'editor-workspace--left-open' : null,
     rightOpen ? 'editor-workspace--right-open' : null,
+    showsPath ? 'editor-workspace--path' : null,
   ]
     .filter(Boolean)
     .join(' ')
@@ -1932,6 +2000,7 @@ export function EditorWorkspace({
         onReloadLatest={() => void editor.reloadLatest()}
         onOverwrite={() => void editor.overwrite()}
         onPrint={() => void handlePrint()}
+        quietPrint={showsPath}
         onSaveAsTemplate={doc.isTemplate || doc.access === 'view' ? undefined : () => setTemplateName(editor.title)}
         onSendToTelegram={() => void handleSendToTelegram()}
         onSaveToDrive={google.allowed && doc.access !== 'view' && doc.kind !== 'design' ? () => void handleSaveToDrive() : undefined}
@@ -1970,6 +2039,18 @@ export function EditorWorkspace({
         documentId={doc.id}
       />
 
+      {showsPath ? (
+        <FinishBar
+          step={pathStep}
+          missing={template?.questions.length ? missing : 0}
+          gaps={gapCount}
+          writing={pageLocked}
+          failed={jobData?.status === 'failed'}
+          onNext={handleNextStep}
+          onPrintOrShare={() => void openFinish()}
+        />
+      ) : null}
+
       {editor.recovered ? (
         <div className="editor-recovered" role="status">
           {t('editor.recovered')}
@@ -2000,6 +2081,7 @@ export function EditorWorkspace({
           </button>
         </div>
         <GuidedFieldsPanel
+          ref={fieldsRef}
           template={template ?? null}
           answers={editor.answers}
           onAnswerChange={editor.setAnswer}
@@ -2061,7 +2143,8 @@ export function EditorWorkspace({
             }
           />
         ) : null}
-        <SectionsOutline outline={outline} onSelect={handleOutlineSelect} />
+        {/* Nothing to jump to yet: nothing between the questions and Generate. */}
+        {outline.length > 0 ? <SectionsOutline outline={outline} onSelect={handleOutlineSelect} /> : null}
         </GuidedFieldsPanel>
       </aside>
 
@@ -2088,6 +2171,27 @@ export function EditorWorkspace({
         />
       ) : null}
       {endDateOpen ? <EndDateDialog documentId={doc.id} onClose={() => setEndDateOpen(false)} /> : null}
+      {finishOpen ? (
+        <FinishDialog
+          onClose={() => setFinishOpen(false)}
+          check={finishChecking ? 'checking' : (finishCheck?.result ?? 'failed')}
+          onReview={reviewFinishProblems}
+          onPrint={() => {
+            // Closed first, so the browser prints the page and not the window over it.
+            setFinishOpen(false)
+            void handlePrint()
+          }}
+          onPdf={() => void handleExportServer('pdf')}
+          onWord={() => void handleExportServer('docx')}
+          onTelegram={() => void handleSendToTelegram().then((sent) => sent && setFinishOpen(false))}
+          onMakeFinal={() => {
+            setFinishOpen(false)
+            setFinalOpen(true)
+          }}
+          exportPending={exportMutation.isPending || drivePending}
+          exportError={exportError}
+        />
+      ) : null}
       {finalOpen ? (
         <MakeFinalDialog
           open

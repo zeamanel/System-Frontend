@@ -2061,7 +2061,7 @@ figure.doc-block--image-right .doc-image {
   .shared-view .doc-canvas-toolbar {
     position: fixed;
     right: var(--space-3);
-    bottom: calc(var(--editor-mobile-bar-height, 0px) + env(safe-area-inset-bottom, 0px) + var(--space-2));
+    bottom: calc(var(--editor-mobile-bar-height, 0px) + var(--finish-bar-height, 0px) + env(safe-area-inset-bottom, 0px) + var(--space-2));
   }
 
   /* Room to scroll the last lines clear of it. */

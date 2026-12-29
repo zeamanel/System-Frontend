@@ -155,3 +155,30 @@ describe('More documents than one page', () => {
     expect(screen.queryByTestId('documents-older')).toBeNull()
   })
 })
+
+describe('DocumentsPage deleting', () => {
+  it('brings a deleted document back with Undo, its text included', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const documents = getRepositories().documents
+    const created = await documents.create({ title: 'My letter', language: 'en', answers: {}, content: 'Dear Sir' })
+    renderPage()
+    const row = (await screen.findByText('My letter')).closest('li') as HTMLElement
+    fireEvent.click(within(row).getByRole('button', { name: /delete/i }))
+    expect(await screen.findByText('“My letter” was deleted.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('My letter')).toBeNull())
+
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+    expect(await screen.findByText('“My letter” is back.')).toBeInTheDocument()
+    expect(await screen.findByText('My letter')).toBeInTheDocument()
+    expect((await documents.get(created.id))?.content).toContain('Dear Sir')
+  })
+
+  it('says so when a document could not be deleted', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    vi.spyOn(getRepositories().documents, 'delete').mockRejectedValue(new Error('offline'))
+    renderPage()
+    fireEvent.click((await screen.findAllByRole('button', { name: /delete/i }))[0])
+    expect(await screen.findByText('The document could not be deleted. Try again.')).toBeInTheDocument()
+    vi.restoreAllMocks()
+  })
+})

@@ -7,6 +7,7 @@ import { AlertIcon, CheckIcon, InfoIcon, XIcon } from '../../icons'
 import {
   ToastContext,
   type ToastApi,
+  type ToastOptions,
   type ToastVariant,
 } from './ToastContext'
 
@@ -14,10 +15,13 @@ interface ToastEntry {
   id: number
   message: string
   variant: ToastVariant
+  action?: ToastOptions['action']
 }
 
 const DEFAULT_DURATION = 5000
 const ERROR_DURATION = 8000
+/** Long enough to notice a mistake and reach the button. */
+const ACTION_DURATION = 12_000
 
 const VARIANT_ICONS: Record<ToastVariant, ReactNode> = {
   info: <InfoIcon size={16} />,
@@ -38,10 +42,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (message, options) => {
       const variant = options?.variant ?? 'info'
       const id = nextId.current++
-      setToasts((current) => [...current, { id, message, variant }])
+      setToasts((current) => [...current, { id, message, variant, action: options?.action }])
       const duration =
         options?.duration ??
-        (variant === 'error' ? ERROR_DURATION : DEFAULT_DURATION)
+        (options?.action ? ACTION_DURATION : variant === 'error' ? ERROR_DURATION : DEFAULT_DURATION)
       window.setTimeout(() => dismiss(id), duration)
     },
     [dismiss],
@@ -74,6 +78,18 @@ function ToastCard({
     <div className={['toast', `toast--${toast.variant}`].join(' ')} role="status">
       <span className="toast__icon">{VARIANT_ICONS[toast.variant]}</span>
       <p className="toast__message">{toast.message}</p>
+      {toast.action ? (
+        <button
+          type="button"
+          className="toast__action"
+          onClick={() => {
+            onDismiss(toast.id)
+            toast.action?.onClick()
+          }}
+        >
+          {toast.action.label}
+        </button>
+      ) : null}
       <button
         type="button"
         className="toast__close"

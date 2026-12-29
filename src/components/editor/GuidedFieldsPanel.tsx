@@ -1,7 +1,7 @@
 import './GuidedFieldsPanel.css'
 import { QuestionLabel } from '../questions/QuestionLabel'
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { forwardRef, useState, useEffect, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { useI18n } from '../../i18n'
 import { DOCUMENT_LANGUAGES, LANGUAGES } from '../../lib/languages'
 import { detectSmartFieldKind, getSmartSuggestion } from '../../lib/ethiopian/smart-field'
@@ -27,8 +27,18 @@ import { FieldFileFillDialog } from './FieldFileFillDialog'
 import { FileUploadField } from '../file-upload/FileUploadField'
 import { uploadNameKey } from '../file-upload/upload-name'
 import { MAX_TRANSLATION_CHARS } from '../../lib/field-fill/client'
+import { ADDITIONAL_INSTRUCTIONS_FIELD_ID, missingAnswers } from '../../lib/editor/finish-path'
+import { getPendingCustomer } from '../../lib/customers/pending'
 
-export const ADDITIONAL_INSTRUCTIONS_FIELD_ID = 'additional_instructions'
+export { ADDITIONAL_INSTRUCTIONS_FIELD_ID }
+
+/** What the finish bar asks of the panel: the same as pressing Generate here. */
+export interface GuidedFieldsHandle {
+  /** Starts the draft; false when answers are missing (they are marked). */
+  generate: () => boolean
+  /** Brings the first field that stops the draft into view, ready to type in. */
+  showFirstProblem: () => void
+}
 
 export interface GuidedFieldsPanelProps {
   template: TemplateDetail | null | undefined
@@ -156,7 +166,7 @@ function isMultilineQuestion(question: { id: string; label: string; type?: strin
  * - Body: dynamic template input fields with inline Telegram ID mapping and co-party repeaters
  * - Footer: additional details/instructions, language selector, and actions pinned at bottom
  */
-export function GuidedFieldsPanel({
+export const GuidedFieldsPanel = forwardRef<GuidedFieldsHandle, GuidedFieldsPanelProps>(function GuidedFieldsPanel({
   template,
   answers,
   onAnswerChange,
@@ -170,7 +180,7 @@ export function GuidedFieldsPanel({
   documentId,
   onReplaceInDocument,
   children,
-}: GuidedFieldsPanelProps) {
+}, ref) {
   const { t } = useI18n()
   const organization = useOrganization()
   const [invalid, setInvalid] = useState<Record<string, boolean>>({})
@@ -180,6 +190,10 @@ export function GuidedFieldsPanel({
   /** A file field whose file is being read (its text goes into the field it fills). */
   const [readTarget, setReadTarget] = useState<{ id: string; label: string; fills: string } | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const panelRef = useRef<HTMLElement>(null)
+  // The ways to fill the fields from what is already saved: closed, so the questions come first.
+  // A customer chosen on their own page is waiting in there to be filled in.
+  const [fillOpen, setFillOpen] = useState(() => getPendingCustomer() !== null)
   const [telegramProfiles, setTelegramProfiles] = useState<TelegramVaultProfile[]>([])
   const [partySlots, setPartySlots] = useState<Record<string, PartySlotState[]>>({})
 
@@ -212,9 +226,9 @@ export function GuidedFieldsPanel({
   // The "fill from scanned ID" picker is only useful when an ID has been scanned.
   const hasScannedIds = telegramProfiles.length > 0
   const isPromptOnly = questions.length === 0
-  const missingRequiredIds = questions
-    .filter((q) => q.required && !(answers[q.id] ?? '').trim())
-    .map((q) => q.id)
+  const missingRequiredIds = missingAnswers(questions, answers)
+  /** Marked by a refused Generate, until it is answered. */
+  const showsRequired = (id: string): boolean => Boolean(invalid[id]) && missingRequiredIds.includes(id)
   /** Fields filled from an attached file (the text to translate): they have a length limit. */
   const fileFilledIds = new Set(questions.filter((q) => q.type === 'file' && q.fills).map((q) => q.fills as string))
   const tooLongIds = [...fileFilledIds].filter((id) => (answers[id] ?? '').trim().length > MAX_TRANSLATION_CHARS)
@@ -449,23 +463,34 @@ export function GuidedFieldsPanel({
     return answers
   }
 
-  const handleGenerateClick = (): void => {
-    const missing: Record<string, boolean> = {}
-    for (const id of missingRequiredIds) {
-      missing[id] = true
-    }
-    if (isPromptOnly && !answers[ADDITIONAL_INSTRUCTIONS_FIELD_ID]?.trim()) {
-      missing[ADDITIONAL_INSTRUCTIONS_FIELD_ID] = true
-    }
-    for (const id of tooLongIds) missing[id] = true
-    setInvalid(missing)
-    if (Object.keys(missing).length > 0) return
-    if (hasContent) {
-      setConfirming(true)
-      return
-    }
-    onGenerate(getPayloadAnswers())
+  const startGenerate = (): boolean => {
+    const problems = [...missingRequiredIds, ...tooLongIds]
+    setInvalid(Object.fromEntries(problems.map((id) => [id, true])))
+    if (problems.length > 0) return false
+    if (hasContent) setConfirming(true)
+    else onGenerate(getPayloadAnswers())
+    return true
   }
+
+  const showFirstProblem = (): void => {
+    const problems = new Set([...missingRequiredIds, ...tooLongIds])
+    const first = questions.find((q) => problems.has(q.id))?.id ?? ADDITIONAL_INSTRUCTIONS_FIELD_ID
+    const field = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[data-question]') ?? []).find(
+      (element) => element.dataset.question === first,
+    )
+    if (!field) return
+    field.scrollIntoView?.({ block: 'center' })
+    field
+      .querySelector<HTMLElement>('input:not([type="hidden"]), textarea, select, button:not(.field-fill-trigger)')
+      ?.focus({ preventScroll: true })
+  }
+
+  const handleGenerateClick = (): void => {
+    // Never a button that seems to do nothing: go to what is missing.
+    if (!startGenerate()) showFirstProblem()
+  }
+
+  useImperativeHandle(ref, () => ({ generate: startGenerate, showFirstProblem }))
 
   const handleConfirmGenerate = (): void => {
     setConfirming(false)
@@ -486,7 +511,7 @@ export function GuidedFieldsPanel({
   /** Instructions, language and Generate: the footer, or the top of the panel for prompt-only templates. */
   const generateControls = (
     <>
-        <div className="editor-panel__field">
+        <div className="editor-panel__field" data-question={ADDITIONAL_INSTRUCTIONS_FIELD_ID}>
           <Textarea
             id={`field-${ADDITIONAL_INSTRUCTIONS_FIELD_ID}`}
             rows={isPromptOnly ? 10 : 3}
@@ -535,16 +560,34 @@ export function GuidedFieldsPanel({
             </div>
           </div>
         ) : (
-          <Button
-            variant="secondary"
-            fullWidth
-            icon={<SparkIcon size={15} />}
-            loading={generationPending}
-            disabled={generationPending || (isPromptOnly && !answers[ADDITIONAL_INSTRUCTIONS_FIELD_ID]?.trim())}
-            onClick={handleGenerateClick}
-          >
-            {hasContent ? t('editor.regenerate') : t('editor.generate')}
-          </Button>
+          <div className="guided-fields-panel__action">
+            {!isPromptOnly && !generationPending && missingRequiredIds.length > 0 ? (
+              <p
+                className={[
+                  'guided-fields-panel__missing',
+                  missingRequiredIds.some(showsRequired) ? 'guided-fields-panel__missing--asked' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                role="status"
+                data-testid="missing-answers"
+              >
+                {missingRequiredIds.length === 1
+                  ? t('path.missingOne')
+                  : t('path.missing', { count: String(missingRequiredIds.length) })}
+              </p>
+            ) : null}
+            <Button
+              variant="secondary"
+              fullWidth
+              icon={<SparkIcon size={15} />}
+              loading={generationPending}
+              disabled={generationPending || (isPromptOnly && missingRequiredIds.length > 0)}
+              onClick={handleGenerateClick}
+            >
+              {hasContent ? t('editor.regenerate') : t('editor.generate')}
+            </Button>
+          </div>
         )}
 
         {generationPending ? (
@@ -565,6 +608,7 @@ export function GuidedFieldsPanel({
 
   return (
     <section
+      ref={panelRef}
       className="editor-panel__section guided-fields-panel"
       aria-labelledby="editor-fields-title"
       data-testid="guided-fields-panel"
@@ -634,17 +678,6 @@ export function GuidedFieldsPanel({
             >
               {t('editor.fields.newCustomerShort')}
             </button>
-
-            <button
-              type="button"
-              className="guided-fields-panel__refresh-btn"
-              data-testid="refresh-telegram-vault-btn"
-              onClick={() => void loadTelegramProfiles()}
-              title={t('editor.refreshTelegram')}
-              aria-label={t('editor.refreshTelegram')}
-            >
-              ↻
-            </button>
           </div>
         </div>
       </header>
@@ -667,25 +700,52 @@ export function GuidedFieldsPanel({
             onAnswerChange={onAnswerChange}
             onReplaceInDocument={onReplaceInDocument}
           />
-          <SavedCustomers
-            questions={questions}
-            answers={answers}
-            onFill={(fills) => handleCustomerFill(fills, fills[0]?.questionId ?? '')}
-            onAppendInstructions={handleAppendInstructions}
-            documentId={documentId}
-          />
-          <FillFromData
-            questions={questions}
-            answers={answers}
-            documentLanguage={language}
-            onFill={(fills, nameQuestionId) => handleCustomerFill(fills, nameQuestionId)}
-            documentId={documentId}
-            templateId={template?.id}
-          />
+          <section className={['fill-for-me', fillOpen ? 'fill-for-me--open' : null].filter(Boolean).join(' ')}>
+            <button
+              type="button"
+              className="fill-for-me__toggle"
+              aria-expanded={fillOpen}
+              aria-controls="fill-for-me-ways"
+              onClick={() => setFillOpen((current) => !current)}
+              data-testid="fill-for-me"
+            >
+              <span>
+                <strong>{t('editor.fillForMe')}</strong>
+                <small>{t('editor.fillForMeHint')}</small>
+              </span>
+              <span aria-hidden="true">{fillOpen ? '▴' : '▾'}</span>
+            </button>
+            {/* Hidden, not removed: a search under way is still there when it is opened again. */}
+            <div id="fill-for-me-ways" className="fill-for-me__ways" hidden={!fillOpen}>
+              <SavedCustomers
+                questions={questions}
+                answers={answers}
+                onFill={(fills) => handleCustomerFill(fills, fills[0]?.questionId ?? '')}
+                onAppendInstructions={handleAppendInstructions}
+                documentId={documentId}
+              />
+              <FillFromData
+                questions={questions}
+                answers={answers}
+                documentLanguage={language}
+                onFill={(fills, nameQuestionId) => handleCustomerFill(fills, nameQuestionId)}
+                documentId={documentId}
+                templateId={template?.id}
+              />
+              <Button
+                variant="ghost"
+                size="sm"
+                data-testid="refresh-telegram-vault-btn"
+                onClick={() => void loadTelegramProfiles()}
+              >
+                ↻ {t('editor.refreshTelegram')}
+              </Button>
+            </div>
+          </section>
           {questions.map((question) => {
             if (question.type === 'file_upload') {
               return (
-                <div key={question.id} className="editor-panel__field" data-testid={`upload-field-${question.id}`}>
+                <div key={question.id} className="editor-panel__field" data-question={question.id} data-testid={`upload-field-${question.id}`}>
                   <FileUploadField
                     id={`field-${question.id}`}
                     label={
@@ -700,15 +760,15 @@ export function GuidedFieldsPanel({
                       onAnswerChange(question.id, inputId)
                       onAnswerChange(uploadNameKey(question.id), name)
                     }}
-                    error={invalid[question.id] ? t('editor.fieldRequired') : undefined}
+                    error={showsRequired(question.id) ? t('editor.fieldRequired') : undefined}
                   />
                 </div>
               )
             }
             if (question.type === 'documents') {
               return (
+                <div key={question.id} data-question={question.id}>
                 <DocumentsField
-                  key={question.id}
                   id={question.id}
                   label={
                     <>
@@ -720,8 +780,9 @@ export function GuidedFieldsPanel({
                   onChange={(next) => onAnswerChange(question.id, next)}
                   accepts={question.accepts}
                   currentDocumentId={documentId}
-                  error={invalid[question.id] ? t('editor.fieldRequired') : undefined}
+                  error={showsRequired(question.id) ? t('editor.fieldRequired') : undefined}
                 />
+                </div>
               )
             }
             if (question.type === 'file' && question.fills) {
@@ -729,7 +790,7 @@ export function GuidedFieldsPanel({
               const attached = answers[question.id] ?? ''
               const target = questions.find((q) => q.id === fills)
               return (
-                <div key={question.id} className="editor-panel__field guided-file-field" data-testid={`file-field-${question.id}`}>
+                <div key={question.id} className="editor-panel__field guided-file-field" data-question={question.id} data-testid={`file-field-${question.id}`}>
                   <span className="field__label">
                     <QuestionLabel question={question} language={language} />
                     {question.required ? <Badge variant="neutral">{t('editor.fieldsRequired')}</Badge> : null}
@@ -785,6 +846,7 @@ export function GuidedFieldsPanel({
               <div
                 key={question.id}
                 className="editor-panel__field"
+                data-question={question.id}
                 onFocusCapture={() => setFocusedFieldId(question.id)}
               >
                 {focusedFieldId === question.id ? (
@@ -826,7 +888,7 @@ export function GuidedFieldsPanel({
                             )
                           }
                           placeholder={t('editor.fieldPlaceholder')}
-                          aria-invalid={invalid[question.id] ? true : undefined}
+                          aria-invalid={showsRequired(question.id) || undefined}
                         />
                       ) : (
                         <Input
@@ -842,7 +904,7 @@ export function GuidedFieldsPanel({
                             )
                           }
                           placeholder={t('editor.fieldPlaceholder')}
-                          aria-invalid={invalid[question.id] ? true : undefined}
+                          aria-invalid={showsRequired(question.id) || undefined}
                         />
                       )}
                       {hasScannedIds ? (
@@ -873,7 +935,7 @@ export function GuidedFieldsPanel({
                       ) : null}
                     </div>
 
-                    {invalid[question.id] ? (
+                    {showsRequired(question.id) ? (
                       <p className="field__error" role="alert">
                         {t('editor.fieldRequired')}
                       </p>
@@ -894,7 +956,7 @@ export function GuidedFieldsPanel({
                           </>
                         }
                         value={currentValue}
-                        error={invalid[question.id] ? t('editor.fieldRequired') : undefined}
+                        error={showsRequired(question.id) ? t('editor.fieldRequired') : undefined}
                         onChange={(value) => onAnswerChange(question.id, value)}
                       />
                     ) : isMultilineQuestion(question) ? (
@@ -920,7 +982,7 @@ export function GuidedFieldsPanel({
                         error={
                           fileFilledIds.has(question.id) && currentValue.trim().length > MAX_TRANSLATION_CHARS
                             ? t('fileRead.tooLong', { max: MAX_TRANSLATION_CHARS.toLocaleString() })
-                            : invalid[question.id]
+                            : showsRequired(question.id)
                               ? t('editor.fieldRequired')
                               : undefined
                         }
@@ -940,7 +1002,7 @@ export function GuidedFieldsPanel({
                             ) : null}
                           </>
                         }
-                        error={invalid[question.id] ? t('editor.fieldRequired') : undefined}
+                        error={showsRequired(question.id) ? t('editor.fieldRequired') : undefined}
                         value={currentValue}
                         onChange={(e) => onAnswerChange(question.id, e.target.value)}
                         placeholder={t('editor.fieldPlaceholder')}
@@ -1155,7 +1217,7 @@ export function GuidedFieldsPanel({
       ) : null}
     </section>
   )
-}
+})
 
 /** Left panel, part 2: document sections outline. */
 export function SectionsOutline({

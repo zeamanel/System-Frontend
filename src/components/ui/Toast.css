@@ -63,6 +63,25 @@
   flex-shrink: 0;
 }
 
+.toast__action {
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-block: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-action-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.toast__action:hover {
+  background-color: var(--color-action-ghost-hover);
+}
+
 .toast__close:hover {
   background-color: var(--color-action-ghost-hover);
   color: var(--color-text);

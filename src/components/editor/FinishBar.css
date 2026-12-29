@@ -1,0 +1,255 @@
+/* The steps from an empty page to paper, and the one button for the next one.
+   Under the toolbar on computers; above the bottom bar, in reach of a thumb, on phones. */
+
+.finish-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 47px;
+  /* Right under the toolbar: the workspace's row gap is not needed between the two. */
+  margin-top: calc(-1 * var(--space-4));
+  padding: var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+}
+
+.finish-bar__steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.finish-bar__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.finish-bar__step--current {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.finish-bar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-round);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+}
+
+.finish-bar__step--done .finish-bar__mark {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.finish-bar__step--current .finish-bar__mark {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  color: var(--color-on-action-primary);
+}
+
+.finish-bar__now {
+  display: none;
+}
+
+.finish-bar__note {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.finish-bar__note svg {
+  flex-shrink: 0;
+}
+
+.finish-bar__note--error {
+  color: var(--color-error);
+}
+
+.finish-bar__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+}
+
+/* Computers have Print in the toolbar. */
+.finish-bar__print {
+  display: none;
+}
+
+.editor-workspace--path {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.editor-workspace--path:has(.editor-recovered) {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+
+/* The bar's button already goes from one gap to the next. */
+.editor-workspace--path .editor-toolbar__gaps {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .editor-workspace--path {
+    --finish-bar-height: 57px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .editor-workspace--path:has(.editor-recovered) {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+
+  .finish-bar {
+    order: 1;
+    gap: var(--space-3);
+    min-height: 57px;
+    margin-top: 0;
+    padding: var(--space-1) var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+    border-bottom: none;
+  }
+
+  .finish-bar__print {
+    display: inline-flex;
+    min-width: 44px;
+  }
+
+  .finish-bar__actions .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Read out, not shown: the words beside the button say the current step. */
+  .finish-bar__steps {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .finish-bar__now {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+
+  .finish-bar__now small {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .finish-bar__note {
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+}
+
+/* Phones in landscape: the page needs the height; Print and the gaps button stay in the toolbar. */
+@media (max-width: 960px) and (max-height: 500px) {
+  .editor-workspace--path {
+    --finish-bar-height: 0px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .editor-workspace--path:has(.editor-recovered) {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .finish-bar {
+    display: none;
+  }
+
+  .editor-workspace--path .editor-toolbar__gaps {
+    display: inline-flex;
+  }
+}
+
+@media print {
+  .finish-bar {
+    display: none !important;
+  }
+}
+
+/* ---------- The last step ---------- */
+
+.finish-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.finish-dialog__result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.finish-dialog__result p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.finish-dialog__result p svg {
+  flex-shrink: 0;
+}
+
+.finish-dialog__result ul {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
+.finish-dialog__result--ok {
+  border-color: var(--color-success);
+}
+
+.finish-dialog__result--problems {
+  border-color: var(--color-warning);
+}
+
+.finish-dialog .editor-export-menu__item {
+  min-height: 44px;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.finish-dialog .editor-export-menu__item--main,
+.finish-dialog .editor-export-menu__item--main:hover:not(:disabled) {
+  background-color: var(--color-action-primary);
+}
+
+.finish-dialog .editor-export-menu__item--main,
+.finish-dialog .editor-export-menu__item--main small {
+  color: var(--color-on-action-primary);
+}

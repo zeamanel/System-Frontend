@@ -418,9 +418,8 @@ class FixtureDocumentsRepository implements DocumentsRepository {
   async delete(id: string): Promise<void> {
     const deleted = new Set(this.getDeletedIds())
     deleted.add(id)
+    // Its text stays, as on the server, so that it can be restored.
     writeJson('docuA4.fixture.deletedDocuments', Array.from(deleted))
-    const customDocs = this.getCustomDocs().filter((d) => d.id !== id)
-    this.saveCustomDocs(customDocs)
   }
 
   async update(
