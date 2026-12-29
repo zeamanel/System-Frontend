@@ -33,6 +33,7 @@ import {
 } from '../../lib/editor/model'
 import type { DocumentModel } from '../../lib/editor/types'
 import { isolateNumbersInModel } from '../../lib/editor/number-isolation'
+import { packUnsaved, savedPictures, unpackUnsaved } from '../../lib/editor/pictures'
 import { languageDirection } from '../../lib/languages'
 
 /** The block the caret is in (its text is not rewritten while it is typed). */
@@ -74,15 +75,17 @@ interface EditorSnapshot {
   baseVersion?: number
 }
 
+const NO_PICTURES: ReadonlySet<string> = new Set()
+
 function bufferKey(documentId: string): string {
   return `docuA4.editor.buffer.${documentId}`
 }
 
-function readBuffer(documentId: string): EditorSnapshot | null {
+function readBuffer(documentId: string, saved: ReadonlySet<string>): EditorSnapshot | null {
   try {
     const raw = globalThis.localStorage?.getItem(bufferKey(documentId))
     if (!raw) return null
-    const parsed = JSON.parse(raw) as Partial<EditorSnapshot>
+    const parsed = unpackUnsaved(raw, saved) as Partial<EditorSnapshot>
     if (!parsed.model) return null
     return {
       model: parsed.model,
@@ -97,9 +100,9 @@ function readBuffer(documentId: string): EditorSnapshot | null {
   }
 }
 
-function writeBuffer(documentId: string, snapshot: EditorSnapshot): void {
+function writeBuffer(documentId: string, snapshot: EditorSnapshot, saved: ReadonlySet<string>): void {
   try {
-    globalThis.localStorage?.setItem(bufferKey(documentId), JSON.stringify(snapshot))
+    globalThis.localStorage?.setItem(bufferKey(documentId), packUnsaved(snapshot, saved))
   } catch {
     // Storage full/unavailable — autosave still runs; recovery is best-effort.
   }
@@ -210,7 +213,15 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
    * before it is persisted (honest "saved" reporting). */
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null)
 
+  /** The pictures of the document as last saved: the recovery buffer leaves them out. */
+  const savedPicturesRef = useRef<ReadonlySet<string> | null>(null)
+  savedPicturesRef.current ??= savedPictures(doc.content)
+
   const dirtyRef = useRef(false)
+  /** Counts edits, so a save knows whether more was typed while it was on its way. */
+  const editSeqRef = useRef(0)
+  /** What the next save builds on, readable at once (a queued save starts before the next render). */
+  const savedBaseRef = useRef({ at: savedAt, version: savedVersion })
   /** The last save could not reach the server: edits stay on this device until a retry gets through. */
   const offlineRef = useRef(false)
   const savingRef = useRef(false)
@@ -250,6 +261,7 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
 
   const markDirty = useCallback((): void => {
     dirtyRef.current = true
+    editSeqRef.current += 1
     // Offline, an edit is kept on this device (the recovery buffer); the retry saves it.
     setStatus(offlineRef.current ? 'offline' : 'unsaved')
   }, [])
@@ -393,6 +405,7 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
       }
       syncBaselineRef.current[questionId] = to
       dirtyRef.current = true
+      editSeqRef.current += 1
       setStatus('unsaved')
       if (change) onFieldSyncedRef.current?.({ questionId, from, to, change })
     }
@@ -479,6 +492,8 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
     setAnswersState(snapshot.answers ?? {})
     setLanguageState(snapshot.language)
     setSavedAt(snapshot.updatedAt)
+    savedBaseRef.current = { at: snapshot.updatedAt, version: snapshot.version }
+    savedPicturesRef.current = savedPictures(snapshot.content)
     setSavedVersion(snapshot.version)
     setStatus('idle')
     clearBuffer(snapshot.id)
@@ -493,27 +508,34 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
       savingRef.current = true
       // Everything changed before this moment is in this save's payload.
       const saveStartedAt = Date.now()
+      const editSeq = editSeqRef.current
+      const base = savedBaseRef.current
+      // Refs, not closure state: flush() may have just synced fields.
+      const content = serializeModel(modelRef.current)
       setStatus('saving')
       try {
         const result = await updateMutation.mutateAsync({
           id: doc.id,
           payload: {
             title,
-            // Refs, not closure state: flush() may have just synced fields.
-            content: serializeModel(modelRef.current),
+            content,
             language,
             answers: answersRef.current,
-            baseUpdatedAt: force ? undefined : savedAt,
-            baseVersion: force ? undefined : savedVersion,
+            baseUpdatedAt: force ? undefined : base.at,
+            baseVersion: force ? undefined : base.version,
           },
         })
-        dirtyRef.current = false
+        // Typed while this save was on its way: that part is still to be saved.
+        const more = editSeqRef.current !== editSeq
+        dirtyRef.current = more
         offlineRef.current = false
         setLastSavedAt(saveStartedAt)
+        savedBaseRef.current = { at: result.updatedAt, version: result.version }
         setSavedAt(result.updatedAt)
+        savedPicturesRef.current = savedPictures(content)
         setSavedVersion(result.version)
-        setStatus('saved')
-        clearBuffer(doc.id)
+        setStatus(more ? 'unsaved' : 'saved')
+        if (!more) clearBuffer(doc.id)
         queryClient.setQueryData<DocumentDetailRecord | null>(
           queryKeys.documents.detail(doc.id),
           (old) => (old ? { ...old, ...result } : result),
@@ -540,14 +562,14 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
         }
       }
     },
-    [doc.id, language, markDirty, queryClient, savedAt, savedVersion, title, updateMutation],
+    [doc.id, language, markDirty, queryClient, title, updateMutation],
   )
 
   saveRef.current = save
 
   // Offer recovery of unsaved local changes from a previous session.
   useEffect(() => {
-    const snapshot = readBuffer(doc.id)
+    const snapshot = readBuffer(doc.id, savedPicturesRef.current ?? NO_PICTURES)
     if (!snapshot) return
     if (snapshot.baseUpdatedAt !== doc.updatedAt) {
       // Saved from elsewhere since the buffer was written — discard buffer.
@@ -580,7 +602,7 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
     }
     const snapshot = pendingBufferRef.current
     pendingBufferRef.current = null
-    if (snapshot && dirtyRef.current) writeBuffer(doc.id, snapshot)
+    if (snapshot && dirtyRef.current) writeBuffer(doc.id, snapshot, savedPicturesRef.current ?? NO_PICTURES)
   }, [doc.id])
 
   useEffect(() => {
@@ -588,7 +610,7 @@ export function useDocumentEditor({ document: doc, refresh, onFieldSynced, onLoc
     const snapshot: EditorSnapshot = { model, title, language, answers, baseUpdatedAt: savedAt, baseVersion: savedVersion }
     if (bufferTimerRef.current === null) {
       // First change after a quiet spell: write at once, then at most once per delay.
-      writeBuffer(doc.id, snapshot)
+      writeBuffer(doc.id, snapshot, savedPicturesRef.current ?? NO_PICTURES)
       bufferTimerRef.current = window.setTimeout(writePendingBuffer, BUFFER_WRITE_DELAY_MS)
     } else {
       pendingBufferRef.current = snapshot

@@ -484,7 +484,7 @@ describe('EditorWorkspace', () => {
     // A file that cannot be exported is refused.
     const gif = new File(['x'], 'anim.gif', { type: 'image/gif' })
     fireEvent.change(screen.getAllByTestId('side-image-file')[1], { target: { files: [gif] } })
-    expect(await screen.findByText(/PNG or JPEG image under 2 MB/i)).toBeInTheDocument()
+    expect(await screen.findByText(/PNG or JPEG image under 15 MB/i)).toBeInTheDocument()
     expect(screen.getAllByTestId('side-image')).toHaveLength(1)
 
     // Removing the picture brings the cell's text box back.

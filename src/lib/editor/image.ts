@@ -1,6 +1,23 @@
+import { MAX_PICTURE_CHARS } from './sanitize'
+
+/** A photo is made at most about this long (characters of its data): each autosave sends the whole document. */
+const PHOTO_TARGET_CHARS = 500_000
+/** Longest side of a picture with see-through parts (a stamp, a signature, a logo): sharp at the size those print. */
+const TRANSPARENT_SIDE = 800
+
+/** True when any part of the canvas can be seen through. */
+function hasTransparency(ctx: CanvasRenderingContext2D, width: number, height: number): boolean {
+  const { data } = ctx.getImageData(0, 0, width, height)
+  for (let index = 3; index < data.length; index += 4) if (data[index] < 250) return true
+  return false
+}
+
 /**
  * Downscale and compress image data URLs client-side before inserting onto canvas (DOC-04).
  * Prevents bloated document JSON/localStorage payloads and sluggish rendering.
+ *
+ * Photos become JPEG. A PNG with see-through parts stays a PNG, so a stamp
+ * still sits over a signature like ink.
  *
  * Falls back safely to original dataUrl if:
  * - Running in non-browser / JSDOM environment (HTMLCanvasElement / Image unavailable)
@@ -56,12 +73,32 @@ export async function compressImageDataUrl(
             return
           }
 
-          // JPEG has no alpha channel: paint the page colour first so
-          // transparent stamps/signatures stay on white instead of black.
+          ctx.imageSmoothingQuality = 'high'
+          ctx.drawImage(img, 0, 0, width, height)
+          if (dataUrl.startsWith('data:image/png') && hasTransparency(ctx, width, height)) {
+            const scale = Math.min(1, TRANSPARENT_SIDE / Math.max(width, height))
+            const small = document.createElement('canvas')
+            small.width = Math.max(1, Math.round(width * scale))
+            small.height = Math.max(1, Math.round(height * scale))
+            const smallCtx = small.getContext('2d')
+            if (smallCtx) {
+              smallCtx.imageSmoothingQuality = 'high'
+              smallCtx.drawImage(img, 0, 0, small.width, small.height)
+              const png = small.toDataURL('image/png')
+              resolve(png.length < dataUrl.length ? png : dataUrl)
+              return
+            }
+          }
+
+          // JPEG has no alpha channel: put the page colour behind whatever is left see-through.
+          ctx.globalCompositeOperation = 'destination-over'
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, width, height)
-          ctx.drawImage(img, 0, 0, width, height)
-          const compressed = canvas.toDataURL('image/jpeg', quality)
+          let compressed = canvas.toDataURL('image/jpeg', quality)
+          for (const lower of [0.7, 0.6]) {
+            if (compressed.length <= PHOTO_TARGET_CHARS) break
+            compressed = canvas.toDataURL('image/jpeg', Math.min(quality, lower))
+          }
           resolve(compressed.length < dataUrl.length ? compressed : dataUrl)
         } catch {
           resolve(dataUrl)
@@ -130,7 +167,10 @@ function redrawAsPng(dataUrl: string): Promise<string | null> {
 export async function printableImageDataUrl(dataUrl: string): Promise<string | null> {
   if (!/^data:image\//i.test(dataUrl)) return null
   const printable = isPrintableImage(dataUrl) ? dataUrl : await redrawAsPng(dataUrl)
-  return printable ? compressImageDataUrl(printable) : null
+  if (!printable) return null
+  const ready = await compressImageDataUrl(printable)
+  // One that could not be shrunk and is too long would be lost on saving.
+  return ready.length <= MAX_PICTURE_CHARS ? ready : null
 }
 
 /** What the editor reads from a picture's data: can the PDF and Word file carry it, and its pixel size. */

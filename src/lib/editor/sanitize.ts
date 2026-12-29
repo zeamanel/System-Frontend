@@ -26,6 +26,15 @@ import { newId } from './ids'
 
 // ---------- URL policy ----------
 
+/** The longest web address kept in a document. */
+const MAX_ADDRESS_CHARS = 64_000
+/**
+ * The longest embedded picture kept in a document (about 2 MB of picture).
+ * A picture over this is dropped when the document is saved, so whatever puts
+ * one in checks first (see `pictureProblem` in pictures.ts).
+ */
+export const MAX_PICTURE_CHARS = 3_000_000
+
 const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=\s]+$/i
 
 /**
@@ -38,13 +47,14 @@ const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=\s]
 export function isSafeUrl(value: unknown): value is string {
   if (typeof value !== 'string') return false
   const url = value.trim()
-  if (url.length === 0 || url.length > 64_000) return false
+  if (url.length === 0) return false
+  const embedded = /^data:image\//i.test(url)
+  if (url.length > (embedded ? MAX_PICTURE_CHARS : MAX_ADDRESS_CHARS)) return false
   // Reject control characters / embedded whitespace tricks.
   // eslint-disable-next-line no-control-regex -- the check exists precisely to detect control characters
   if (/[\u0000-\u0020\u007f]/.test(url)) return false
   if (/^https?:\/\//i.test(url)) return true
-  if (/^data:image\//i.test(url)) return SAFE_DATA_IMAGE.test(url)
-  return false
+  return embedded && SAFE_DATA_IMAGE.test(url)
 }
 
 // ---------- Inline sanitization ----------

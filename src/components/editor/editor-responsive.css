@@ -10,7 +10,8 @@
 }
 
 @media (max-width: 960px) {
-  .editor-workspace {
+  /* On the root: panels outside the workspace (dictation) sit above the bar too. */
+  :root {
     --editor-mobile-bar-height: 60px;
   }
 
@@ -352,7 +353,7 @@
     display: none;
   }
 
-  .editor-workspace {
+  :root {
     --editor-mobile-bar-height: 44px;
   }
 
