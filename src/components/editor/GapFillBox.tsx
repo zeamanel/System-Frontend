@@ -44,6 +44,7 @@ export function GapFillBox({ gap, count, labels, onFill, onSkip, onClose, sugges
   const [all, setAll] = useState(true)
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
   const label = gapLabel(gap.gap)
   const suggestion = value.trim() ? (suggest?.(label, value.trim()) ?? null) : null
 
@@ -78,7 +79,9 @@ export function GapFillBox({ gap, count, labels, onFill, onSkip, onClose, sugges
       }
       const left = Math.min(Math.max(8, rect.left), window.innerWidth - BOX_WIDTH - 8)
       const below = rect.bottom + 6
-      const top = below + 170 > window.innerHeight ? Math.max(8, rect.top - 176) : below
+      // Its real height: a suggestion or finger-sized buttons make it taller.
+      const height = boxRef.current?.offsetHeight || 170
+      const top = below + height > window.innerHeight ? Math.max(8, rect.top - height - 6) : below
       setPosition({ top, left })
     }
     const schedule = (): void => {
@@ -125,6 +128,7 @@ export function GapFillBox({ gap, count, labels, onFill, onSkip, onClose, sugges
 
   return createPortal(
     <div
+      ref={boxRef}
       className="gap-fill"
       role="dialog"
       aria-label={labels.title}

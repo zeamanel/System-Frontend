@@ -2544,10 +2544,10 @@ export function EditorWorkspace({
         closeLabel={t('common.close')}
         footer={
           <>
-            <Button variant="secondary" onClick={reviewPrintProblems} data-testid="print-check-review">
+            <Button variant="primary" onClick={reviewPrintProblems} data-testid="print-check-review">
               {t('check.print.review')}
             </Button>
-            <Button variant="primary" onClick={printAnyway} data-testid="print-check-anyway">
+            <Button variant="secondary" onClick={printAnyway} data-testid="print-check-anyway">
               {t('check.print.anyway')}
             </Button>
           </>

@@ -46,7 +46,7 @@
   height: 20px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-round);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: var(--weight-semibold);
 }
 
@@ -169,6 +169,21 @@
   }
 }
 
+/* The smallest phones: what is missing matters more than the step's number. */
+@media (max-width: 359px) {
+  .finish-bar {
+    gap: var(--space-2);
+  }
+
+  .finish-bar__now small {
+    display: none;
+  }
+
+  .finish-bar__actions .btn {
+    padding-inline: var(--space-3);
+  }
+}
+
 /* Phones in landscape: the page needs the height; Print and the gaps button stay in the toolbar. */
 @media (max-width: 960px) and (max-height: 500px) {
   .editor-workspace--path {
@@ -242,6 +257,10 @@
   min-height: 44px;
   color: var(--color-text);
   font: inherit;
+}
+
+.finish-dialog .editor-export-menu__item--plain {
+  border: 1px solid var(--color-border);
 }
 
 .finish-dialog .editor-export-menu__item--main,

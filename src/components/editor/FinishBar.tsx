@@ -27,9 +27,11 @@ export function FinishBar({ step, missing, gaps, writing, failed, onNext, onPrin
       ? gaps === 1
         ? t('path.do.gap')
         : t('path.do.gaps', { count: String(gaps) })
-      : t(`path.do.${step}`)
+      : failed && step === 'draft'
+        ? t('common.retry')
+        : t(`path.do.${step}`)
   const note = failed
-    ? t('editor.generateFailed')
+    ? t('path.draftFailed')
     : step === 'fill' && missing > 0
       ? missing === 1
         ? t('path.missingOne')

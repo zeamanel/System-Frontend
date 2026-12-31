@@ -12,8 +12,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: var(--topbar-height);
-  padding: var(--space-2) var(--space-5);
+  /* Exactly the height the pages count on, its border included, also with finger-sized controls. */
+  min-height: calc(var(--topbar-height) - 1px);
+  padding: var(--space-1) var(--space-5);
   flex-wrap: wrap;
 }
 
@@ -295,7 +296,7 @@
 @media (max-width: 640px) {
   .topbar__inner {
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-1) var(--space-3);
   }
 
   .topbar__menu-btn {
@@ -326,16 +327,19 @@
 }
 
 
-/* Phones: no brand word (the buttons need the room); at about 320px the buttons may wrap. */
+/* Phones: no brand word (the buttons need the room). */
 @media (max-width: 480px) {
   .topbar .logo__word {
     display: none;
   }
 }
 
-@media (max-width: 340px) {
-  .topbar__inner {
-    flex-wrap: wrap;
+/* The smallest phones: still one row (Home is in the menu). A second row made the bar taller than
+   the pages count on, and pushed the editor's main button under the bottom bar. */
+@media (max-width: 359px) {
+  .topbar .logo,
+  .topbar .dropdown__chevron {
+    display: none;
   }
 }
 

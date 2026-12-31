@@ -845,7 +845,7 @@ export const GuidedFieldsPanel = forwardRef<GuidedFieldsHandle, GuidedFieldsPane
             return (
               <div
                 key={question.id}
-                className="editor-panel__field"
+                className="editor-panel__field editor-panel__field--fillable"
                 data-question={question.id}
                 onFocusCapture={() => setFocusedFieldId(question.id)}
               >
@@ -858,7 +858,7 @@ export const GuidedFieldsPanel = forwardRef<GuidedFieldsHandle, GuidedFieldsPane
                     aria-label={`${t('fieldFill.button')}: ${question.label}`}
                     onClick={() => setFillTarget({ id: question.id, label: question.label, apply: pick })}
                   >
-                    <PaperclipIcon size={13} /> {t('fieldFill.button')}
+                    <PaperclipIcon size={13} /> {t('fieldFill.short')}
                   </button>
                 ) : null}
                 {isParty ? (

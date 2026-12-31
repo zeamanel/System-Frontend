@@ -185,6 +185,46 @@
   }
 }
 
+/* Small laptops: the title ran into the tools beside it. More and Export become icons too, the
+   language is shown in the fields panel, and the save state is its icon while all is well. */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .editor-toolbar .editor-toolbar__group--end > .popover .editor-toolbar__label,
+  .editor-toolbar .editor-toolbar__group--end > .editor-toolbar__more .editor-toolbar__label,
+  .editor-toolbar__language,
+  .editor-toolbar__divider {
+    display: none;
+  }
+
+  .editor-toolbar,
+  .editor-toolbar__group--start,
+  .editor-toolbar__group--end {
+    gap: var(--space-1);
+  }
+
+  .editor-save-status--saving .editor-save-status__text,
+  .editor-save-status--saved .editor-save-status__text,
+  .editor-save-status--unsaved .editor-save-status__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .editor-save-status--unsaved::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  /* A problem keeps its words and buttons, on a second row when it needs one. */
+  .editor-toolbar:has(.editor-save-status--error, .editor-save-status--conflict, .editor-save-status--offline) {
+    flex-wrap: wrap;
+  }
+}
+
 @media (min-width: 1600px) and (max-width: 1799px) {
   .editor-toolbar .editor-toolbar__label.editor-toolbar__label--named {
     display: inline;
@@ -401,6 +441,14 @@
 
 .editor-panel__field {
   position: relative;
+}
+
+/* The question and its Required tag: apart, and the tag wraps as a whole. */
+.editor-panel__field .field__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
 }
 
 .editor-panel__field-tag {
@@ -793,6 +841,14 @@
 
 .doc-zoom-chip:hover {
   background-color: var(--color-action-ghost-hover);
+}
+
+/* Tablets keep the row of percentages: big enough for a finger. */
+@media (pointer: coarse) {
+  .doc-zoom-chip {
+    min-width: 44px;
+    min-height: 40px;
+  }
 }
 
 .doc-zoom-chip--active {

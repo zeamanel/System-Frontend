@@ -58,6 +58,16 @@
     text-overflow: ellipsis;
   }
 
+  /* The title gets the room: Back is its arrow, and the language is in the fields panel. */
+  .editor-toolbar__back .editor-toolbar__label,
+  .editor-toolbar__language {
+    display: none;
+  }
+
+  .editor-toolbar__back {
+    min-width: 40px;
+  }
+
   .editor-toolbar__group--end {
     flex-shrink: 0;
     flex-wrap: nowrap;
@@ -320,11 +330,6 @@
     padding-inline: var(--space-4);
     border-radius: var(--radius-round);
     box-shadow: var(--shadow-md);
-  }
-
-  /* The title gets the room: the language is chosen (and shown) in the fields panel. */
-  .editor-toolbar__language {
-    display: none;
   }
 
   /* Global search is not needed inside the editor on phones. */

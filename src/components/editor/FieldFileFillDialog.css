@@ -119,6 +119,20 @@
   cursor: pointer;
 }
 
+/* The label leaves room for the button before it appears, so it never covers the words and nothing moves. */
+.editor-panel__field--fillable .field__label {
+  padding-inline-end: 5.5rem;
+}
+
+@media (pointer: coarse) {
+  /* A finger-sized target around a button that stays small beside the label. */
+  .field-fill-trigger::after {
+    content: '';
+    position: absolute;
+    inset: -12px -4px -8px -12px;
+  }
+}
+
 .field-fill-trigger:hover,
 .field-fill-trigger:focus-visible {
   border-color: var(--color-border-strong);

@@ -1,6 +1,6 @@
 import './Dialog.css'
 
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import type { MouseEvent, ReactNode, SyntheticEvent } from 'react'
 import { XIcon } from '../icons'
 import { Button } from './Button'
@@ -50,6 +50,14 @@ export function Dialog({
       }
     }
   }, [open])
+
+  // Taken off the page while open: closing it first gives the keyboard back to the button that opened it.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    return () => {
+      if (dialog?.open && typeof dialog.close === 'function') dialog.close()
+    }
+  }, [])
 
   // The browser fires "cancel" for Escape — keep state in sync.
   const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {

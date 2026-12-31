@@ -45,6 +45,9 @@ export function FinishDialog({
     ...(onMakeFinal ? [{ id: 'final', icon: <ShieldIcon size={16} />, label: t('final.menu'), hint: t('final.menuHint'), run: onMakeFinal }] : []),
   ]
 
+  // With problems on the page, the main button is to look at them; printing stays one tap away.
+  const hasProblems = typeof check === 'object' && check.issues.some(isPrintProblem)
+
   return (
     <Dialog open onClose={onClose} title={t('path.do.print')} closeLabel={t('common.close')}>
       <div className="finish-dialog" data-testid="finish-dialog">
@@ -54,7 +57,7 @@ export function FinishDialog({
             <button
               key={action.id}
               type="button"
-              className={['editor-export-menu__item', action.id === 'print' ? 'editor-export-menu__item--main' : null].filter(Boolean).join(' ')}
+              className={['editor-export-menu__item', action.id === 'print' ? `editor-export-menu__item--${hasProblems ? 'plain' : 'main'}` : null].filter(Boolean).join(' ')}
               onClick={action.run}
               disabled={action.needsExport && exportPending}
               data-testid={`finish-${action.id}-action`}
@@ -117,7 +120,7 @@ function CheckOutcome({ check, onReview }: Pick<FinishDialogProps, 'check' | 'on
             ))}
           </ul>
           {listed.length > shown ? <p>{t('check.print.more', { count: String(listed.length - shown) })}</p> : null}
-          <Button variant="secondary" size="sm" onClick={onReview} data-testid="finish-review">
+          <Button variant={problems.length > 0 ? 'primary' : 'secondary'} size="sm" onClick={onReview} data-testid="finish-review">
             {t(problems.length > 0 ? 'check.print.review' : 'path.reviewNotes')}
           </Button>
         </>
